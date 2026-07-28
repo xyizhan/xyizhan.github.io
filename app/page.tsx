@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export default function Home() {
   return (
     <main className="compact-home shell">
@@ -48,9 +46,6 @@ export default function Home() {
             <a href="https://doi.org/10.1145/3805712.3808440">
               DOI <span aria-hidden="true">↗</span>
             </a>
-            <Link href="/research">
-              Details <span aria-hidden="true">→</span>
-            </Link>
           </div>
         </div>
       </section>

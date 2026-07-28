@@ -6,10 +6,7 @@ import { getAllPosts, getPost, renderMarkdown } from "@/lib/posts";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const posts = getAllPosts();
-  return posts.length > 0
-    ? posts.map((post) => ({ slug: post.slug }))
-    : [{ slug: "_empty" }];
+  return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -42,8 +39,8 @@ export default async function PostPage({
 
   return (
     <main className="post-page shell">
-      <Link className="back-link" href="/writing">
-        ← All writing
+      <Link className="back-link" href="/blog">
+        ← All posts
       </Link>
       <header className="post-header">
         <time dateTime={post.date}>{post.date}</time>

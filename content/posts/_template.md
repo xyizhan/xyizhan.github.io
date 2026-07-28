@@ -1,6 +1,6 @@
 ---
 title: "Post title"
-description: "A one-sentence summary shown in the writing archive."
+description: "A one-sentence summary shown in the blog index."
 date: "2026-07-28"
 tags:
   - Recommender Systems

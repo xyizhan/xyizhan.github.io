@@ -8,15 +8,14 @@ the `main` branch is built and published automatically through GitHub Pages.
 
 ## Pages
 
-- `/` — profile, research interests, selected publication, and updates
-- `/research/` — research directions and complete publication information
-- `/writing/` — future research notes and technical essays
+- `/` — compact profile, research interests, and selected publication
+- `/blog/` — an index of future research notes and technical essays
 
 ## Add a blog post
 
 Copy `content/posts/_template.md` to a new Markdown file such as
 `content/posts/my-first-note.md`. Fill in the title, description, date, tags,
-and article body, then set `published: true`. The writing archive and article
+and article body, then set `published: true`. The blog index and article
 page are generated automatically on the next deployment.
 
 ## Local preview

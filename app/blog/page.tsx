@@ -3,21 +3,21 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Writing",
+  title: "Blog",
   description:
-    "Research notes and technical essays by Jiaxiang Liu on recommendation, causality, agents, and learning.",
+    "Blog posts by Jiaxiang Liu on recommendation, causality, agents, and learning.",
 };
 
-export default function WritingPage() {
+export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
     <main>
       <section className="page-hero shell">
-        <p className="page-kicker">Writing</p>
-        <h1>Notes in progress.</h1>
+        <p className="page-kicker">Blog</p>
+        <h1>Notes and ideas.</h1>
         <p className="page-lead">
-          A notebook for ideas on recommendation, causal inference, generative
+          An index of posts on recommendation, causal inference, generative
           models, agents, and sequential decision-making.
         </p>
       </section>
@@ -29,7 +29,7 @@ export default function WritingPage() {
               <article className="post-row" key={post.slug}>
                 <time dateTime={post.date}>{post.date}</time>
                 <div>
-                  <Link href={`/writing/${post.slug}`}>{post.title}</Link>
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   <p>{post.description}</p>
                   {post.tags.length > 0 && (
                     <div className="post-tags" aria-label="Topics">
@@ -45,12 +45,12 @@ export default function WritingPage() {
         ) : (
           <div className="writing-empty">
             <div>
-              <p>Notebook status</p>
-              <h2>The first note is taking shape.</h2>
+              <p>Blog index</p>
+              <h2>Posts will appear here.</h2>
               <p>
-                Essays and research notes will appear here as they are ready.
-                The archive supports dated Markdown posts, topic tags, code,
-                figures, and mathematical notation.
+                New Markdown posts are added to this index automatically, with
+                support for dates, topic tags, code, figures, and mathematical
+                notation.
               </p>
             </div>
           </div>
