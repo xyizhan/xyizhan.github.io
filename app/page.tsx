@@ -2,13 +2,24 @@ export default function Home() {
   return (
     <main className="compact-home shell">
       <section className="compact-intro" aria-labelledby="intro-title">
+        <div className="home-ornament" aria-hidden="true">
+          <span className="orbit orbit-top" />
+          <span className="orbit orbit-bottom" />
+          <span className="ornament-axis axis-vertical" />
+          <span className="ornament-axis axis-horizontal" />
+          <span className="ornament-axis axis-diagonal-top" />
+          <span className="ornament-axis axis-diagonal-bottom" />
+          <span className="ornament-node node-top" />
+          <span className="ornament-node node-center" />
+        </div>
+
         <img
           className="compact-portrait"
           src="/profile.jpg"
           alt="Portrait of Jiaxiang Liu"
         />
 
-        <div>
+        <div className="home-copy">
           <p className="compact-kicker">
             Information Systems · Tsinghua University
           </p>
@@ -16,13 +27,10 @@ export default function Home() {
           <p className="compact-role">
             PhD Student in Management Science and Engineering
           </p>
-          <p className="compact-bio">
-            I am a PhD student in Information Systems at Tsinghua University.
-          </p>
-          <p className="compact-interests">
-            <strong>Research interests</strong> Recommender systems, causal
-            inference, generative recommendation, LLM agents, and reinforcement
-            learning.
+          <p className="compact-interests" aria-label="Research interests">
+            Recommender Systems <span>·</span> Causal Inference <span>·</span>{" "}
+            Generative Recommendation <span>·</span> LLM Agents <span>·</span>{" "}
+            Reinforcement Learning
           </p>
           <div className="compact-links" aria-label="Contact and profile links">
             <a href="mailto:jiaxiang24@mails.tsinghua.edu.cn">Email</a>
