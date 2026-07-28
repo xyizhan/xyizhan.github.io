@@ -17,9 +17,12 @@ export default function Home() {
             PhD Student in Management Science and Engineering
           </p>
           <p className="compact-bio">
-            I study personalized decision-making through recommender systems,
-            causal inference, generative recommendation, LLM agents, and
-            reinforcement learning.
+            I am a PhD student in Information Systems at Tsinghua University.
+          </p>
+          <p className="compact-interests">
+            <strong>Research interests</strong> Recommender systems, causal
+            inference, generative recommendation, LLM agents, and reinforcement
+            learning.
           </p>
           <div className="compact-links" aria-label="Contact and profile links">
             <a href="mailto:jiaxiang24@mails.tsinghua.edu.cn">Email</a>

@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   description:
     "Jiaxiang Liu is a PhD student in Information Systems at Tsinghua University, working on recommender systems, causal inference, generative recommendation, LLM agents, and reinforcement learning.",
   icons: {
-    icon: "/profile.jpg",
-    shortcut: "/profile.jpg",
-    apple: "/profile.jpg",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
   openGraph: {
     title: "Jiaxiang Liu · Tsinghua University",
@@ -70,7 +70,7 @@ export default function RootLayout({
         <header className="site-header">
           <div className="shell nav-shell">
             <Link className="wordmark" href="/" aria-label="Jiaxiang Liu, home">
-              JL
+              Jiaxiang Liu
             </Link>
             <nav aria-label="Primary navigation">
               <Link href="/">Home</Link>
