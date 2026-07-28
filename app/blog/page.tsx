@@ -22,7 +22,7 @@ export default function BlogPage() {
         </p>
       </section>
 
-      <section className="section shell full-width-section">
+      <section className="section shell full-width-section blog-index">
         {posts.length > 0 ? (
           <div className="post-list">
             {posts.map((post) => (

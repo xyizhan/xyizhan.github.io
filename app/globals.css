@@ -416,24 +416,24 @@ h2 {
 }
 
 .page-hero {
-  min-height: 420px;
-  padding-block: 100px 88px;
+  min-height: auto;
+  padding-block: 58px 46px;
   display: grid;
-  align-content: end;
+  align-content: start;
   border-bottom: 1px solid var(--line);
 }
 
 .page-hero h1 {
-  font-size: clamp(58px, 8vw, 96px);
+  font-size: clamp(38px, 4.5vw, 52px);
+  line-height: 1.04;
 }
 
 .page-lead {
-  max-width: 690px;
-  margin: 28px 0 0;
+  max-width: 620px;
+  margin: 16px 0 0;
   color: var(--muted);
-  font-family: var(--serif);
-  font-size: clamp(21px, 3vw, 28px);
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .research-grid {
@@ -475,6 +475,10 @@ h2 {
 
 .full-width-section {
   display: block;
+}
+
+.blog-index {
+  padding-block: 42px 66px;
 }
 
 .full-width-section .section-heading {
@@ -748,8 +752,15 @@ h2 {
   }
 
   .page-hero {
-    min-height: 350px;
-    padding-block: 72px 62px;
+    padding-block: 44px 36px;
+  }
+
+  .page-hero h1 {
+    font-size: 36px;
+  }
+
+  .blog-index {
+    padding-block: 34px 54px;
   }
 
   .footer-inner {
