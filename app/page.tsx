@@ -1,3 +1,10 @@
+import { Bodoni_Moda } from "next/font/google";
+
+const displayName = Bodoni_Moda({
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export default function Home() {
   return (
     <main className="compact-home shell">
@@ -23,7 +30,18 @@ export default function Home() {
           <p className="compact-kicker">
             Information Systems · Tsinghua University
           </p>
-          <h1 id="intro-title">Jiaxiang Liu</h1>
+          <div className="identity-title">
+            <h1
+              className={displayName.className}
+              id="intro-title"
+              style={{ fontFamily: displayName.style.fontFamily }}
+            >
+              Jiaxiang Liu
+            </h1>
+            <p className="chinese-name" lang="zh-CN">
+              刘家祥
+            </p>
+          </div>
           <p className="compact-role">
             PhD Student in Management Science and Engineering
           </p>

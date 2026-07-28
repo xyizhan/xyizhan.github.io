@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
@@ -15,11 +15,6 @@ const geistMono = Geist_Mono({
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
-  subsets: ["latin"],
-});
-
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
   subsets: ["latin"],
 });
 
@@ -70,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${bodoni.variable}`}
+        className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
       >
         <header className="site-header">
           <div className="shell nav-shell">

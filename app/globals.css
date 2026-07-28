@@ -9,7 +9,6 @@
   --purple-soft: #eee8f2;
   --sans: var(--font-geist-sans), Arial, sans-serif;
   --serif: var(--font-newsreader), Georgia, serif;
-  --display: var(--font-bodoni), "Times New Roman", serif;
   --mono: var(--font-geist-mono), monospace;
 }
 
@@ -167,11 +166,27 @@ h1 {
 }
 
 .compact-home h1 {
-  font-family: var(--display);
   font-size: clamp(58px, 6.4vw, 72px);
   font-weight: 500;
   letter-spacing: -0.065em;
   line-height: 0.98;
+}
+
+.identity-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+}
+
+.chinese-name {
+  margin: 0 0 0.4em;
+  color: var(--purple);
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .compact-role {
