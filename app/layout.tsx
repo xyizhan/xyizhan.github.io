@@ -74,6 +74,7 @@ export default function RootLayout({
             </Link>
             <nav aria-label="Primary navigation">
               <Link href="/">Home</Link>
+              <Link href="/publications">Publications</Link>
               <Link href="/blog">Blog</Link>
             </nav>
           </div>

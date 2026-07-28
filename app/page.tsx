@@ -1,4 +1,5 @@
 import { Bodoni_Moda } from "next/font/google";
+import Link from "next/link";
 
 const displayName = Bodoni_Moda({
   subsets: ["latin"],
@@ -86,6 +87,9 @@ export default function Home() {
             <a href="https://doi.org/10.1145/3805712.3808440">
               DOI <span aria-hidden="true">↗</span>
             </a>
+            <Link href="/publications">
+              Visual overview <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
