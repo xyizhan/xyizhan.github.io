@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -7,6 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
+  const posts = getAllPosts();
+
   return (
     <main>
       <section className="page-hero shell">
@@ -19,17 +23,38 @@ export default function WritingPage() {
       </section>
 
       <section className="section shell full-width-section">
-        <div className="writing-empty">
-          <div>
-            <p>Notebook status</p>
-            <h2>The first note is taking shape.</h2>
-            <p>
-              Essays and research notes will appear here as they are ready. The
-              archive is prepared for dated posts, topic tags, code, figures,
-              and mathematical notation.
-            </p>
+        {posts.length > 0 ? (
+          <div className="post-list">
+            {posts.map((post) => (
+              <article className="post-row" key={post.slug}>
+                <time dateTime={post.date}>{post.date}</time>
+                <div>
+                  <Link href={`/writing/${post.slug}`}>{post.title}</Link>
+                  <p>{post.description}</p>
+                  {post.tags.length > 0 && (
+                    <div className="post-tags" aria-label="Topics">
+                      {post.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
+        ) : (
+          <div className="writing-empty">
+            <div>
+              <p>Notebook status</p>
+              <h2>The first note is taking shape.</h2>
+              <p>
+                Essays and research notes will appear here as they are ready.
+                The archive supports dated Markdown posts, topic tags, code,
+                figures, and mathematical notation.
+              </p>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );
