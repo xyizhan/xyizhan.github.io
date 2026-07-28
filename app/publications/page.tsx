@@ -59,8 +59,18 @@ export default function PublicationsPage() {
               <span>RCT Data</span>
             </div>
 
-            <div className="abstract-block">
-              <h3>Abstract</h3>
+            <div className="brief-block">
+              <h3>In brief</h3>
+              <p>
+                CAMU combines codebook-enhanced representations with
+                cross-treatment self-attention to address sparsity and
+                imbalance in multi-valued treatment uplift modeling. CAMUER
+                further transfers unbiased signals from randomized trial data.
+              </p>
+            </div>
+
+            <details className="abstract-disclosure">
+              <summary>Read full abstract</summary>
               <p>
                 Uplift modeling estimates individual-level treatment effects
                 for personalized decisions in applications such as marketing
@@ -79,7 +89,7 @@ export default function PublicationsPage() {
                 experiments and a large-scale online A/B test demonstrate
                 consistent gains over baselines.
               </p>
-            </div>
+            </details>
 
             <div className="gallery-actions">
               <a href="https://doi.org/10.1145/3805712.3808440">
