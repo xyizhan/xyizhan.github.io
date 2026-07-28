@@ -198,43 +198,18 @@ h1 {
 }
 
 .compact-bio {
-  max-width: 570px;
+  max-width: 600px;
   margin: 13px 0 0;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.62;
 }
 
-.compact-interests {
-  max-width: 610px;
-  margin: 16px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 18px;
-  list-style: none;
-  color: #4e4953;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.compact-interests li {
-  position: relative;
-  white-space: nowrap;
-}
-
-.compact-interests li::before {
-  content: "";
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  margin: 0 8px 3px 0;
-  border-radius: 50%;
-  background: var(--purple);
-}
-
-.compact-interests li:first-child::before {
-  display: none;
+.compact-bio a {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .home-ornament {
@@ -887,11 +862,6 @@ h2 {
 
   .compact-role {
     font-size: 16px;
-  }
-
-  .compact-interests {
-    margin-top: 15px;
-    font-size: 13px;
   }
 
   .compact-kicker {

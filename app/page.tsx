@@ -46,17 +46,16 @@ export default function Home() {
             PhD Student in Management Science and Engineering
           </p>
           <p className="compact-bio">
-            I am a PhD student in Information Systems at Tsinghua University.
-            My research explores how causal learning and modern foundation
+            I am a PhD student in Information Systems at Tsinghua University,
+            advised by{" "}
+            <a href="https://www.sem.tsinghua.edu.cn/info/1210/32067.htm">
+              Prof. Hongyan Liu
+            </a>
+            . My research interests include recommender systems, causal
+            inference, generative recommendation, LLM agents, and reinforcement
+            learning. I explore how causal learning and modern foundation
             models can improve personalized decision-making.
           </p>
-          <ul className="compact-interests" aria-label="Research interests">
-            <li>Recommender Systems</li>
-            <li>Causal Inference</li>
-            <li>Generative Recommendation</li>
-            <li>LLM Agents</li>
-            <li>Reinforcement Learning</li>
-          </ul>
           <div className="compact-links" aria-label="Contact and profile links">
             <a
               className="email-address"
