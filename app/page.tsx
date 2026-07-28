@@ -27,13 +27,25 @@ export default function Home() {
           <p className="compact-role">
             PhD Student in Management Science and Engineering
           </p>
-          <p className="compact-interests" aria-label="Research interests">
-            Recommender Systems <span>·</span> Causal Inference <span>·</span>{" "}
-            Generative Recommendation <span>·</span> LLM Agents <span>·</span>{" "}
-            Reinforcement Learning
+          <p className="compact-bio">
+            I am a PhD student in Information Systems at Tsinghua University.
+            My research explores how causal learning and modern foundation
+            models can improve personalized decision-making.
           </p>
+          <ul className="compact-interests" aria-label="Research interests">
+            <li>Recommender Systems</li>
+            <li>Causal Inference</li>
+            <li>Generative Recommendation</li>
+            <li>LLM Agents</li>
+            <li>Reinforcement Learning</li>
+          </ul>
           <div className="compact-links" aria-label="Contact and profile links">
-            <a href="mailto:jiaxiang24@mails.tsinghua.edu.cn">Email</a>
+            <a
+              className="email-address"
+              href="mailto:jiaxiang24@mails.tsinghua.edu.cn"
+            >
+              jiaxiang24@mails.tsinghua.edu.cn
+            </a>
             <a href="https://github.com/xyizhan">GitHub</a>
           </div>
         </div>
