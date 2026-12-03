@@ -9,7 +9,8 @@ the `main` branch is built and published automatically through GitHub Pages.
 ## Pages
 
 - `/` — academic profile with news, publications, education, and honors
-- `/cv/` — responsive web CV rendered from `cv/data.json`
+- `/cv/` — responsive web CV rendered from `cv/data.json`, with an in-browser
+  preview of the academic CV PDF
 - `/publications/` — publication details and links
 - `/blog/` — an index of future research notes and technical essays
 
@@ -21,6 +22,10 @@ To rebuild the PDF CVs locally (they are not published or committed):
 ```bash
 npm run cv:build
 ```
+
+To update the academic CV shown on the website (built without private
+contact details), run `npm run cv:public` and commit
+`public/cv/Jiaxiang_Liu_Academic_CV.pdf`.
 
 Private contact details (phone) go in the git-ignored `cv/private.json`.
 See `cv/README.md` for details.

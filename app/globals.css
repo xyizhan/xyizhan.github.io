@@ -1321,6 +1321,42 @@ h2 {
   line-height: 1.65;
 }
 
+.web-cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.web-cv-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.web-cv-actions a:hover {
+  border-color: rgba(93, 59, 120, 0.3);
+  background: var(--purple-soft);
+}
+
+.web-cv-actions a.is-primary {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: #fff;
+}
+
+.web-cv-actions a.is-primary:hover {
+  background: #4a2e61;
+}
+
 .web-cv-contact {
   display: flex;
   flex-direction: column;
@@ -1730,7 +1766,8 @@ h2 {
   }
 
   .web-cv-affiliation,
-  .web-cv-introduction {
+  .web-cv-introduction,
+  .web-cv-actions {
     grid-column: 1 / -1;
   }
 

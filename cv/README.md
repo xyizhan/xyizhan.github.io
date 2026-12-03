@@ -12,8 +12,10 @@ outputs live in this directory.
 - `output/Jiaxiang_Liu_Resume_ZH.pdf` - dense one-page Chinese industry resume
 - `/cv/` on the website - responsive web CV rendered from the same data
 
-The PDFs are built locally only; `output/`, `generated/`, and `private.json`
-are git-ignored and never published.
+The PDFs are built locally; `output/`, `generated/`, and `private.json` are
+git-ignored. The only published PDF is the website copy of the academic CV,
+built without private contact details by `npm run cv:public` into
+`public/cv/Jiaxiang_Liu_Academic_CV.pdf`.
 
 ## Edit and build
 

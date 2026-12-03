@@ -57,6 +57,20 @@ export default function CvPage() {
           <p className="web-cv-headline">{profile.headline}</p>
           <p className="web-cv-affiliation">{profile.affiliation}</p>
           <p className="web-cv-introduction">{profile.summary}</p>
+
+          <div className="web-cv-actions" aria-label="Academic CV">
+            <a
+              className="is-primary"
+              href="/cv/Jiaxiang_Liu_Academic_CV.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              View academic CV (PDF) <span aria-hidden="true">↗</span>
+            </a>
+            <a href="/cv/Jiaxiang_Liu_Academic_CV.pdf" download>
+              Download <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
 
         <address className="web-cv-contact">

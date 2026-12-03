@@ -42,7 +42,8 @@ next-env.d.ts
 /work/
 /tmp/
 /cv/.build/
-/public/cv/
+/public/cv/*
+!/public/cv/Jiaxiang_Liu_Academic_CV.pdf
 /cv/output/
 /cv/generated/
 /cv/private.json

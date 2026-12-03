@@ -8,7 +8,8 @@ const data = JSON.parse(await readFile(path.join(cvRoot, "data.json"), "utf8"));
 
 // Private contact details (e.g. phone) live in the git-ignored private.json
 // so they reach the local PDFs but never the public repository.
-try {
+// CV_PUBLIC=1 skips them to build the copy published on the website.
+if (!process.env.CV_PUBLIC) try {
   const privateData = JSON.parse(
     await readFile(path.join(cvRoot, "private.json"), "utf8"),
   );
@@ -85,8 +86,9 @@ function academicContent() {
   {\large ${tex(p.headline)}}\\[0.28em]
   \href{mailto:${p.email}}{${tex(p.email)}} $\mid$
   \href{https://${p.website}}{${tex(p.website)}} $\mid$
-  \href{https://github.com/${p.github}}{github.com/${tex(p.github)}} $\mid$
-  ${tex(p.phone)}
+  \href{https://github.com/${p.github}}{github.com/${tex(p.github)}}${
+    p.phone ? ` $\\mid$ ${tex(p.phone)}` : ""
+  }
 \end{center}
 \vspace{-0.2em}
 
