@@ -26,8 +26,8 @@ const news = [
     date: "Jul 2026",
     body: (
       <>
-        CAMU, our multi-valued treatment uplift model deployed at Kuaishou,
-        appears at <strong>SIGIR 2026</strong>.
+        CAMU, our multi-valued treatment uplift model, appears at{" "}
+        <strong>SIGIR 2026</strong>.
       </>
     ),
   },
@@ -128,9 +128,7 @@ export default function Home() {
               My research sits at the intersection of causal inference and
               recommender systems. I study how causal learning and modern
               foundation models can make personalized decision-making more
-              reliable. My work on uplift modeling has been deployed in
-              Kuaishou&apos;s advertising system, serving tens of millions of
-              users.
+              reliable.
             </p>
           </div>
 
