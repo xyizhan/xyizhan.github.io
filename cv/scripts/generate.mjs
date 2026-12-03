@@ -103,12 +103,12 @@ ${education}
 \nocite{*}
 \printbibliography[heading=none]
 
-\cvsection{Research Experience}
-\begin{SectionTable}
+${data.researchExperience.length ? `\\cvsection{Research Experience}
+\\begin{SectionTable}
 ${data.researchExperience.map((entry) => academicEntry(entry)).join("\n")}
-\end{SectionTable}
-
-\cvsection{Industry Experience}
+\\end{SectionTable}
+` : ""}
+\cvsection{Experience}
 \begin{SectionTable}
 ${data.industryExperience.map((entry) => academicEntry(entry)).join("\n")}
 \end{SectionTable}
@@ -161,7 +161,10 @@ function awesomeEntry({
   {${tex(organization)}}
   {${tex(location)}}
   {${tex(period)}}
-  {${description ? tex(description) : cvItems(highlights)}}`;
+  {${description ? tex(description) : cvItems(highlights)}}${
+    // cvitems ends with a negative vspace that pulls the next entry upward.
+    description ? "" : "\n\\vspace{3.5mm}"
+  }`;
 }
 
 function industryContent() {
@@ -184,7 +187,6 @@ function industryContent() {
     )
     .join("\n");
 
-  const research = data.researchExperience[0];
   const selectedProject = data.projects[0];
   const paper = data.publications[0];
   const allSkills = data.skills
@@ -199,22 +201,13 @@ function industryContent() {
 ${educationEntries}
 \end{cventries}
 
-\cvsection{Research Experience}
-\begin{cventries}
-${awesomeEntry({
-  ...research,
-  title: "Researcher - Causal Uplift Modeling with RCT Data",
-  highlights: [research.highlights[1], research.highlights[2], research.highlights[3]],
-})}
-\end{cventries}
-
-\cvsection{Industry Experience}
+\cvsection{Experience}
 \begin{cventries}
 ${data.industryExperience
   .map((entry, index) =>
     awesomeEntry({
       ...entry,
-      highlights: index === 0 ? entry.highlights : entry.highlights.slice(0, 2),
+      highlights: entry.highlights.slice(0, index < 2 ? 4 : 2),
     }),
   )
   .join("\n")}

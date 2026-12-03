@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Curriculum vitae of Jiaxiang Liu, PhD student in Information Systems at Tsinghua University.",
 };
 
-type Experience = (typeof cvData.researchExperience)[number];
+type Experience = (typeof cvData.industryExperience)[number];
 
 function ExperienceEntry({ entry }: { entry: Experience }) {
   return (
@@ -161,17 +161,7 @@ export default function CvPage() {
           <section className="web-cv-section">
             <div className="web-cv-section-title">
               <span>02</span>
-              <h2>Research experience</h2>
-            </div>
-            {cvData.researchExperience.map((entry) => (
-              <ExperienceEntry entry={entry} key={entry.title} />
-            ))}
-          </section>
-
-          <section className="web-cv-section">
-            <div className="web-cv-section-title">
-              <span>03</span>
-              <h2>Industry experience</h2>
+              <h2>Experience</h2>
             </div>
             {cvData.industryExperience.map((entry) => (
               <ExperienceEntry entry={entry} key={entry.title} />
@@ -180,31 +170,7 @@ export default function CvPage() {
 
           <section className="web-cv-section">
             <div className="web-cv-section-title">
-              <span>04</span>
-              <h2>Selected projects</h2>
-            </div>
-            {cvData.projects.map((project) => (
-              <article className="web-cv-entry" key={project.title}>
-                <div className="web-cv-entry-heading">
-                  <div>
-                    <h3>{project.title}</h3>
-                    <p>{project.role}</p>
-                  </div>
-                  <time>{project.period}</time>
-                </div>
-                <p className="web-cv-summary">{project.summary}</p>
-                <ul>
-                  {project.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </section>
-
-          <section className="web-cv-section">
-            <div className="web-cv-section-title">
-              <span>05</span>
+              <span>03</span>
               <h2>Honors and awards</h2>
             </div>
             <div className="web-cv-awards">
@@ -222,7 +188,7 @@ export default function CvPage() {
 
           <section className="web-cv-section">
             <div className="web-cv-section-title">
-              <span>06</span>
+              <span>04</span>
               <h2>Leadership and service</h2>
             </div>
             {cvData.leadership.map((entry) => (

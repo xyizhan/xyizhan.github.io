@@ -89,21 +89,7 @@
       "abstract": "Uplift modeling estimates individual-level treatment effects for personalized decisions in applications such as marketing and healthcare. Beyond binary treatments, many applications involve multi-valued treatments. As data are split across more groups, sparsity and imbalance pose challenges. We propose CAMU, which combines a Codebook-enhanced representation network that anchors representations across mini-batches to stabilize learning and facilitate distribution alignment, and a Cross-Treatment Self-Attention enhanced prediction network for treatment-aware knowledge sharing. We extend CAMU to CAMUER, which transfers unbiased signals from randomized controlled trial data via attention alignment and prediction-consistency distillation. The proposed model is deployed in Kuaishou's ad-serving system, serving tens of millions of users. Offline experiments and a large-scale online A/B test demonstrate consistent gains over baselines."
     }
   ],
-  "researchExperience": [
-    {
-      "title": "Causal Uplift Modeling with Randomized Trial Data",
-      "organization": "Tsinghua University",
-      "location": "Beijing, China",
-      "period": "Feb 2025 - Aug 2025",
-      "summary": "Developed CAMU and CAMUER for robust uplift estimation from large-scale observational data and limited randomized controlled trial data.",
-      "highlights": [
-        "Designed distribution-alignment objectives across treatment groups and observational/RCT domains to mitigate selection bias.",
-        "Introduced codebook-enhanced representations and cross-treatment self-attention to stabilize training and share information across sparse treatment heads.",
-        "Transferred unbiased signals from limited RCT data through attention alignment and prediction-consistency distillation.",
-        "Achieved a Qini coefficient of 0.2043 on a public benchmark and validated the approach in a large-scale online A/B test; the work was accepted at SIGIR 2026."
-      ]
-    }
-  ],
+  "researchExperience": [],
   "industryExperience": [
     {
       "title": "Advertising Algorithm Research Intern",
@@ -114,6 +100,19 @@
       "highlights": [
         "Studied how advertising treatment effects evolve across repeated, irregularly timed exposures.",
         "First-author paper accepted to the AAAI-27 Main Technical Track (2027)."
+      ]
+    },
+    {
+      "title": "Algorithm Intern",
+      "organization": "Kuaishou",
+      "location": "",
+      "period": "Feb 2025 - Jan 2026",
+      "summary": "Researched multi-valued treatment uplift modeling for advertising, combining large-scale observational data with limited randomized controlled trial (RCT) data.",
+      "highlights": [
+        "Developed CAMU, using codebook-enhanced representations, distribution alignment, and cross-treatment self-attention to share knowledge across sparse, imbalanced treatment groups.",
+        "Extended it to CAMUER, transferring unbiased signals from limited RCT data through attention alignment and prediction-consistency distillation.",
+        "Achieved a Qini coefficient of 0.2043 on a public benchmark and validated the approach in a large-scale online A/B test in Kuaishou's advertising system.",
+        "First-author paper published at SIGIR 2026 (Industry Track)."
       ]
     },
     {
