@@ -1,0 +1,43 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% Uses the official Awesome-CV class by Claud D. Park / posquit0.
+% https://github.com/posquit0/Awesome-CV
+\documentclass[10pt,a4paper]{awesome-cv}
+
+\geometry{left=1.25cm,top=0.55cm,right=1.25cm,bottom=0.75cm,footskip=0.45cm}
+\definecolor{resumePurple}{HTML}{5D3B78}
+\colorlet{awesome}{resumePurple}
+\setbool{acvSectionColorHighlight}{true}
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+\renewcommand{\acvSectionTopSkip}{1.5mm}
+\renewcommand{\acvSectionContentTopSkip}{1.5mm}
+
+\name{Jiaxiang}{Liu}
+\position{Machine Learning Researcher{\enskip\cdotp\enskip}PhD Student}
+\address{Beijing, China}
+\mobile{+86 198 0032 2972}
+\email{jiaxiang24@mails.tsinghua.edu.cn}
+\homepage{xyizhan.github.io}
+\github{xyizhan}
+\photo[circle,edge,right]{../assets/profile}
+
+% Awesome-CV's stock spacing is tuned for its longer examples. Give compact
+% one-page research entries enough breathing room to avoid collisions.
+\let\awesomecventry\cventry
+\renewcommand*{\cventry}[5]{%
+  \awesomecventry{#1}{#2}{#3}{#4}{#5}%
+  \vspace{2.0mm}%
+}
+\renewenvironment{cvskills}{%
+  \vspace{\acvSectionContentTopSkip}
+  \vspace{-1.5mm}
+  \begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.1cm}@{\hspace{1em}}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-3.1cm-1em\relax}@{}}
+}{%
+  \end{tabular}
+}
+
+\begin{document}
+\makecvheader[C]
+\makecvfooter{}{Jiaxiang Liu~~~\cdotp~~~Resume}{\thepage}
+\input{../generated/industry-content.tex}
+\end{document}

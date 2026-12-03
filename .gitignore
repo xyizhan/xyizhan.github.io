@@ -40,3 +40,11 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/tmp/
+/cv/.build/
+/public/cv/
+/cv/output/
+/cv/generated/
+/cv/private.json
+/cv/applications/
+/tsconfig.tsbuildinfo

@@ -1,0 +1,39 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=1.3cm,right=1.3cm,top=1.0cm,bottom=1.0cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\definecolor{ResumePurple}{HTML}{5D3B78}
+\definecolor{ResumeInk}{HTML}{242128}
+\definecolor{ResumeMuted}{HTML}{625D66}
+\definecolor{ResumeLine}{HTML}{B9A9C4}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{ResumeInk}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\newcommand{\cvsection}[1]{%
+\vspace{0.5em}{\color{ResumePurple}\bfseries\fontsize{12.4}{14.5}\selectfont #1}%
+\hspace{0.6em}{\color{ResumeLine}\leaders\hrule height 0.45pt\hfill\kern0pt}\par\vspace{0.3em}}
+\newcommand{\educationentry}[4]{%
+\textbf{#1}\enspace{\fontsize{9.5}{12.5}\selectfont #2}\hfill{\color{ResumePurple}\fontsize{9.1}{12.0}\selectfont #3}\par
+{\color{ResumeMuted}\fontsize{9.6}{13.0}\selectfont #4}\par\vspace{0.18em}}
+\newcommand{\resumeentry}[4]{%
+\textbf{#1}\enspace{\color{ResumeMuted}\fontsize{9.1}{12.2}\selectfont #2}\hfill{\color{ResumePurple}\fontsize{9.1}{12.0}\selectfont #3}\par
+#4\vspace{0.15em}}
+\newenvironment{compactitems}{%
+\begin{itemize}[leftmargin=1.15em,label={\color{ResumePurple}\small$\bullet$},itemsep=0.11em,topsep=0.16em,parsep=0pt,partopsep=0pt]
+\fontsize{10.2}{13.6}\selectfont}{\end{itemize}}
+\begin{document}
+\fontsize{10}{13}\selectfont
+\input{../generated/industry-zh-content.tex}
+\end{document}

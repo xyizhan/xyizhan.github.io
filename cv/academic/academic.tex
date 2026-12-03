@@ -1,0 +1,67 @@
+% Academic CV based on Matthew DeVerna's Clean Academic CV Template:
+% https://www.overleaf.com/latex/templates/clean-academic-cv-template/tjpjkzmvztwn
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=0.72in,right=0.78in,top=0.70in,bottom=0.50in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{kpfonts}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{needspace}
+\usepackage[
+  backend=biber,
+  maxnames=20,
+  style=numeric,
+  sorting=ydnt,
+  defernumbers=true
+]{biblatex}
+\addbibresource{../generated/publications.bib}
+
+\definecolor{CVPurple}{HTML}{5D3B78}
+\definecolor{CVGray}{HTML}{5C5861}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=CVPurple,
+  urlcolor=CVPurple,
+  citecolor=CVPurple,
+  pdftitle={Jiaxiang Liu - Academic CV},
+  pdfauthor={Jiaxiang Liu},
+  bookmarksopen=true
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=3pt,parsep=0pt}
+
+\newcommand{\cvsection}[1]{%
+  \Needspace{12\baselineskip}%
+  \pdfbookmark[1]{#1}{#1}%
+  \vspace{0.8em}%
+  {\Large\bfseries\color{CVPurple} #1}\par
+  \vspace{0.2em}\color{CVPurple}\hrule\color{black}\vspace{0.45em}
+}
+\newcommand{\cvsectioncompact}[1]{%
+  \Needspace{2\baselineskip}%
+  \pdfbookmark[1]{#1}{#1}%
+  \vspace{0.8em}%
+  {\Large\bfseries\color{CVPurple} #1}\par
+  \vspace{0.2em}\color{CVPurple}\hrule\color{black}\vspace{0.45em}
+}
+\newenvironment{SectionTable}{%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}@{\hspace{0.025\textwidth}}p{0.795\textwidth}@{}}
+}{\end{longtable}}
+\newcommand{\cventry}[2]{#1 & #2\\[0.48em]}
+\newcommand{\compactcventry}[2]{#1 & #2\\[0.08em]}
+\newcommand{\entrytitle}[1]{\textbf{#1}}
+\newcommand{\entrymeta}[1]{{\color{CVGray}\small #1}}
+
+\begin{document}
+\RaggedRight
+\input{../generated/academic-content.tex}
+\end{document}

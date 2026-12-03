@@ -8,8 +8,22 @@ the `main` branch is built and published automatically through GitHub Pages.
 
 ## Pages
 
-- `/` — compact profile, research interests, and selected publication
+- `/` — academic profile with news, publications, education, and honors
+- `/cv/` — responsive web CV rendered from `cv/data.json`
+- `/publications/` — publication details and links
 - `/blog/` — an index of future research notes and technical essays
+
+## Update the CV
+
+Edit `cv/data.json`; the website's `/cv/` page and homepage update from it.
+To rebuild the PDF CVs locally (they are not published or committed):
+
+```bash
+npm run cv:build
+```
+
+Private contact details (phone) go in the git-ignored `cv/private.json`.
+See `cv/README.md` for details.
 
 ## Add a blog post
 

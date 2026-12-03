@@ -1,0 +1,329 @@
+{
+  "profile": {
+    "name": "Jiaxiang Liu",
+    "nameZh": "刘家祥",
+    "headline": "PhD Student in Management Science and Engineering",
+    "affiliation": "Department of Management Science and Engineering, School of Economics and Management, Tsinghua University",
+    "location": "Beijing, China",
+    "email": "jiaxiang24@mails.tsinghua.edu.cn",
+    "website": "xyizhan.github.io",
+    "github": "xyizhan",
+    "advisor": "Prof. Hongyan Liu",
+    "advisorUrl": "https://www.sem.tsinghua.edu.cn/info/1210/32067.htm",
+    "summary": "I am a PhD student in Management Science and Engineering (Information Systems) at the School of Economics and Management, Tsinghua University, advised by Prof. Hongyan Liu. My research focuses on causal inference and uplift modeling for personalized decision-making, including continuous-time treatment effects and recommender systems.",
+    "researchInterests": [
+      "Recommender Systems",
+      "Causal Inference",
+      "Generative Recommendation",
+      "LLM Agents",
+      "Reinforcement Learning"
+    ]
+  },
+  "education": [
+    {
+      "institution": "Tsinghua University",
+      "location": "Beijing, China",
+      "degree": "PhD Student",
+      "field": "Management Science and Engineering (Information Systems)",
+      "period": "Sep 2026 - Present",
+      "gpa": null,
+      "rank": null,
+      "details": [
+        "Advisor: Prof. Hongyan Liu",
+        "Research focus: causal learning, recommender systems, foundation models, and reinforcement learning"
+      ]
+    },
+    {
+      "institution": "Tsinghua University",
+      "location": "Beijing, China",
+      "degree": "Master of Management",
+      "field": "Management Science and Engineering (Information Systems)",
+      "period": "Sep 2024 - Jun 2026",
+      "gpa": "3.88/4.00",
+      "rank": null,
+      "details": [
+        "Advisor: Prof. Hongyan Liu",
+        "Selected coursework: Advanced Machine Learning; Machine Learning with Python; Business Intelligence; Data Analytics Strategy and Practice; Optimization Models and Methods"
+      ]
+    },
+    {
+      "institution": "Beihang University",
+      "location": "Beijing, China",
+      "degree": "Bachelor of Management",
+      "field": "Information Management and Information Systems",
+      "period": "Sep 2020 - Jun 2024",
+      "gpa": "3.88/4.00 (92.34/100)",
+      "rank": "1/191",
+      "details": [
+        "Selected coursework: Mathematical Analysis (96); Probability Theory (94); Modern Programming (96); Databases (98); Data Communications and Networks (99); Operations Research (94); Econometrics (97)"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "key": "liu2026camu",
+      "title": "Enhancing Multi-Valued Treatment Uplift Modeling with Knowledge Sharing and RCT Data",
+      "authors": [
+        "Jiaxiang Liu",
+        "Luo He",
+        "Zhenghao Zeng",
+        "Deqiang Kong",
+        "Funan Mu",
+        "Jiaming Zhang",
+        "Zilong Lu",
+        "Peng Jiang",
+        "Hongyan Liu"
+      ],
+      "venue": "Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+      "venueShort": "SIGIR 2026",
+      "year": 2026,
+      "pages": "4758-4762",
+      "doi": "10.1145/3805712.3808440",
+      "type": "Industry Paper",
+      "keywords": [
+        "Uplift Modeling",
+        "Causal Inference",
+        "RCT Data"
+      ],
+      "summary": "CAMU combines codebook-enhanced representations with cross-treatment self-attention to address sparsity and imbalance in multi-valued treatment uplift modeling. CAMUER further transfers unbiased signals from randomized trial data.",
+      "abstract": "Uplift modeling estimates individual-level treatment effects for personalized decisions in applications such as marketing and healthcare. Beyond binary treatments, many applications involve multi-valued treatments. As data are split across more groups, sparsity and imbalance pose challenges. We propose CAMU, which combines a Codebook-enhanced representation network that anchors representations across mini-batches to stabilize learning and facilitate distribution alignment, and a Cross-Treatment Self-Attention enhanced prediction network for treatment-aware knowledge sharing. We extend CAMU to CAMUER, which transfers unbiased signals from randomized controlled trial data via attention alignment and prediction-consistency distillation. The proposed model is deployed in Kuaishou's ad-serving system, serving tens of millions of users. Offline experiments and a large-scale online A/B test demonstrate consistent gains over baselines."
+    }
+  ],
+  "researchExperience": [
+    {
+      "title": "Causal Uplift Modeling with Randomized Trial Data",
+      "organization": "Tsinghua University",
+      "location": "Beijing, China",
+      "period": "Feb 2025 - Aug 2025",
+      "summary": "Developed CAMU and CAMUER for robust uplift estimation from large-scale observational data and limited randomized controlled trial data.",
+      "highlights": [
+        "Designed distribution-alignment objectives across treatment groups and observational/RCT domains to mitigate selection bias.",
+        "Introduced codebook-enhanced representations and cross-treatment self-attention to stabilize training and share information across sparse treatment heads.",
+        "Transferred unbiased signals from limited RCT data through attention alignment and prediction-consistency distillation.",
+        "Achieved a Qini coefficient of 0.2043 on a public benchmark and validated the approach in a large-scale online A/B test; the work was accepted at SIGIR 2026."
+      ]
+    }
+  ],
+  "industryExperience": [
+    {
+      "title": "Advertising Algorithm Research Intern",
+      "organization": "Meituan",
+      "location": "",
+      "period": "2026",
+      "summary": "Conducted research on causal uplift modeling for sequential advertising exposures.",
+      "highlights": [
+        "Studied how advertising treatment effects evolve across repeated, irregularly timed exposures.",
+        "First-author paper accepted to the AAAI-27 Main Technical Track (2027)."
+      ]
+    },
+    {
+      "title": "Algorithm Engineering Intern",
+      "organization": "Du Xiaoman Financial",
+      "location": "Beijing, China",
+      "period": "Nov 2024 - Jan 2025",
+      "summary": "Worked on causal uplift modeling and an LLM-based multi-agent system for intelligent outbound calling.",
+      "highlights": [
+        "Built a TARNet-based uplift model to estimate the incremental effect of human outbound calls and prioritize high-potential customers.",
+        "Used XGBoost feature importance to select behavioral, credit, and interaction features; the deployed model delivered relative improvements of 10.7% and 12.3% in 30-day loan-amount lift across two evaluation months.",
+        "Built a LangGraph multi-agent customer-service system backed by vLLM and Qwen 2.5 for low-latency interactions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Multi-Scenario, Multi-Task Ranking for Recommender Systems",
+      "role": "Algorithm Lead, University-Industry Collaboration",
+      "period": "Jul 2023 - Dec 2023",
+      "summary": "Applied multi-task, multi-scenario, and long-sequence modeling to the ranking stage of an e-commerce recommender system.",
+      "highlights": [
+        "Modeled CTR and CVR across scenarios, improving average offline CTR-AUC by nearly 2% and online CTR by 1.2%.",
+        "Added purchase and sharing sequences for a 0.8% offline CTR-AUC gain; extended click history from 200 to 2,000 with a SIM-style module for an additional 0.5% offline gain and 0.27% online CTR lift."
+      ]
+    },
+    {
+      "title": "Large-Scale Social Text Analysis",
+      "role": "Algorithm Lead",
+      "period": "Jul 2022 - Mar 2023",
+      "summary": "Developed sentiment-analysis models for social-media monitoring, brand reputation analysis, and market trend detection.",
+      "highlights": [
+        "Processed approximately four million comments per day and prepared 90,000 labeled samples using bag-of-words and Word2Vec representations.",
+        "Built Random Forest and SVM baselines with 89.3% and 91% accuracy, then developed a distilled BERT model with self-attention and Dice loss for class imbalance."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Outstanding Graduate",
+      "organization": "Tsinghua University",
+      "year": "Jun 2026"
+    },
+    {
+      "title": "National Scholarship",
+      "organization": "Ministry of Education of China",
+      "year": "2021-2022"
+    },
+    {
+      "title": "Outstanding Academic Scholarship, Special Prize (Top 5%)",
+      "organization": "Beihang University",
+      "year": "2021-2022"
+    },
+    {
+      "title": "First Prize Scholarship for Social Practice",
+      "organization": "Beihang University",
+      "year": "2022"
+    },
+    {
+      "title": "Second Prize Scholarship for Outstanding Social Work",
+      "organization": "Beihang University",
+      "year": "2022"
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Grade Leader",
+      "organization": "Beihang Student Science and Technology Volunteer Service Team",
+      "period": "Aug 2021 - Sep 2022",
+      "highlights": [
+        "Led more than ten volunteers in two summer science-education programs in Lyuliang, Shanxi; the team received a national Best Practice Team award.",
+        "Produced outreach videos that accumulated 8,186 views and 414 likes on Bilibili."
+      ]
+    },
+    {
+      "title": "Editor-in-Chief",
+      "organization": "Beihang University Student Media",
+      "period": "2021 - 2022",
+      "highlights": [
+        "Produced articles with more than 2,000 reads, edited two large-event videos, and mentored new contributors."
+      ]
+    },
+    {
+      "title": "Director, Academic Support Center",
+      "organization": "School of Economics and Management, Beihang University",
+      "period": "2021 - 2022",
+      "highlights": [
+        "Led more than ten members and organized five review lectures, two semesters of study check-ins, academic Q&A, and other peer-learning programs."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming",
+      "items": [
+        "Python",
+        "C",
+        "SQL",
+        "R",
+        "MATLAB"
+      ]
+    },
+    {
+      "category": "Machine Learning",
+      "items": [
+        "PyTorch",
+        "XGBoost",
+        "BERT",
+        "Causal Uplift Modeling",
+        "Recommender Systems"
+      ]
+    },
+    {
+      "category": "LLM Systems",
+      "items": [
+        "LangGraph",
+        "vLLM",
+        "Qwen 2.5",
+        "Multi-Agent Systems"
+      ]
+    },
+    {
+      "category": "Data & Analytics",
+      "items": [
+        "Stata",
+        "EViews",
+        "Microsoft Excel"
+      ]
+    }
+  ],
+  "languages": [
+    "English: TOEFL 101; GRE 321 + 3.0",
+    "Mandarin Chinese: Native",
+    "Italian: Elementary"
+  ],
+  "interests": [
+    "Guzheng (Grade 10)"
+  ],
+  "zhResume": {
+    "headline": "清华大学　经济管理学院｜管理科学与工程博士生",
+    "education": [
+      {
+        "institution": "清华大学",
+        "degree": "管理科学与工程（信息系统）博士研究生",
+        "period": "2026.09 - 至今",
+        "details": "导师：刘红岩教授；研究方向：因果学习、推荐系统、基础模型与强化学习"
+      },
+      {
+        "institution": "清华大学",
+        "degree": "管理科学与工程（信息系统）管理学硕士",
+        "period": "2024.09 - 2026.06",
+        "details": "GPA：3.88/4.00；核心课程：高级机器学习、商务智能、优化模型与方法"
+      },
+      {
+        "institution": "北京航空航天大学",
+        "degree": "信息管理与信息系统 管理学学士",
+        "period": "2020.09 - 2024.06",
+        "details": "专业排名：1/191；GPA：3.88/4.00（92.34/100）；国家奖学金获得者"
+      }
+    ],
+    "research": [],
+    "industry": [
+      {
+        "title": "美团｜广告算法实习生",
+        "meta": "第一作者｜AAAI 2027 主技术轨已录用",
+        "period": "2026",
+        "highlights": [
+          "研究方向：面向多次、不规则广告曝光的因果增益（uplift）建模，研究干预效果随时间的演化。"
+        ]
+      },
+      {
+        "title": "快手｜算法实习",
+        "meta": "第一作者｜SIGIR 2026 Industry Track",
+        "period": "2025.02 - 2026.01",
+        "highlights": [
+          "研究问题：面向广告场景的多值处理效应评估，研究处理组稀疏、样本分布不平衡及观察数据选择偏差，结合有限随机试验（RCT）数据提升因果估计。",
+          "模型设计：提出 CAMU，通过码本增强表征、分布对齐与跨处理组自注意力实现知识共享；拓展 CAMUER，以注意力对齐和预测一致性蒸馏迁移 RCT 数据中的无偏因果信息。",
+          "研究成果：公开数据集 Qini 系数达到 0.2043，并在快手广告系统通过大规模线上 A/B 测试验证；成果以第一作者论文发表于 SIGIR 2026 Industry Track。"
+        ]
+      },
+      {
+        "title": "度小满金融｜算法实习生",
+        "meta": "北京",
+        "period": "2024.11 - 2025.01",
+        "highlights": [
+          "外呼效果评估：基于 TARNet 估计人工外呼增量效应，以 XGBoost 筛选行为、授信与交互特征，优化客户排序。",
+          "业务效果：模型上线后，30 日放款额 Lift 在两个评估月份分别相对提升 10.7% 与 12.3%。",
+          "大模型系统：基于 LangGraph 构建多智能体客服系统，集成 vLLM 与 Qwen 2.5，实现低时延交互。"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "多场景多任务推荐系统精排模型",
+        "meta": "算法负责人｜校企合作",
+        "period": "2023.07 - 2023.12",
+        "highlights": [
+          "多任务与多场景建模：联合预测 CTR/CVR，各场景离线 CTR-AUC 平均提升近 2%，线上 A/B 测试 CTR 提升 1.2%。",
+          "长序列建模：融合购买与分享序列，离线 CTR-AUC 提升 0.8%；以 SIM 范式将点击历史由 200 扩至 2,000，额外取得 0.5% 离线增益与 0.27% 线上 CTR 提升。"
+        ]
+      }
+    ],
+    "honorsAndLeadership": [
+      "本科生国家奖学金（2022.12）；清华大学优良毕业生（2026.06）。",
+      "北航学习优秀特等奖学金、社会实践优秀一等奖学金（2022.12）。"
+    ],
+    "skills": [
+      "编程与框架：Python、SQL、R；PyTorch、XGBoost；LangGraph、vLLM、Qwen 2.5。",
+      "专业与语言：因果推断、Uplift 建模、推荐系统、大模型多智能体；TOEFL 101，GRE 321 + 3.0。"
+    ],
+    "researchInterests": "因果推断 · 推荐系统 · 大模型 · 强化学习"
+  }
+}

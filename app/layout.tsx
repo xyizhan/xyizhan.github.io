@@ -63,10 +63,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
-      >
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}
+    >
+      <body>
         <header className="site-header">
           <div className="shell nav-shell">
             <Link className="wordmark" href="/" aria-label="Jiaxiang Liu, home">
@@ -74,6 +75,7 @@ export default function RootLayout({
             </Link>
             <nav aria-label="Primary navigation">
               <Link href="/">Home</Link>
+              <Link href="/cv">CV</Link>
               <Link href="/publications">Publications</Link>
               <Link href="/blog">Blog</Link>
             </nav>
