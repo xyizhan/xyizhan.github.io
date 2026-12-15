@@ -20,10 +20,6 @@ export default function BlogPage() {
           An index of posts on recommendation, causal inference, generative
           models, agents, and sequential decision-making.
         </p>
-        <p className="page-lead">
-          <a href="/reading/" lang="zh-CN">原文画廊</a>
-          {" · "}An illustrated reading list of AI essays and interactive research.
-        </p>
       </section>
 
       <section className="section shell full-width-section blog-index">
