@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="由 Jiaxiang Liu 整理的 AI 阅读画廊。从 tabris 的推荐出发，按主题浏览原文、作者和中文导读。">
+<title>原文画廊 · Reading Room — Jiaxiang Liu</title>
+<style>
+:root{--ink:#1c1b18;--page:#f5f1e8;--red:#b84027;--teal:#2d5a4c;--muted:#646258;--hair:#c9c6b9;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button{border:0;padding:0;background:none}a{color:inherit;text-decoration:none}button:hover,a:hover{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1190px,91%);margin:auto}.bar,.row,.hero,.end,.filters,.meta,.actions,.tools,.byline,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar{border-bottom:1.5px solid;padding:18px 0}.brand{font:600 17px var(--serif);gap:9px}.logo{width:29px;height:25px}.tag{font:12px var(--mono);color:var(--muted);letter-spacing:1px}
+.hero{padding:33px 0 28px;align-items:end}.hero h1{font:700 clamp(41px,5.6vw,78px)/1.2 var(--serif);letter-spacing:-.05em;margin:0 0 12px}.hero i{font:italic clamp(24px,3.5vw,52px)/1 var(--serif);color:var(--red);letter-spacing:-.055em;margin-left:16px}
+.subtitle{color:var(--muted);margin:0;font-size:14px}.subtitle b{color:var(--ink)}.tools{gap:10px}.search{display:flex;align-items:center;gap:10px;border-bottom:1px solid;padding:9px 2px;width:264px}.search svg{width:19px;flex:none}.search input{outline:none;border:0;background:none;width:100%;font-size:14px}.search:focus-within{border-color:var(--red)}
+.filters{border-block:1px solid var(--hair);padding:12px 0;gap:12px;margin-bottom:23px;flex-wrap:wrap}.filters button,.filters select,.tools button{font-size:14px}.filters button{padding:6px 13px;border-radius:20px;white-space:nowrap}.filters button[aria-pressed=true]{color:var(--page);background:var(--ink)}.row,.actions{justify-content:start;gap:4px;flex-wrap:wrap}select{background:transparent;border:0;padding:6px 3px;max-width:180px;text-overflow:ellipsis}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 26px}article{display:flex;flex-direction:column;min-width:0;border-bottom:1px solid var(--hair);padding-bottom:14px}.cover{display:block;position:relative;overflow:hidden;width:100%;border-radius:4px;background:#e9e4d9}.plate{display:block;width:100%;transition:transform .4s}.cover:hover .plate{transform:scale(1.045)}.cover span{position:absolute;top:12px;left:14px;font:12px var(--mono);color:#26271f}.meta{margin:14px 0 7px;font-size:12px;color:var(--teal);font-weight:600}.meta button{line-height:1;color:var(--ink);padding:4px}.meta button[aria-pressed=true],.meta button:hover{color:var(--red)}
+h2{font:700 23px/1.4 var(--serif);margin:0 0 6px;letter-spacing:-.025em}h2 button{text-align:left}h2 button:hover{text-decoration:underline;text-underline-offset:4px}p{margin:0}.en{font:17px/1.3 var(--serif);overflow-wrap:anywhere}.author{margin:8px 0 12px;color:var(--muted);font-size:13px}.byline{margin-top:auto;font-size:13px;gap:8px}.byline button{color:var(--muted)}.visit{font-weight:600;color:var(--red);white-space:nowrap}.visit:hover{text-decoration:underline}.desc{font-size:14px;line-height:1.78;margin-bottom:17px;color:#49473e}
+#results{font:13px var(--mono);color:var(--muted);padding-left:10px}.end{border-top:1px solid;margin-top:52px;padding:20px 0 36px;color:var(--muted);font-size:13px}.empty{padding:64px 0;text-align:center;grid-column:1/-1}.empty button{color:var(--red);text-decoration:underline;margin-left:10px}
+dialog{max-width:min(620px,94vw);width:100%;max-height:89dvh;background:var(--page);border:none;color:inherit;padding:0;border-radius:8px}dialog::backdrop{background:#1c1b18aa}dialog .inner{padding:32px}dialog h2{font-size:29px;margin:15px 0 10px}dialog .desc{font-size:16px}dialog img{width:100%;margin-top:10px}dialog .visit{display:inline-block;background:var(--teal);padding:9px 18px;color:white;border-radius:4px}.src{margin-top:25px;border-top:1px solid var(--hair);padding-top:14px;font-size:14px}.src a{text-decoration:underline;text-underline-offset:4px}.close{font-size:24px;line-height:1;width:32px}.sources{color:var(--muted);font-size:13px;margin-top:14px}.small{font-size:13px;color:var(--teal)}#saveFilter{display:flex;align-items:center;gap:5px}#copy{font-size:13px}#saveFilter[aria-pressed=true]{background:var(--teal)}.actions{gap:14px}
+@media(max-width:1030px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:start;flex-wrap:wrap}.filters{gap:10px}.search{width:230px}}
+@media(max-width:650px){#grid{grid-template-columns:1fr;gap:25px}.hero{padding:24px 0 15px}.hero i{margin-left:9px;font-size:clamp(20px,5.7vw,32px)}.hero h1{font-size:clamp(35px,10vw,54px)}.subtitle{font-size:13px}.bar{padding:13px 0}.tools,.search{width:100%}.filters{margin-bottom:16px}.filters button{font-size:13px;padding:5px 10px}.end{align-items:start;flex-direction:column}.tag{font-size:10px}.actions{gap:8px}article h2{font-size:22px}dialog .inner{padding:20px}dialog h2{font-size:25px}.meta{margin:9px 0 5px}.row{gap:2px}select{max-width:155px}}
+@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header class="bar">
+<a class="brand" href="https://xyizhan.github.io/"><svg class="logo" viewBox="0 0 32 26" aria-hidden="true"><path d="M1 3l13 4v18L1 21zm30 0L18 7v18l13-4z" fill="#2d5a4c"/><path d="M6 0l10 4L26 0v3L16 7 6 3Z" fill="#c84b31"/></svg> Jiaxiang Liu</a>
+<div class="actions"><button id="random">随机读一篇</button><button id="export">导出书单 ↓</button></div>
+</header>
+<main>
+<section class="hero">
+<div><h1>原文画廊<i>Reading Room</i></h1><p class="subtitle" id="summary"></p></div>
+<div class="tools"><label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="搜索标题、作者或主题" placeholder="搜索标题、作者或主题"></label></div>
+</section>
+<nav class="filters" aria-label="筛选原文"><div class="row" id="tags"></div><div class="row"><select id="issue" aria-label="按推荐帖筛选"></select><button id="saveFilter" aria-pressed="false"></button><span id="results" aria-live="polite"></span></div></nav>
+<section id="grid" aria-label="阅读卡片"></section>
+</main>
+<footer class="end"><p>选文来自 tabris 🗝 的公开推荐 · 中文导读与插图由本站独立整理<br>原作版权归各自作者所有，收藏仅保存在当前浏览器。</p><a href="#top">返回顶部 ↑</a></footer>
+</div>
+<dialog id="detail" aria-labelledby="modalTitle"><div class="inner"><div class="bar"><span class="tag">READING ROOM</span><button class="close" aria-label="关闭">×</button></div><section id="body"></section></div></dialog>
+<script>
+const data=[{"category":"智能体","kind":"研究","cn":"智能体也需要管理学","title":"The New Science of Managing Agents","author":"Barrett Lattimer、Derek Chong 等","desc":"同一组智能体换个分工，结果为什么会变？从人的组织管理经验看任务拆分、监督和沟通。","url":"https://agent-sciences.org/blog/ams/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":1}]},{"category":"AI 进展","kind":"观点","cn":"难验证的任务，会挡住 AI 吗？","title":"“Unverifiable” tasks won’t stop AI progress","author":"Benjamin Todd","desc":"写作和研究品味没有标准答案。Todd 用不同领域的进展来说明，验证的难易程度如何影响学习速度。","url":"https://benjamintodd.org/p/verifiable-tasks","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":2}]},{"category":"机器学习","kind":"研究","cn":"每个神经元都该盯着同一个损失吗？","title":"Should Every Neuron Learn from the Same Global Loss?","author":"Yibo Jacky Zhang","desc":"只看公司股价，员工怎么知道自己的工作做得好不好？这个比喻引出了反向传播中的贡献分配问题。","url":"https://yiboz.me/blog/is-backpropagation-optimal.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":3}]},{"category":"生成视频","kind":"实验","cn":"写代码能替代视频扩散模型吗？","title":"Can LLMs Replace Video Diffusion Models?","author":"Qihang Cao、Haozhe Liu 等","desc":"把程序渲染和扩散生成的样片并排看，留意几何结构、人物运动和材质细节分别在哪一边更自然。","url":"https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":5}]},{"category":"机器学习","kind":"研究","cn":"用世界模型理解持续学习","title":"Continual learning is world modeling","author":"NeoCognition Team","desc":"做完任务后，应该记一条经验，还是更新一套可复用的环境规则？这篇比较了两种做法。","url":"https://neocognition.io/blog/continual-learning-is-world-modeling","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":7}]},{"category":"机器学习","kind":"教程","cn":"如何画出帕累托前沿","title":"How to Build a Pareto Front","author":"Yining Lu","desc":"让机器人跑得快又省电，最优解往往不止一个。沿着权重、方向和共享模型三条路线看多目标强化学习。","url":"https://yining610.github.io/blog/2026/how-to-build-a-pareto-front/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":9}]},{"category":"智能体","kind":"实践","cn":"人与智能体之间的协作层","title":"Lessons from designing the collaboration layer for human-agent teams","author":"Shannon Shen","desc":"任务会结束，项目上下文还要用。作者用长期会话的实践，解释怎样在人和智能体之间交接工作。","url":"https://www.agentsand.app/blog/collaboration-layer","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":11}]},{"category":"智能体","kind":"评测","cn":"怎样衡量个人助手的长期价值？","title":"PSIVal: Measuring Personal Superintelligence Over Long Horizons","author":"Meta AI","desc":"如果一项委托持续数周，目标还会变化，怎样判断助手究竟帮了多少忙？看 PSIVal 如何设计评测。","url":"https://research.meta.ai/blog/psival","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":12}]},{"category":"产业与社会","kind":"互动","cn":"走进 1,012 个行业","title":"The Next Industrial Revolution","author":"An Industrial Atlas","desc":"选一家工厂或一家报社，切换 AI 和机器人两种情景，看看哪些工作可以重新组织。","url":"https://industrial-atlas.netlify.app/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":13}]},{"category":"机器学习","kind":"互动","cn":"一本可以动手试的统计词典","title":"Gelman’s Handy Statistical Lexicon","author":"Nelson Amaya D · 据 Andrew Gelman 词典制作","desc":"从一个看不懂的统计概念开始，调节参数、运行模拟，观察样本里的规律怎样随之改变。","url":"https://gelman-lexicon-explorer.netlify.app/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":15}]},{"category":"AI 进展","kind":"访谈","cn":"AI 进步有速度上限吗？","title":"Does AI Progress Have a Speed Limit?","author":"Ajeya Cotra × Arvind Narayanan","desc":"从自动驾驶到旅行预订，两位研究者讨论现实测试需要的时间，会给模型进步带来多大限制。","url":"https://asteriskmag.com/issues/10/does-ai-progress-have-a-speed-limit","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"智能体","kind":"研究","cn":"多个智能体如何共同遵守规则？","title":"The political economy of multi-agent governance","author":"Anthropic · Societal Impacts","desc":"每个成员都在完成自己的目标，团队仍然可能失败。从集体行动的困境看治理机制。","url":"https://www.anthropic.com/research/multi-agent-governance","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"产业与社会","kind":"观点","cn":"从已经在工作的智能体谈对齐","title":"If misalignment is AI safety’s main problem, why are millions of superintelligent agents doing so little damage?","author":"Joshua Saxe","desc":"作者从已部署智能体的表现出发，追问我们对失控风险的直觉里，有哪些假设值得重新检验。","url":"https://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"产业与社会","kind":"观点","cn":"隐私保护与 AI 监督能否兼得？","title":"Privacy and oversight are not mutually exclusive","author":"Pegah Maham、Allan Dafoe、Andrew Trask","desc":"如何在不暴露敏感信息的情况下审查高风险使用？DeepMind Institute 讨论了可用的技术和适用边界。","url":"https://institute.deepmind.com/essays/privacy-and-oversight-are-not-mutually-exclusive/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"机器学习","kind":"教程","cn":"神经网络怎样学会特征？","title":"A tutorial on multi-index models: how neural networks learn features","author":"Eshaan Nichani","desc":"用多指标模型把高维问题化简，跟着图解观察神经元如何逐渐找到对预测有用的方向。","url":"https://eshaannichani.com/blog/multi-index-models/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]}]
+// Original vector covers. Each plate is drawn in a 360 × 154 coordinate system.
+function plate(i) {
+  const ink='#22221e', paper='#faf5e8', green='#28594c', red='#c84b31'
+  const bg=['#dfddc2','#efb594','#bed0c3','#f1ca7c','#a8c0ca','#e5b7aa','#d5c2a7','#bdd0c4','#e5b486','#d6d5b1','#eabfa1','#c0cbbb','#bcbfc8','#e8c882','#c4cfce'][i%15]
+  const seq=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('')
+  const line=(d,c=ink,w=1,f='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'"/>'
+  const dot=(x,y,r,c=ink,b='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'"/>'
+  const oval=(x,y,a,b,t,c=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" transform="rotate('+t+' '+x+' '+y+')" stroke="'+c+'" fill="none"/>'
+  const node=(x,y,r=9,c=paper)=>dot(x,y,r,c,ink)+dot(x,y,2)
+  const art=[
+    ()=>seq(5,j=>{let x=72+j*54;return line('M180 31L'+x+' 85')+seq(3,k=>line('M'+x+' 85l'+(k-1)*15+' 37')+dot(x+(k-1)*15,122,4,green))+node(x,85,10,j===2?ink:paper)})+dot(180,31,17,red)+dot(180,31,6,paper),
+    ()=>dot(186,77,55,paper)+seq(18,k=>oval(178,78,106,20,k*9,ink))+dot(178,78,18,red)+dot(265,63,7,ink),
+    ()=>seq(9,k=>seq(4,j=>line('M67 '+(17+k*15)+'L145 '+(28+j*33)+'L225 '+(25+j*34)+'L298 77',green,.62)))+seq(9,k=>dot(67,17+k*15,4))+seq(4,j=>node(145,28+j*33,8)+node(225,25+j*34,8,j===1?red:paper))+dot(298,77,14,red),
+    ()=>seq(7,k=>line('M'+(52+k*19)+' 37l110 -16v95l-110 16Z',ink,1,k===6?green:paper))+line('M207 50l41 21 -41 29Z',paper,1,paper),
+    ()=>dot(180,77,58,paper)+seq(13,k=>oval(180,77,k*4.8,58,22,green))+seq(7,k=>oval(180+Math.sin(.384)*(k-3)*15,77-Math.cos(.384)*(k-3)*15,Math.sqrt(3364-(k-3)**2*225),7,22,green))+oval(180,77,120,22,-19)+dot(277,42,10,red),
+    ()=>line('M70 16v114h220',ink,1.5)+seq(65,k=>dot(85+(k*71%195),125-(k*43%99)*Math.sqrt(1-((k*71%195)/195)**2),2,green))+line('M81 20Q260 18 285 125',red,3)+seq(5,k=>{let t=k/4;return node(81+358*t-154*t*t,20-4*t+109*t*t,5)}),
+    ()=>seq(2,j=>seq(14,k=>oval(140+j*80,77,55-k*2,55,k*3,j?red:green)))+dot(180,77,9),
+    ()=>line('M50 104H310')+seq(9,k=>{let h=20+Math.sin(k*1.6)*14+k*6;return line('M'+(60+k*30)+' 104v-'+h,ink,1)+node(60+k*30,104-h,6,k===8?red:paper)+dot(60+k*30,115,2)}),
+    ()=>dot(235,49,32,red)+line('M68 125V75l42 -24v24l42 -24v24l42 -24v24h80v50Z',ink,1,green)+seq(11,k=>line('M'+(79+k*18)+' 90v20',paper,7))+line('M255 75V24h10v51',ink,1,paper),
+    ()=>seq(14,k=>line('M50 125Q'+(100+k*3)+' 125 '+(149+k*5)+' '+(36+k*5)+'T310 125',green,1))+seq(53,k=>line('M'+(50+k*5)+' 126v-'+100*Math.exp(-((k-26)**2)/110),ink,2))+dot(180,26,9,red),
+    ()=>seq(30,k=>{let a=Math.PI*k/29;return line('M'+(180+110*Math.cos(a))+' '+(132-110*Math.sin(a))+'l'+(-18*Math.cos(a))+' '+18*Math.sin(a),ink,k%4?1:4)})+line('M174 128L250 49 186 134Z',red,2,red)+node(180,130,9),
+    ()=>seq(12,k=>{let a=k*Math.PI/6,x=180+95*Math.cos(a),y=77+58*Math.sin(a);return line('M'+x+' '+y+'L'+(180+95*Math.cos(a+2))+' '+(77+58*Math.sin(a+2)))+node(x,y,10,k%4?paper:red)}),
+    ()=>seq(9,k=>seq(5,j=>line('M'+(82+k*24)+' '+(36+j*22)+'l12 -6 -4 12Z',k===22-j*9?red:ink,1,k===22-j*9?red:paper))),
+    ()=>line('M58 77Q180 -33 302 77Q180 187 58 77Z',ink,1,paper)+seq(19,k=>oval(180,77,49,12,k*10,green))+dot(180,77,22,ink)+dot(188,69,7,paper),
+    ()=>seq(18,k=>line('M60 '+(40+k*5)+'C140 '+(-40+k*13)+' 200 '+(204-k*13)+' 300 '+(30+k*5),k%2?ink:green,1.2))+dot(180,77,9,red)
+  ]
+  return '<svg class="plate" aria-hidden="true" viewBox="0 0 360 154" style="background:'+bg+'">'+art[i%art.length]()+'</svg>'
+}
+
+const $=s=>document.querySelector(s)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const storageKey='tabris.gallery.saved.v1'
+let saved=new Set(),tag='全部',only=false,visible=[]
+try{ saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]')) }catch{}
+const mark=on=>'<svg width="16" height="19" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4Z" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+const issues=new Map(data.flatMap(a=>a.sources.map(s=>[s.id,s.title])))
+const topics=['全部',...new Set(data.map(a=>a.category))]
+$('#issue').innerHTML='<option value="">全部期次</option>'+[...issues].map(([id,title])=>'<option value="'+id+'">'+esc(title)+'</option>').join('')
+$('#summary').innerHTML='<b>tabris 🗝</b> 推荐　/　'+issues.size+' 期　/　<b>'+data.length+'</b> 篇原文与互动作品'
+function link(a){return '<a target="_blank" rel="noopener noreferrer" class="visit" href="'+esc(a.url)+'">阅读原文 ↗</a>'}
+function render(){
+ const query=$('#search').value.trim().toLowerCase().split(/\s+/),issue=$('#issue').value
+ visible=data.map((a,i)=>i).filter(i=>{
+  const a=data[i],hay=[a.category,a.kind,a.cn,a.title,a.author,a.desc,a.url,...a.sources.map(s=>s.title)].join(' ').toLowerCase()
+  return (!only||saved.has(a.url))&&(tag==='全部'||a.category===tag)&&(!issue||a.sources.some(s=>s.id===issue))&&query.every(w=>hay.includes(w))
+ })
+ $('#tags').innerHTML=topics.map((t,i)=>'<button data-tag="'+i+'" aria-pressed="'+(tag===t)+'">'+esc(t)+'</button>').join('')
+ $('#saveFilter').innerHTML=mark(only)+'收藏 '+saved.size
+ $('#saveFilter').setAttribute('aria-pressed',only)
+ $('#results').textContent=visible.length+' 篇'
+ $('#random').disabled=$('#export').disabled=!visible.length
+ $('#grid').innerHTML=visible.map(i=>{
+  const a=data[i],on=saved.has(a.url),id=String(i+1).padStart(2,'0')
+  return '<article><button class="cover" data-open="'+i+'" aria-label="查看 '+esc(a.cn)+'">'+plate(i)+'<span>№ '+id+'</span></button>'+
+  '<div class="meta"><span>'+esc(a.category)+'　/　'+esc(a.kind)+'</span><button data-save="'+i+'" aria-label="'+(on?'取消收藏':'收藏')+esc(a.cn)+'" aria-pressed="'+on+'">'+mark(on)+'</button></div>'+
+  '<h2><button data-open="'+i+'">'+esc(a.cn)+'</button></h2><p class="en" lang="en">'+esc(a.title)+'</p><p class="author">'+esc(a.author)+'</p><p class="desc">'+esc(a.desc)+'</p>'+
+  '<div class="byline"><button data-open="'+i+'">查看出处 ＋</button>'+link(a)+'</div></article>'
+ }).join('')||'<div class="empty">'+(only&&!saved.size?'点卡片右上角的书签，收藏想读的文章。':'没有找到匹配的原文。')+'<button id="reset">显示全部</button></div>'
+}
+const dlg=$('#detail')
+function show(i){
+ const a=data[i]
+ $('#body').innerHTML='<h2 id="modalTitle">'+esc(a.cn)+'</h2><p class="en">'+esc(a.title)+'</p><p class="author">'+esc(a.author)+'　·　'+esc(new URL(a.url).hostname)+'</p><p class="desc">'+esc(a.desc)+'</p><div class="actions">'+link(a)+'<button id="copy">复制原文链接</button></div>'+
+ a.sources.map(s=>'<div class="src"><span class="small">推荐出处　</span>tabris 🗝 · <a target="_blank" rel="noopener noreferrer" href="https://www.xiaohongshu.com/explore/'+s.id+'">'+esc(s.title)+' ↗</a>'+(s.figure?'　图 '+s.figure:'')+(s.image?'<img alt="笔记配图" src="'+s.image+'">':'')+'</div>').join('')
+ $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(a.url);$('#copy').textContent='链接已复制'}catch{window.prompt('复制原文链接',a.url)}}
+ dlg.showModal();dlg.scrollTop=0
+}
+$('.close').onclick=()=>dlg.close()
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+$('#search').oninput=$('#issue').onchange=render
+$('#saveFilter').onclick=()=>{only=!only;render()}
+$('#tags').onclick=e=>{if(e.target.dataset.tag){tag=topics[e.target.dataset.tag];render()}}
+$('#grid').onclick=e=>{
+ const el=e.target.closest('button');if(!el)return
+ if(el.id==='reset'){only=false;tag='全部';$('#issue').value=$('#search').value='';render();return}
+ if(el.dataset.open!==undefined)return show(+el.dataset.open)
+ const v=data[el.dataset.save].url
+ if(saved.has(v))saved.delete(v);else saved.add(v)
+ try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{$('#summary').textContent='浏览器未开启本地存储，收藏仅在本次打开时有效。'}
+ render();document.querySelector('[data-save="'+el.dataset.save+'"]')?.focus({preventScroll:true})
+}
+$('#random').onclick=()=>show(visible[Math.floor(Math.random()*visible.length)])
+$('#export').onclick=()=>{
+ const rows=visible.map(i=>{const a=data[i];return '## ['+a.title+']('+a.url+')\n\n'+a.cn+' · '+a.author+'\n\n'+a.desc+'\n\n'+a.sources.map(s=>'推荐帖《'+s.title+'》'+(s.figure?' 图 '+s.figure:'')).join('、')})
+ const b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['# 原文画廊 · tabris 推荐\n\n'+rows.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));b.download='reading-room.md';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)
+}
+render()
+</script>
+</body>
+</html>
