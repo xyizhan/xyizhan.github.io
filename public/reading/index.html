@@ -2,48 +2,539 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="AI 阅读画廊。从 tabris 的推荐出发，按主题浏览原文、作者和中文导读。">
 <meta name="robots" content="noindex, noarchive">
-<link rel="icon" href="data:," />
-<title>原文画廊 · Reading Room</title>
-<style>
-:root{--ink:#1c1b18;--page:#f5f1e8;--red:#b84027;--teal:#2d5a4c;--muted:#646258;--hair:#c9c6b9;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif;--mono:'SFMono-Regular',Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button{border:0;padding:0;background:none}a{color:inherit;text-decoration:none}button:hover,a:hover{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{width:min(1190px,91%);margin:auto}.bar,.row,.hero,.end,.filters,.meta,.actions,.tools,.byline,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.bar{border-bottom:1.5px solid;padding:18px 0}.brand{font:600 17px var(--serif);gap:9px}.logo{width:29px;height:25px}.tag{font:12px var(--mono);color:var(--muted);letter-spacing:1px}
-.hero{padding:33px 0 28px;align-items:end}.hero h1{font:700 clamp(41px,5.6vw,78px)/1.2 var(--serif);letter-spacing:-.05em;margin:0 0 12px}.hero i{font:italic clamp(24px,3.5vw,52px)/1 var(--serif);color:var(--red);letter-spacing:-.055em;margin-left:16px}
-.subtitle{color:var(--muted);margin:0;font-size:14px}.subtitle b{color:var(--ink)}.tools{gap:10px}.search{display:flex;align-items:center;gap:10px;border-bottom:1px solid;padding:9px 2px;width:264px}.search svg{width:19px;flex:none}.search input{outline:none;border:0;background:none;width:100%;font-size:14px}.search:focus-within{border-color:var(--red)}
-.filters{border-block:1px solid var(--hair);padding:12px 0;gap:12px;margin-bottom:23px;flex-wrap:wrap}.filters button,.filters select,.tools button{font-size:14px}.filters button{padding:6px 13px;border-radius:20px;white-space:nowrap}.filters button[aria-pressed=true]{color:var(--page);background:var(--ink)}.row,.actions{justify-content:start;gap:4px;flex-wrap:wrap}select{background:transparent;border:0;padding:6px 3px;max-width:180px;text-overflow:ellipsis}
-#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 26px}article{display:flex;flex-direction:column;min-width:0;border-bottom:1px solid var(--hair);padding-bottom:14px}.cover{display:block;position:relative;overflow:hidden;width:100%;border-radius:4px;background:#e9e4d9}.plate{display:block;width:100%;transition:transform .4s}.cover:hover .plate{transform:scale(1.045)}.cover span{position:absolute;top:12px;left:14px;font:12px var(--mono);color:#26271f}.meta{margin:14px 0 7px;font-size:12px;color:var(--teal);font-weight:600}.meta button{line-height:1;color:var(--ink);padding:4px}.meta button[aria-pressed=true],.meta button:hover{color:var(--red)}
-h2{font:700 23px/1.4 var(--serif);margin:0 0 6px;letter-spacing:-.025em}h2 button{text-align:left}h2 button:hover{text-decoration:underline;text-underline-offset:4px}p{margin:0}.en{font:17px/1.3 var(--serif);overflow-wrap:anywhere}.author{margin:8px 0 12px;color:var(--muted);font-size:13px}.byline{margin-top:auto;font-size:13px;gap:8px}.byline button{color:var(--muted)}.visit{font-weight:600;color:var(--red);white-space:nowrap}.visit:hover{text-decoration:underline}.desc{font-size:14px;line-height:1.78;margin-bottom:17px;color:#49473e}
-#results{font:13px var(--mono);color:var(--muted);padding-left:10px}.end{border-top:1px solid;margin-top:52px;padding:20px 0 36px;color:var(--muted);font-size:13px}.empty{padding:64px 0;text-align:center;grid-column:1/-1}.empty button{color:var(--red);text-decoration:underline;margin-left:10px}
-dialog{max-width:min(620px,94vw);width:100%;max-height:89dvh;background:var(--page);border:none;color:inherit;padding:0;border-radius:8px}dialog::backdrop{background:#1c1b18aa}dialog .inner{padding:32px}dialog h2{font-size:29px;margin:15px 0 10px}dialog .desc{font-size:16px}dialog img{width:100%;margin-top:10px}dialog .visit{display:inline-block;background:var(--teal);padding:9px 18px;color:white;border-radius:4px}.src{margin-top:25px;border-top:1px solid var(--hair);padding-top:14px;font-size:14px}.src a{text-decoration:underline;text-underline-offset:4px}.close{font-size:24px;line-height:1;width:32px}.sources{color:var(--muted);font-size:13px;margin-top:14px}.small{font-size:13px;color:var(--teal)}#saveFilter{display:flex;align-items:center;gap:5px}#copy{font-size:13px}#saveFilter[aria-pressed=true]{background:var(--teal)}.actions{gap:14px}
-@media(max-width:1030px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:start;flex-wrap:wrap}.filters{gap:10px}.search{width:230px}}
-@media(max-width:650px){#grid{grid-template-columns:1fr;gap:25px}.hero{padding:24px 0 15px}.hero i{margin-left:9px;font-size:clamp(20px,5.7vw,32px)}.hero h1{font-size:clamp(35px,10vw,54px)}.subtitle{font-size:13px}.bar{padding:13px 0}.tools,.search{width:100%}.filters{margin-bottom:16px}.filters button{font-size:13px;padding:5px 10px}.end{align-items:start;flex-direction:column}.tag{font-size:10px}.actions{gap:8px}article h2{font-size:22px}dialog .inner{padding:20px}dialog h2{font-size:25px}.meta{margin:9px 0 5px}.row{gap:2px}select{max-width:155px}}
-@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+<meta name="description" content="按帖子浏览 tabris 推荐的原文。查看标题、作者与中文导读，收藏想读的文章。">
+<link id="icon" rel="icon" href="data:,">
+<title>拾页 · Gleanings</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf8f2;--ink:#1c1b18;--muted:#6c685f;--rule:#dfdbd1;--red:#b74025;--dark:#245544;--serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+button,a,input{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer;text-decoration:none}button{padding:0;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,a:hover{color:var(--red)}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+svg{display:block}.ic{width:19px;height:19px;display:block;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+h1,h2,h3,p{margin:0}b,strong{font-weight:600}.frame{width:min(1140px,91%);margin-inline:auto}
+header,.brand,nav,.tools,.search,.toolbar,#subjects,.layouts,.buttons,footer,.dialogHead,.row,.side,.kicker,.heroMeta,.actions,.topLine,.src{display:flex;align-items:center}
+header{height:86px;gap:clamp(24px,6vw,94px)}.brand{gap:8px;white-space:nowrap}#logo svg{width:42px;height:42px}.brand b{font:900 29px/1 var(--serif);letter-spacing:-.04em}.brand i{font:italic 19px/1 Georgia,serif;margin-top:6px}
+nav{height:100%;gap:32px;font-weight:500;white-space:nowrap}nav button{height:100%;color:var(--muted);position:relative}nav button[aria-current]{color:var(--ink);font-weight:650}nav button[aria-current]:after{content:"";height:3px;border-radius:10px;background:#c84b31;position:absolute;bottom:19px;width:22px;left:calc(50% - 11px)}
+#count{font:12px var(--mono)}#count:empty{display:none}.tools{margin-left:auto;gap:7px}.search{gap:8px;height:37px;padding:0 10px 0 12px;border:1px solid #ddd8cb;border-radius:9px;color:var(--muted);background:#fffdf880}
+.search:focus-within{border-color:var(--dark);box-shadow:0 0 0 2px #24554422}.search .ic{width:16px}.search input{border:0;outline:0;background:transparent;font-size:14px;width:clamp(100px,11vw,160px);min-width:0;color:var(--ink);padding:0}kbd{font:12px var(--mono);border:1px solid var(--rule);padding:1px 5px;border-radius:4px}
+.sq{width:35px;height:35px;border-radius:7px;flex:none}.sq:hover,.sq:focus-visible{background:#1c1b1809}
+#mast{position:relative;isolation:isolate;display:flex;align-items:center;min-height:247px;background:#f0ebdd;border-radius:15px;overflow:hidden;padding:32px 4%;box-shadow:inset 0 0 0 1px #5a472008}
+.artwork{position:absolute;right:1.5%;top:0;height:100%;width:44%;z-index:-1;display:grid;place-items:center}.artwork svg{height:100%;width:100%;position:absolute}
+.story{width:61%}.kicker{color:var(--red);font:600 13px var(--mono);gap:11px;letter-spacing:.05em}.kicker:before{content:"";width:26px;border-top:2px solid}.kicker .sep{height:12px;border-left:1px solid #bf9177}
+h1{font:800 clamp(28px,3.33vw,44px)/1.28 var(--serif);letter-spacing:-.035em;margin:14px 0 12px;text-wrap:balance;overflow-wrap:anywhere}.heroMeta{font-size:14px;color:#635d50;gap:10px;flex-wrap:wrap}.heroMeta b{font-weight:600;color:var(--ink)}.buttons{margin-top:23px;gap:22px}
+.buttons button,.primary,.actions button,.actions a{font-size:14px;font-weight:500}.buttons .ic,.actions .ic{width:16px;height:16px}
+.primary,.visit{border-radius:8px;background:var(--ink);color:#fff;padding:10px 17px;display:inline-flex;align-items:center;gap:8px}.primary:hover,.visit:hover{background:var(--dark);color:white}#share{color:#544f46}#share:hover{color:var(--red)}
+#mast.short{min-height:170px}#mast.short .artwork{width:32%;right:6%}#mast.short .buttons{display:none}
+.toolbar{justify-content:space-between;gap:15px;margin:21px 0 8px;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+#subjects{flex-wrap:wrap;gap:5px}#subjects button{border-radius:22px;padding:7px 14px;font-size:14px;white-space:nowrap}#subjects button span{font:12px var(--mono);opacity:.74}#subjects [aria-pressed=true]{background:var(--dark);color:white}.layouts{padding:3px;border-radius:9px;background:#eeebe2}.layouts button{width:34px;height:29px;color:#7c796d}.layouts [aria-pressed=true]{background:#fffefa;color:var(--ink);box-shadow:0 1px 3px #1c1b1824;border-radius:6px}
+#feedback:empty{display:none}#feedback{padding:8px 0;color:var(--muted);font-size:13px}#feedback button,.empty button{color:var(--red);margin-left:14px}
+article{border-bottom:1px solid var(--rule)}.row{min-height:97px;gap:24px;padding:15px 6px}.opener{display:flex;align-items:center;text-align:left;gap:22px;flex:1;min-width:0;justify-content:start}
+.num{font:13px var(--mono);letter-spacing:.06em;color:#827d72;min-width:23px}.thumb{display:block;border-radius:6px;overflow:hidden;width:110px;flex:none}.plate{width:100%;height:100%;display:block}.thumb .plate{height:63px}
+.text{display:grid;gap:5px;min-width:0}.headline{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.015em}.sub,.credit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:13.5px}
+.side{gap:10px}.tag{font-size:13px;color:#53695c;min-width:80px}.tag:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--spot);margin:0 8px 2px 0}.side .ic{width:18px}.save[aria-pressed=true]{color:var(--red)}.save[aria-pressed=true] svg{fill:currentColor}.side .go{color:var(--ink);display:inline-flex;align-items:center;gap:5px;font-size:14px;margin:0 12px;padding:8px 0}.go:hover{color:var(--red)}.go .ic{width:16px}.expand{color:var(--muted)}.expand[aria-expanded=true] svg{transform:rotate(180deg)}
+article.open{background:#f1eee5;border-radius:8px}article.open .headline{color:var(--dark)}
+.extra{padding:0 8% 23px 184px;max-width:990px}
+.desc{color:#47453f;line-height:1.85;font-size:15px;margin:10px 0 15px}.credit{white-space:normal;font-size:14px;overflow-wrap:anywhere}.src{gap:6px;flex-wrap:wrap;font-size:13px;color:#696458;margin-top:15px}.src a{text-decoration:underline;text-decoration-color:#a8a297;text-underline-offset:4px}.actions{gap:18px}.actions .visit{padding:7px 14px}.actions button{color:var(--dark)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--dark);font-size:14px}details img{max-width:100%;max-height:70vh;margin-top:12px}
+#articles.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px}
+.tile{display:flex;flex-direction:column;padding-bottom:12px}.tile .thumb{width:100%;border-radius:9px}.tile .plate{height:auto}.topLine{justify-content:space-between;margin:10px 0 4px}.tile .headline{text-align:left;justify-content:start;margin-bottom:6px}.tile .credit{font-size:13px}.tile .bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:17px;font-size:14px}.bottom .go{display:flex;gap:5px;align-items:center;color:var(--red)}.bottom .ic{width:16px}
+#more{display:flex;justify-content:center;gap:12px;margin-top:22px}#more button{border-radius:8px;padding:9px 18px;border:1px solid var(--rule);font-size:14px}#more .ic{width:16px}
+footer{justify-content:space-between;gap:12px;margin-top:42px;padding:19px 0 35px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule)}footer a{white-space:nowrap}
+.empty{text-align:center;padding:55px 0;color:var(--muted);grid-column:1/-1}
+dialog{background:var(--paper);border:none;border-radius:16px;padding:26px;width:min(94vw,580px);color:inherit;max-height:86dvh;overscroll-behavior:contain}dialog::backdrop{background:#1d211f69;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}.dialogHead{justify-content:space-between;margin-bottom:20px}h2{font:800 26px/1.4 var(--serif)}#drawer .search input{width:100%}.listHead{font-size:13px;color:var(--muted);margin:17px 0 6px}
+.post{display:flex;align-items:center;gap:16px;padding:18px 10px;border-bottom:1px solid var(--rule);border-radius:6px;overflow-wrap:anywhere}.post[aria-current]{background:#eeeadf}.post .num{color:var(--red)}.post b{display:block;font-size:17px}.post small{display:block;color:var(--muted);margin-top:4px}.post .ic{margin-left:auto}
+#preview .plate{border-radius:9px;max-height:180px}#preview h2{margin:20px 0 9px}#notice{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;background:var(--ink);color:white;border-radius:9px;font-size:14px;white-space:nowrap;z-index:10}#notice.on{display:block}
+@media(max-width:1020px){header{gap:26px}.brand i{display:none}nav{gap:19px}.row,.opener{gap:15px}.side{gap:4px}.side .go{margin:0 5px}.thumb{width:88px}.thumb .plate{height:56px}.extra{padding-left:148px}.tag{min-width:69px}.toolbar{gap:8px}#subjects button{padding:7px 10px}#articles.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .plate{height:auto}}
+@media(max-width:800px){
+ header{height:auto;flex-wrap:wrap;gap:7px;padding:14px 0 0}nav{width:100%;order:3;height:43px;gap:27px}nav button[aria-current]:after{bottom:0}#mast{margin-top:14px;min-height:210px;padding:23px 4%}
+ #mast.short{min-height:150px}.story{width:67%}.artwork{width:37%;right:0}h1{font-size:26px}
+ .side .tag{display:none}.toolbar{margin-top:12px;padding-bottom:9px}.row{padding:13px 0;min-height:82px}.headline{font-size:16px}.side .go{font-size:0;gap:0;justify-content:center;width:30px;margin:0}.side .go svg{width:19px}.side{gap:1px}.num{display:none}.extra{padding:0 15px 19px 102px}
+ #subjects{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}#subjects::-webkit-scrollbar{display:none}.layouts{flex:none}.search input{width:145px}
+}
+@media(max-width:570px){
+ .frame{width:92%}.brand{gap:5px}#logo svg{width:33px;height:33px}.brand b{font-size:24px}.tools{gap:2px}.tools .sq{width:30px}.tools .search{height:32px;gap:5px;padding:0 7px}.search input{font-size:16px;width:clamp(92px,28vw,138px)}input::placeholder{font-size:13px}kbd{display:none}
+ nav{height:39px;font-size:14px}#mast{padding:19px;min-height:0;border-radius:10px}.story{width:100%}.kicker{font-size:11px;gap:7px}.kicker:before{width:17px}.artwork{height:125px;width:37%;right:-3%;top:auto;bottom:33px}.heroMeta{font-size:12px;gap:6px}h1{width:74%;font-size:clamp(23px,6.3vw,30px);line-height:1.27;margin:13px 0 10px;text-wrap:pretty}
+ .buttons{gap:16px;margin-top:18px}.buttons button{font-size:13px;gap:5px}.primary{padding:8px 12px}.buttons .ic{width:15px}.short .artwork{bottom:0;height:100%}#mast.short{min-height:135px}
+ #subjects{gap:3px;flex-wrap:wrap}#subjects button{font-size:12px;padding:5px 8px;gap:3px}#subjects button span{display:none}.toolbar{align-items:start;margin-bottom:0}.layouts{padding:2px}.layouts button{width:28px;height:25px}.layouts .ic{width:16px}
+ .opener,.row{gap:10px}.row{padding:14px 0}.headline{font-size:15px;line-height:1.42}.sub{font-size:12px}.side .sq{width:27px;height:36px}.side .go{width:26px}.thumb{width:61px;border-radius:5px}.thumb .plate{height:48px}.side .expand{display:none}.side{gap:4px}.extra{padding:0 15px 16px}.desc{font-size:14px}.open .row{padding-inline:6px}.open .thumb{display:none}
+ #articles.gallery{grid-template-columns:1fr;gap:23px}.tile .plate{height:auto}.tile .headline{font-size:19px}dialog{padding:19px}footer{font-size:11px}#more button{padding:8px 12px;font-size:13px}
+}
+@media(max-width:360px){.tools .search{width:107px}.tools .search input{width:72px}.artwork{bottom:47px}.buttons{gap:10px}.buttons button{font-size:12px}.tools .sq{width:28px}}
+.nowrap{white-space:nowrap}.thumb .plate{overflow:visible}.thumb .plate path,.thumb .plate ellipse{stroke-width:1.8px}
+article.open .sub{display:none}
+article.open .row{padding-bottom:9px;min-height:0}
+.extra .credit:first-child,#preview .credit:first-of-type{font:18px/1.35 Georgia,serif;color:var(--ink);margin-bottom:5px}
+.extra .actions .visit{display:none}
+.extra .src{margin-top:10px}
+.post[aria-current] b{color:var(--dark)}
+#postList .primary{margin-top:14px}
+@media(max-width:570px){
+ .layouts{position:absolute;right:4%;top:59px}#subjects{width:100%;justify-content:space-between;gap:0}#subjects button{padding:6px 5px;font-size:clamp(11px,3.4vw,14px)}#subjects button:first-child{padding-inline:10px}
+ #mast .artwork{width:41%;right:-1%;bottom:44px;height:110px}#mast.short .artwork{height:100%;bottom:0;right:1%}
+ h1{width:69%;font-size:clamp(23px,6.1vw,31px);text-wrap:balance}.short h1{width:auto}
+ .headline{text-wrap:pretty}.toolbar{margin-top:10px}.thumb .plate{transform:scale(1.17)}
+ .tile .thumb .plate{transform:none}.tile .thumb .plate path,.tile .thumb .plate ellipse{stroke-width:1px}
+ .side .sq,.side .go{height:42px;width:30px}.side{gap:1px}
+ article.open .row{padding:9px 10px 4px 15px}.extra .actions .visit{display:inline-flex}
+ .opener[aria-expanded=true] .headline:after{content:"  −";white-space:pre;color:var(--muted)}
+}
+@media(max-width:365px){header nav{gap:13px}.story h1{width:74%}#mast .artwork{width:36%;bottom:49px}#mast.short .artwork{width:36%}#subjects button{padding-inline:3px}}
+
 </style>
 </head>
 <body id="top">
-<div class="wrap">
-<header class="bar">
-<span class="brand"><svg class="logo" viewBox="0 0 32 26" aria-hidden="true"><path d="M1 3l13 4v18L1 21zm30 0L18 7v18l13-4z" fill="#2d5a4c"/><path d="M6 0l10 4L26 0v3L16 7 6 3Z" fill="#c84b31"/></svg> AI 阅读室</span>
-<div class="actions"><button id="random">随机读一篇</button><button id="export">导出书单 ↓</button></div>
+<header class="frame">
+  <div class="brand"><span id="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="拾页">
+  <rect x="5" y="7.5" width="23" height="31" rx="2" transform="rotate(-9 16.5 23)" fill="none" stroke="#1C1B18" stroke-width="3"/>
+  <path d="M14 9H32L40 17V43H14Z" fill="#1C1B18"/>
+  <path d="M32 9V17H40" fill="none" stroke="#F5F1E8" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M18.5 15.5h9M18.5 21.5h15M18.5 27.5h5" stroke="#F5F1E8" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="26" y="27" width="18.5" height="18.5" rx="2.5" fill="#C84B31" stroke="#F5F1E8" stroke-width="2.5" paint-order="stroke"/>
+  <path d="M31.6 31.4h7.3v10.2l-3.65-2.7-3.65 2.7Z" fill="#F5F1E8"/>
+</svg></span><b>拾页</b><i>Gleanings</i></div>
+  <nav aria-label="浏览方式">
+    <button data-page="posts">按帖子</button><button data-page="all">全部原文</button><button data-page="saved">我的收藏 <span id="count"></span></button>
+  </nav>
+  <div class="tools">
+    <label class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="搜索标题、作者" aria-label="搜索标题、作者或主题"><kbd>/</kbd></label>
+    <button class="sq" id="random" title="随机读一篇" aria-label="随机读一篇" data-icon="dice"></button>
+    <button class="sq" id="export" title="导出当前书单" aria-label="导出当前书单" data-icon="export"></button>
+  </div>
 </header>
-<main>
-<section class="hero">
-<div><h1>原文画廊<i>Reading Room</i></h1><p class="subtitle" id="summary"></p></div>
-<div class="tools"><label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="搜索标题、作者或主题" placeholder="搜索标题、作者或主题"></label></div>
-</section>
-<nav class="filters" aria-label="筛选原文"><div class="row" id="tags"></div><div class="row"><select id="issue" aria-label="按推荐帖筛选"></select><button id="saveFilter" aria-pressed="false"></button><span id="results" aria-live="polite"></span></div></nav>
-<section id="grid" aria-label="阅读卡片"></section>
+<main class="frame">
+  <div id="mast">
+    <div class="story">
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title"></h1>
+      <div class="heroMeta" id="meta"></div>
+      <div class="buttons" id="controls">
+        <button class="primary" id="directory"><span data-icon="contents"></span>帖子目录</button>
+        <button id="share"><span data-icon="link"></span>复制本帖链接</button>
+      </div>
+    </div>
+    <div class="artwork" aria-hidden="true"><svg viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="screen" width="3.1" height="3.1" patternUnits="userSpaceOnUse" patternTransform="rotate(19)"><circle cx="1" cy="1" r=".72" fill="#24241e"/></pattern>
+ <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0v4" stroke="#1c1b18" stroke-width="1.6"/></pattern>
+ <path id="spark" d="M0 -17Q1 -1 14 0Q1 1 0 17Q-1 1 -14 0Q-1 -1 0 -17" fill="currentColor"/>
+ <g id="leaves" stroke="#24241e" stroke-width="1.4" stroke-linejoin="round">
+ <path d="M218 210 Q167 173 42 184 L38 173 Q152 169 218 210Z" fill="#fffaf0"/>
+<path d="M218 209.78 Q167 167.3 45.6 178.5 L41.6 167.5 Q152 163 218 209.78Z" fill="#fffaf0"/>
+<path d="M218 209.56 Q167 161.6 49.2 173 L45.2 162 Q152 157 218 209.56Z" fill="#20231f"/>
+<path d="M218 209.34 Q167 155.9 52.8 167.5 L48.8 156.5 Q152 151 218 209.34Z" fill="#fffaf0"/>
+<path d="M218 209.12 Q167 150.2 56.4 162 L52.4 151 Q152 145 218 209.12Z" fill="#fffaf0"/>
+<path d="M218 208.9 Q167 144.5 60 156.5 L56 145.5 Q152 139 218 208.9Z" fill="#fffaf0"/>
+<path d="M218 208.68 Q167 138.8 63.6 151 L59.6 140 Q152 133 218 208.68Z" fill="#fffaf0"/>
+<path d="M218 208.46 Q167 133.1 67.2 145.5 L63.2 134.5 Q152 127 218 208.46Z" fill="#20231f"/>
+<path d="M218 208.24 Q167 127.4 70.8 140 L66.8 129 Q152 121 218 208.24Z" fill="#fffaf0"/>
+<path d="M218 208.02 Q167 121.69999999999999 74.4 134.5 L70.4 123.5 Q152 115 218 208.02Z" fill="#fffaf0"/>
+<path d="M218 207.8 Q167 116 78 129 L74 118 Q152 109 218 207.8Z" fill="#fffaf0"/>
+<path d="M218 207.58 Q167 110.3 81.6 123.5 L77.6 112.5 Q152 103 218 207.58Z" fill="#fffaf0"/>
+<path d="M218 207.36 Q167 104.6 85.2 118 L81.2 107 Q152 97 218 207.36Z" fill="#20231f"/>
+<path d="M218 207.14 Q167 98.89999999999999 88.80000000000001 112.5 L84.80000000000001 101.5 Q152 91 218 207.14Z" fill="#fffaf0"/>
+<path d="M218 206.92 Q167 93.2 92.4 107 L88.4 96 Q152 85 218 206.92Z" fill="#fffaf0"/>
+ </g>
+</defs>
+<circle cx="322" cy="114" r="91" fill="#cc4b2e"/>
+<path d="M243 69A91 91 0 0 0 398 164Q325 213 243 69Z" fill="url(#screen)" opacity=".65"/>
+<g transform="translate(20 3) rotate(-7 218 210)">
+<path d="M46 186L211 244L441 194L370 168L57 160Z" fill="url(#screen)"/>
+<path d="M20 172Q124 164 217 205Q295 163 413 169L410 183Q308 174 218 220Q133 177 23 186Z" fill="#22231d" stroke="#22231d" stroke-width="3"/>
+<use href="#leaves"/><use href="#leaves" transform="translate(436 0) scale(-1 1)"/>
+<path d="M218 209Q210 118 106 96L132 70Q211 100 218 209Z" fill="#fffaf0" stroke="#22231d" stroke-width="1.5"/>
+<path d="M218 209Q210 118 106 96L132 70Q211 100 218 209Z" fill="url(#lines)"/>
+<path d="M218 209Q218 137 148 101L166 41Q220 91 218 209Z" fill="#2d594b" stroke="#22231d" stroke-width="1.5"/>
+<path d="M218 209Q215 128 294 68L331 95Q255 113 218 209Z" fill="#fffaf0" stroke="#22231d" stroke-width="1.5"/>
+<path d="M219 207Q221 144 295 79L316 94Q250 115 219 207Z" fill="url(#screen)"/>
+<path d="M217 207Q226 158 258 116L255 69Q216 108 217 207Z" fill="#20231f"/>
+<path d="M163 188L120 229L116 211L95 215L133 182Z" fill="#cc4b2e" stroke="#22231d" stroke-width="1.2"/>
+</g>
+<path d="M60 119C-35 89 151 27 289 47S544 113 406 159" stroke="#24241e" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M126 41Q170 53 223 35L206 15Q160 35 126 41Z" fill="#fffaf0" stroke="#1c1b18" stroke-width="1.2"/>
+<path d="M126 41L186 28L152 29Z" fill="#1c1b18"/>
+<use href="#spark" transform="translate(85 68) scale(1.05)"/><use href="#spark" transform="translate(420 43) scale(.85)"/><use href="#spark" transform="translate(449 59) scale(.42)"/>
+<use href="#spark" transform="translate(51 91) scale(.5)" color="#c84b31"/>
+<circle fill="#1c1b18" cx="125" cy="82" r="3"/><circle fill="#1c1b18" cx="239" cy="50" r="4"/>
+<circle fill="#1c1b18" cx="461" cy="121" r="6"/>
+</svg></div>
+  </div>
+  <div class="toolbar">
+    <div id="subjects" role="group" aria-label="按主题筛选"></div>
+    <div class="layouts" role="group" aria-label="切换排版">
+      <button class="sq" aria-label="列表" title="列表" data-layout="list" data-icon="list"></button>
+      <button class="sq" aria-label="画廊" title="画廊" data-layout="gallery" data-icon="grid"></button>
+    </div>
+  </div>
+  <div id="feedback" aria-live="polite"></div>
+  <section id="articles" aria-label="原文列表"></section>
+  <div id="more"></div>
 </main>
-<footer class="end"><p>选文来自 tabris 🗝 的公开推荐 · 中文导读与插图由本站独立整理<br>原作版权归各自作者所有，收藏仅保存在当前浏览器。</p><a href="#top">返回顶部 ↑</a></footer>
-</div>
-<dialog id="detail" aria-labelledby="modalTitle"><div class="inner"><div class="bar"><span class="tag">READING ROOM</span><button class="close" aria-label="关闭">×</button></div><section id="body"></section></div></dialog>
+<footer class="frame"><span>拾页　/　选自 tabris 的推荐帖　·　收藏保存在当前浏览器</span><a href="#top" id="up">回到顶部 ↑</a></footer>
+<dialog id="drawer" aria-labelledby="dt">
+  <div class="dialogHead"><h2 id="dt">帖子目录</h2><button class="sq" data-close aria-label="关闭" data-icon="x"></button></div>
+  <label class="search"><span data-icon="search"></span><input id="find" type="search" placeholder="搜索帖子标题、推荐人" aria-label="搜索帖子" autofocus></label>
+  <div class="listHead" id="nposts"></div><div id="postList"></div>
+</dialog>
+<dialog id="detail" aria-labelledby="dt2">
+  <div class="dialogHead"><span class="kicker" id="kind"></span><button class="sq" data-close aria-label="关闭" data-icon="x"></button></div>
+  <div id="preview"></div>
+</dialog>
+<output role="status" id="notice"></output>
 <script>
-const data=[{"category":"智能体","kind":"研究","cn":"智能体也需要管理学","title":"The New Science of Managing Agents","author":"Barrett Lattimer、Derek Chong 等","desc":"同一组智能体换个分工，结果为什么会变？从人的组织管理经验看任务拆分、监督和沟通。","url":"https://agent-sciences.org/blog/ams/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":1}]},{"category":"AI 进展","kind":"观点","cn":"难验证的任务，会挡住 AI 吗？","title":"“Unverifiable” tasks won’t stop AI progress","author":"Benjamin Todd","desc":"写作和研究品味没有标准答案。Todd 用不同领域的进展来说明，验证的难易程度如何影响学习速度。","url":"https://benjamintodd.org/p/verifiable-tasks","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":2}]},{"category":"机器学习","kind":"研究","cn":"每个神经元都该盯着同一个损失吗？","title":"Should Every Neuron Learn from the Same Global Loss?","author":"Yibo Jacky Zhang","desc":"只看公司股价，员工怎么知道自己的工作做得好不好？这个比喻引出了反向传播中的贡献分配问题。","url":"https://yiboz.me/blog/is-backpropagation-optimal.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":3}]},{"category":"生成视频","kind":"实验","cn":"写代码能替代视频扩散模型吗？","title":"Can LLMs Replace Video Diffusion Models?","author":"Qihang Cao、Haozhe Liu 等","desc":"把程序渲染和扩散生成的样片并排看，留意几何结构、人物运动和材质细节分别在哪一边更自然。","url":"https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":5}]},{"category":"机器学习","kind":"研究","cn":"用世界模型理解持续学习","title":"Continual learning is world modeling","author":"NeoCognition Team","desc":"做完任务后，应该记一条经验，还是更新一套可复用的环境规则？这篇比较了两种做法。","url":"https://neocognition.io/blog/continual-learning-is-world-modeling","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":7}]},{"category":"机器学习","kind":"教程","cn":"如何画出帕累托前沿","title":"How to Build a Pareto Front","author":"Yining Lu","desc":"让机器人跑得快又省电，最优解往往不止一个。沿着权重、方向和共享模型三条路线看多目标强化学习。","url":"https://yining610.github.io/blog/2026/how-to-build-a-pareto-front/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":9}]},{"category":"智能体","kind":"实践","cn":"人与智能体之间的协作层","title":"Lessons from designing the collaboration layer for human-agent teams","author":"Shannon Shen","desc":"任务会结束，项目上下文还要用。作者用长期会话的实践，解释怎样在人和智能体之间交接工作。","url":"https://www.agentsand.app/blog/collaboration-layer","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":11}]},{"category":"智能体","kind":"评测","cn":"怎样衡量个人助手的长期价值？","title":"PSIVal: Measuring Personal Superintelligence Over Long Horizons","author":"Meta AI","desc":"如果一项委托持续数周，目标还会变化，怎样判断助手究竟帮了多少忙？看 PSIVal 如何设计评测。","url":"https://research.meta.ai/blog/psival","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":12}]},{"category":"产业与社会","kind":"互动","cn":"走进 1,012 个行业","title":"The Next Industrial Revolution","author":"An Industrial Atlas","desc":"选一家工厂或一家报社，切换 AI 和机器人两种情景，看看哪些工作可以重新组织。","url":"https://industrial-atlas.netlify.app/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":13}]},{"category":"机器学习","kind":"互动","cn":"一本可以动手试的统计词典","title":"Gelman’s Handy Statistical Lexicon","author":"Nelson Amaya D · 据 Andrew Gelman 词典制作","desc":"从一个看不懂的统计概念开始，调节参数、运行模拟，观察样本里的规律怎样随之改变。","url":"https://gelman-lexicon-explorer.netlify.app/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":15}]},{"category":"AI 进展","kind":"访谈","cn":"AI 进步有速度上限吗？","title":"Does AI Progress Have a Speed Limit?","author":"Ajeya Cotra × Arvind Narayanan","desc":"从自动驾驶到旅行预订，两位研究者讨论现实测试需要的时间，会给模型进步带来多大限制。","url":"https://asteriskmag.com/issues/10/does-ai-progress-have-a-speed-limit","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"智能体","kind":"研究","cn":"多个智能体如何共同遵守规则？","title":"The political economy of multi-agent governance","author":"Anthropic · Societal Impacts","desc":"每个成员都在完成自己的目标，团队仍然可能失败。从集体行动的困境看治理机制。","url":"https://www.anthropic.com/research/multi-agent-governance","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"产业与社会","kind":"观点","cn":"从已经在工作的智能体谈对齐","title":"If misalignment is AI safety’s main problem, why are millions of superintelligent agents doing so little damage?","author":"Joshua Saxe","desc":"作者从已部署智能体的表现出发，追问我们对失控风险的直觉里，有哪些假设值得重新检验。","url":"https://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"产业与社会","kind":"观点","cn":"隐私保护与 AI 监督能否兼得？","title":"Privacy and oversight are not mutually exclusive","author":"Pegah Maham、Allan Dafoe、Andrew Trask","desc":"如何在不暴露敏感信息的情况下审查高风险使用？DeepMind Institute 讨论了可用的技术和适用边界。","url":"https://institute.deepmind.com/essays/privacy-and-oversight-are-not-mutually-exclusive/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]},{"category":"机器学习","kind":"教程","cn":"神经网络怎样学会特征？","title":"A tutorial on multi-index models: how neural networks learn features","author":"Eshaan Nichani","desc":"用多指标模型把高维问题化简，跟着图解观察神经元如何逐渐找到对预测有用的方向。","url":"https://eshaannichani.com/blog/multi-index-models/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","figure":null}]}]
+const data=[{"category":"智能体","kind":"研究","cn":"智能体也需要管理学","title":"The New Science of Managing Agents","author":"Barrett Lattimer、Derek Chong 等","desc":"同一组智能体换个分工，结果为什么会变？从人的组织管理经验看任务拆分、监督和沟通。","url":"https://agent-sciences.org/blog/ams/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":0,"figure":1}]},{"category":"AI 进展","kind":"观点","cn":"难验证的任务，会挡住 AI 吗？","title":"“Unverifiable” tasks won’t stop AI progress","author":"Benjamin Todd","desc":"写作和研究品味没有标准答案。Todd 用不同领域的进展来说明，验证的难易程度如何影响学习速度。","url":"https://benjamintodd.org/p/verifiable-tasks","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":1,"figure":2}]},{"category":"机器学习","kind":"研究","cn":"每个神经元都该盯着同一个损失吗？","title":"Should Every Neuron Learn from the Same Global Loss?","author":"Yibo Jacky Zhang","desc":"只看公司股价，员工怎么知道自己的工作做得好不好？这个比喻引出了反向传播中的贡献分配问题。","url":"https://yiboz.me/blog/is-backpropagation-optimal.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":2,"figure":3}]},{"category":"生成视频","kind":"实验","cn":"写代码能替代视频扩散模型吗？","title":"Can LLMs Replace Video Diffusion Models?","author":"Qihang Cao、Haozhe Liu 等","desc":"把程序渲染和扩散生成的样片并排看，留意几何结构、人物运动和材质细节分别在哪一边更自然。","url":"https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":3,"figure":5}]},{"category":"机器学习","kind":"研究","cn":"用世界模型理解持续学习","title":"Continual learning is world modeling","author":"NeoCognition Team","desc":"做完任务后，应该记一条经验，还是更新一套可复用的环境规则？这篇比较了两种做法。","url":"https://neocognition.io/blog/continual-learning-is-world-modeling","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":4,"figure":7}]},{"category":"机器学习","kind":"教程","cn":"如何画出帕累托前沿","title":"How to Build a Pareto Front","author":"Yining Lu","desc":"让机器人跑得快又省电，最优解往往不止一个。沿着权重、方向和共享模型三条路线看多目标强化学习。","url":"https://yining610.github.io/blog/2026/how-to-build-a-pareto-front/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":5,"figure":9}]},{"category":"智能体","kind":"实践","cn":"人与智能体之间的协作层","title":"Lessons from designing the collaboration layer for human-agent teams","author":"Shannon Shen","desc":"任务会结束，项目上下文还要用。作者用长期会话的实践，解释怎样在人和智能体之间交接工作。","url":"https://www.agentsand.app/blog/collaboration-layer","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":6,"figure":11}]},{"category":"智能体","kind":"评测","cn":"怎样衡量个人助手的长期价值？","title":"PSIVal: Measuring Personal Superintelligence Over Long Horizons","author":"Meta AI","desc":"如果一项委托持续数周，目标还会变化，怎样判断助手究竟帮了多少忙？看 PSIVal 如何设计评测。","url":"https://research.meta.ai/blog/psival","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":7,"figure":12}]},{"category":"产业与社会","kind":"互动","cn":"走进 1,012 个行业","title":"The Next Industrial Revolution","author":"An Industrial Atlas","desc":"选一家工厂或一家报社，切换 AI 和机器人两种情景，看看哪些工作可以重新组织。","url":"https://industrial-atlas.netlify.app/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":8,"figure":13}]},{"category":"机器学习","kind":"互动","cn":"一本可以动手试的统计词典","title":"Gelman’s Handy Statistical Lexicon","author":"Nelson Amaya D · 据 Andrew Gelman 词典制作","desc":"从一个看不懂的统计概念开始，调节参数、运行模拟，观察样本里的规律怎样随之改变。","url":"https://gelman-lexicon-explorer.netlify.app/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":9,"figure":15}]},{"category":"AI 进展","kind":"访谈","cn":"AI 进步有速度上限吗？","title":"Does AI Progress Have a Speed Limit?","author":"Ajeya Cotra × Arvind Narayanan","desc":"从自动驾驶到旅行预订，两位研究者讨论现实测试需要的时间，会给模型进步带来多大限制。","url":"https://asteriskmag.com/issues/10/does-ai-progress-have-a-speed-limit","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":10,"figure":null}]},{"category":"智能体","kind":"研究","cn":"多个智能体如何共同遵守规则？","title":"The political economy of multi-agent governance","author":"Anthropic · Societal Impacts","desc":"每个成员都在完成自己的目标，团队仍然可能失败。从集体行动的困境看治理机制。","url":"https://www.anthropic.com/research/multi-agent-governance","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":11,"figure":null}]},{"category":"产业与社会","kind":"观点","cn":"从已经在工作的智能体谈对齐","title":"If misalignment is AI safety’s main problem, why are millions of superintelligent agents doing so little damage?","author":"Joshua Saxe","desc":"作者从已部署智能体的表现出发，追问我们对失控风险的直觉里，有哪些假设值得重新检验。","url":"https://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":12,"figure":null}]},{"category":"产业与社会","kind":"观点","cn":"隐私保护与 AI 监督能否兼得？","title":"Privacy and oversight are not mutually exclusive","author":"Pegah Maham、Allan Dafoe、Andrew Trask","desc":"如何在不暴露敏感信息的情况下审查高风险使用？DeepMind Institute 讨论了可用的技术和适用边界。","url":"https://institute.deepmind.com/essays/privacy-and-oversight-are-not-mutually-exclusive/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":13,"figure":null}]},{"category":"机器学习","kind":"教程","cn":"神经网络怎样学会特征？","title":"A tutorial on multi-index models: how neural networks learn features","author":"Eshaan Nichani","desc":"用多指标模型把高维问题化简，跟着图解观察神经元如何逐渐找到对预测有用的方向。","url":"https://eshaannichani.com/blog/multi-index-models/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":14,"figure":null}]}], issues=[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝"}];
+// Scalable post-grouped archive index for Reading Gallery.
+// Pure browser-compatible script exposing global createArchive(rows, issues).
+function createArchive(rows, issues) {
+  const rowList = Array.isArray(rows) ? rows : []
+  const rowCount = rowList.length
+
+  const rowText = new Array(rowCount)
+  const rowCategory = new Array(rowCount)
+  const rowUrl = new Array(rowCount)
+  const urlToRows = new Map()
+  const rowToIssues = new Array(rowCount)
+
+  // Normalize issues in expected order (deduplicating issue IDs if repeated).
+  const issueMeta = []
+  const issueById = new Map()
+  const issueSourceTitles = []
+  const rawIssues = Array.isArray(issues) ? issues : null
+
+  if (rawIssues) {
+    for (let i = 0; i < rawIssues.length; i++) {
+      const it = rawIssues[i]
+      if (!it || it.id == null) continue
+      const id = String(it.id)
+      if (issueById.has(id)) continue
+      issueById.set(id, issueMeta.length)
+      issueMeta.push({
+        id,
+        title: it.title == null ? '' : String(it.title),
+        author: it.author == null ? '' : String(it.author),
+      })
+      issueSourceTitles.push(new Set())
+    }
+  } else {
+    // Fallback if issues is omitted: derive issue order from row sources.
+    for (let i = 0; i < rowCount; i++) {
+      const sources = rowList[i] && Array.isArray(rowList[i].sources) ? rowList[i].sources : []
+      for (let j = 0; j < sources.length; j++) {
+        const s = sources[j]
+        if (!s || s.id == null) continue
+        const id = String(s.id)
+        if (issueById.has(id)) continue
+        issueById.set(id, issueMeta.length)
+        issueMeta.push({
+          id,
+          title: s.title == null ? '' : String(s.title),
+          author: s.author == null ? '' : String(s.author),
+        })
+        issueSourceTitles.push(new Set())
+      }
+    }
+  }
+
+  const issueCount = issueMeta.length
+  const issueDedup = new Array(issueCount)
+  for (let g = 0; g < issueCount; g++) issueDedup[g] = new Map()
+
+  const orphanRows = []
+  let seq = 0
+
+  function toNum(v) {
+    if (typeof v === 'number' && Number.isFinite(v)) return v
+    if (typeof v === 'string' && v.trim() !== '') {
+      const n = Number(v)
+      if (Number.isFinite(n)) return n
+    }
+    return Infinity
+  }
+
+  for (let i = 0; i < rowCount; i++) {
+    const a = rowList[i] || {}
+    const cat = a.category == null ? '' : String(a.category)
+    const url = a.url == null ? '' : String(a.url)
+    rowCategory[i] = cat
+    rowUrl[i] = url
+    rowToIssues[i] = []
+
+    // Article searchable haystack: never mix in other posts' titles.
+    rowText[i] = [
+      cat,
+      a.kind,
+      a.cn,
+      a.title,
+      a.author,
+      a.desc,
+      url,
+    ]
+      .filter((v) => v != null && v !== '')
+      .join(' ')
+      .toLowerCase()
+
+    if (url) {
+      let bucket = urlToRows.get(url)
+      if (!bucket) {
+        bucket = []
+        urlToRows.set(url, bucket)
+      }
+      bucket.push(i)
+    }
+
+    const sources = Array.isArray(a.sources) ? a.sources : []
+    if (!sources.length) {
+      orphanRows.push(i)
+      continue
+    }
+
+    for (let j = 0; j < sources.length; j++) {
+      const s = sources[j]
+      if (!s || s.id == null) continue
+      const g = issueById.get(String(s.id))
+      if (g === undefined) continue
+
+      if (s.title != null && s.title !== '') issueSourceTitles[g].add(String(s.title))
+
+      const pos = toNum(s.position)
+      const fig = toNum(s.figure)
+      const order = seq++
+      const map = issueDedup[g]
+      const prev = map.get(i)
+      if (!prev || pos < prev.pos || (pos === prev.pos && fig < prev.fig)) {
+        map.set(i, { idx: i, pos, fig, order })
+      }
+    }
+  }
+
+  // Finalize per-issue sorted unique article lists, search haystacks, and category index.
+  const issueEntries = new Array(issueCount)
+  const issueText = new Array(issueCount)
+  const nonEmptyIssues = []
+  const catToIssues = new Map()
+
+  for (let g = 0; g < issueCount; g++) {
+    const meta = issueMeta[g]
+    const parts = [meta.title, meta.author]
+    issueSourceTitles[g].forEach((t) => {
+      if (t !== meta.title) parts.push(t)
+    })
+    issueText[g] = parts.filter(Boolean).join(' ').toLowerCase()
+
+    const list = Array.from(issueDedup[g].values())
+    list.sort((a, b) => a.pos - b.pos || a.fig - b.fig || a.order - b.order || a.idx - b.idx)
+
+    const arr = new Int32Array(list.length)
+    const seenCats = new Set()
+    for (let k = 0; k < list.length; k++) {
+      const idx = list[k].idx
+      arr[k] = idx
+      rowToIssues[idx].push(g)
+      const cat = rowCategory[idx]
+      if (cat && !seenCats.has(cat)) {
+        seenCats.add(cat)
+        let issuesForCat = catToIssues.get(cat)
+        if (!issuesForCat) {
+          issuesForCat = []
+          catToIssues.set(cat, issuesForCat)
+        }
+        issuesForCat.push(g)
+      }
+    }
+    issueEntries[g] = arr
+    if (arr.length) nonEmptyIssues.push(g)
+  }
+
+  // Reusable generation-stamped buffers to avoid per-query allocations.
+  const seenStamp = new Int32Array(rowCount)
+  const rowMaskStamp = new Int32Array(rowCount)
+  const rowMaskCache = new Int32Array(rowCount)
+  const issueStamp = new Int32Array(issueCount)
+  let stamp = 0
+
+  function select(options) {
+    const opts = options || {}
+    const rawQuery = opts.query == null ? '' : String(opts.query)
+    const filterCat = opts.category == null ? '' : String(opts.category)
+    const saved = opts.saved == null ? null : opts.saved
+    const targetIssueId = opts.issueId == null ? '' : String(opts.issueId)
+
+    if (saved !== null && saved.size === 0) {
+      return { indices: [], groups: [] }
+    }
+
+    const trimmed = rawQuery.trim().toLowerCase()
+    const terms = trimmed ? trimmed.split(/\s+/) : []
+    const termCount = terms.length
+    const useBitmask = termCount > 0 && termCount <= 30
+    const fullMask = useBitmask ? (1 << termCount) - 1 : 0
+
+    // Determine candidate issue indices (strictly in issues order).
+    let candidateIssues
+    if (targetIssueId) {
+      const g = issueById.get(targetIssueId)
+      if (g === undefined || !issueEntries[g].length) {
+        return { indices: [], groups: [] }
+      }
+      candidateIssues = [g]
+    } else if (saved !== null && saved.size * 4 < nonEmptyIssues.length) {
+      stamp += 1
+      if (stamp >= 0x7fffffff) {
+        seenStamp.fill(0)
+        rowMaskStamp.fill(0)
+        issueStamp.fill(0)
+        stamp = 1
+      }
+      candidateIssues = []
+      saved.forEach((url) => {
+        const rList = urlToRows.get(url)
+        if (!rList) return
+        for (let i = 0; i < rList.length; i++) {
+          const r = rList[i]
+          if (filterCat && rowCategory[r] !== filterCat) continue
+          const gList = rowToIssues[r]
+          for (let j = 0; j < gList.length; j++) {
+            const g = gList[j]
+            if (issueStamp[g] !== stamp) {
+              issueStamp[g] = stamp
+              candidateIssues.push(g)
+            }
+          }
+        }
+      })
+      candidateIssues.sort((a, b) => a - b)
+    } else if (filterCat) {
+      candidateIssues = catToIssues.get(filterCat) || []
+    } else {
+      candidateIssues = nonEmptyIssues
+    }
+
+    stamp += 1
+    if (stamp >= 0x7fffffff) {
+      seenStamp.fill(0)
+      rowMaskStamp.fill(0)
+      issueStamp.fill(0)
+      stamp = 1
+    }
+
+    const indices = []
+    const groups = []
+
+    function getRowMask(idx) {
+      if (rowMaskStamp[idx] !== stamp) {
+        const hay = rowText[idx]
+        let m = 0
+        for (let b = 0; b < termCount; b++) {
+          if (hay.includes(terms[b])) m |= 1 << b
+        }
+        rowMaskCache[idx] = m
+        rowMaskStamp[idx] = stamp
+      }
+      return rowMaskCache[idx]
+    }
+
+    for (let c = 0; c < candidateIssues.length; c++) {
+      const g = candidateIssues[c]
+      const entries = issueEntries[g]
+      const total = entries.length
+      if (!total) continue
+
+      let needMask = 0
+      let remainingTerms = null
+      if (useBitmask) {
+        const iHay = issueText[g]
+        let iMask = 0
+        for (let b = 0; b < termCount; b++) {
+          if (iHay.includes(terms[b])) iMask |= 1 << b
+        }
+        needMask = fullMask & ~iMask
+      } else if (termCount > 30) {
+        const iHay = issueText[g]
+        remainingTerms = []
+        for (let b = 0; b < termCount; b++) {
+          if (!iHay.includes(terms[b])) remainingTerms.push(terms[b])
+        }
+      }
+
+      const matched = []
+      for (let k = 0; k < total; k++) {
+        const idx = entries[k]
+        if (filterCat && rowCategory[idx] !== filterCat) continue
+        if (saved !== null && !saved.has(rowUrl[idx])) continue
+
+        if (needMask) {
+          if ((getRowMask(idx) & needMask) !== needMask) continue
+        } else if (remainingTerms && remainingTerms.length) {
+          const hay = rowText[idx]
+          let ok = true
+          for (let b = 0; b < remainingTerms.length; b++) {
+            if (!hay.includes(remainingTerms[b])) {
+              ok = false
+              break
+            }
+          }
+          if (!ok) continue
+        }
+
+        matched.push(idx)
+        if (seenStamp[idx] !== stamp) {
+          seenStamp[idx] = stamp
+          indices.push(idx)
+        }
+      }
+
+      if (matched.length) {
+        const meta = issueMeta[g]
+        groups.push({
+          id: meta.id,
+          title: meta.title,
+          author: meta.author,
+          indices: matched,
+          total,
+        })
+      }
+    }
+
+    // Include sourceless rows in top-level indices when not filtering by issueId.
+    if (orphanRows.length && !targetIssueId) {
+      for (let k = 0; k < orphanRows.length; k++) {
+        const idx = orphanRows[k]
+        if (filterCat && rowCategory[idx] !== filterCat) continue
+        if (saved !== null && !saved.has(rowUrl[idx])) continue
+        if (useBitmask) {
+          if ((getRowMask(idx) & fullMask) !== fullMask) continue
+        } else if (termCount > 30) {
+          const hay = rowText[idx]
+          let ok = true
+          for (let b = 0; b < termCount; b++) {
+            if (!hay.includes(terms[b])) {
+              ok = false
+              break
+            }
+          }
+          if (!ok) continue
+        }
+        if (seenStamp[idx] !== stamp) {
+          seenStamp[idx] = stamp
+          indices.push(idx)
+        }
+      }
+    }
+
+    return { indices, groups }
+  }
+
+  return { select }
+}
+
+if (typeof module === 'object' && module && module.exports) {
+  module.exports = { createArchive }
+}
+
 // Original vector covers. Each plate is drawn in a 360 × 154 coordinate system.
 function plate(i) {
   const ink='#22221e', paper='#faf5e8', green='#28594c', red='#c84b31'
@@ -73,64 +564,229 @@ function plate(i) {
   return '<svg class="plate" aria-hidden="true" viewBox="0 0 360 154" style="background:'+bg+'">'+art[i%art.length]()+'</svg>'
 }
 
-const $=s=>document.querySelector(s)
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const storageKey='tabris.gallery.saved.v1'
-let saved=new Set(),tag='全部',only=false,visible=[]
-try{ saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]')) }catch{}
-const mark=on=>'<svg width="16" height="19" viewBox="0 0 16 20" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4Z" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
-const issues=new Map(data.flatMap(a=>a.sources.map(s=>[s.id,s.title])))
-const topics=['全部',...new Set(data.map(a=>a.category))]
-$('#issue').innerHTML='<option value="">全部期次</option>'+[...issues].map(([id,title])=>'<option value="'+id+'">'+esc(title)+'</option>').join('')
-$('#summary').innerHTML='<b>tabris 🗝</b> 推荐　/　'+issues.size+' 期　/　<b>'+data.length+'</b> 篇原文与互动作品'
-function link(a){return '<a target="_blank" rel="noopener noreferrer" class="visit" href="'+esc(a.url)+'">阅读原文 ↗</a>'}
+'use strict'
+const $ = s=>document.querySelector(s)
+const escapeText = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const svgPaths={
+  search:'M17 10.5a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0Zm-2 5 6 6',
+  dice:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 7h.6M16 7h.6M11.7 12h.6M7 17h.6M16 17h.6',
+  export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  contents:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
+  link:'M10 14l4-4m-1 7-2 2a4.95 4.95 0 0 1-7-7l4-4m3-1 2-2a4.95 4.95 0 0 1 7 7l-4 4',
+  list:'M3 5h18M3 12h18M3 19h18',
+  grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+  save:'M6 3h12v18l-6-4-6 4Z', go:'M5 19 19 5M6 5h13v13',
+  down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6', x:'M5 5l14 14M19 5 5 19',
+  check:'m4 12 5 5L20 6', next:'m9 5 7 7-7 7'
+}
+const icon=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+svgPaths[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+$('#icon').href=URL.createObjectURL(new Blob([$('#logo').innerHTML],{type:'image/svg+xml'}))
+
+const storeKey='tabris.gallery.saved.v1'
+let saved=new Set(),layout='list'
+try {
+  saved=new Set(JSON.parse(localStorage.getItem(storeKey)||'[]'))
+  if(localStorage.getItem('glean.layout')==='gallery')layout='gallery'
+}catch{}
+const index=createArchive(data,issues)
+const posts=index.select().groups
+const categories=[...new Set(data.map(a=>a.category))]
+const postMap=new Map(posts.map((p,i)=>[p.id,{...p,number:posts.length-i}]))
+const pad=n=>String(n).padStart(2,'0')
+const list=$('#articles'), search=$('#query'), drawer=$('#drawer'), detail=$('#detail')
+let mode='posts', current=postMap.get(posts[0].id), category='', expanded=-1, limit=6, visible=[], shown=[], dirLimit=20, timer
+function notify(msg){
+  clearTimeout(timer)
+  const box=$('#notice')
+  box.textContent=msg;box.classList.add('on')
+  timer=setTimeout(()=>box.classList.remove('on'),2000)
+}
+async function copy(value,button){
+  try{
+    await navigator.clipboard.writeText(value)
+    const old=button.innerHTML
+    button.disabled=true;button.textContent='已复制'
+    setTimeout(()=>{button.disabled=false;button.innerHTML=old},1700)
+  }catch{window.prompt('复制链接',value)}
+}
+function postHash(id){return '#post/'+id}
+function openDialog(el){
+  el.showModal();el.scrollTop=0
+}
+function routing(){
+  drawer.close();detail.close()
+  const hash=location.hash.slice(1)
+  const next=postMap.get(hash.split('/')[1])
+  mode=['saved','all'].includes(hash)?hash:'posts'
+  if(mode==='posts')current=next||postMap.get(posts[0].id)
+  category=search.value=''; resetList();window.scrollTo(0,0)
+  if(hash.startsWith('post/')&&!next)notify('未找到该帖，已打开最新一帖')
+}
+function navigate(hash){
+  if(location.hash===hash)routing()
+  else location.hash=hash
+}
+window.addEventListener('hashchange',routing)
+function directory(){
+  $('#find').value='';dirLimit=20
+  drawDirectory();openDialog(drawer)
+}
+function drawDirectory(){
+  const words=$('#find').value.trim().toLowerCase().split(/\s+/)
+  const groups=[...postMap.values()].filter(g=>{
+    const title=(g.author+' '+g.title).toLowerCase()
+    return words.every(w=>title.includes(w)) || (words.length===1 && words[0]===pad(g.number))
+  })
+  $('#nposts').textContent=groups.length+' 帖 · '+groups.reduce((n,g)=>n+g.total,0)+' 次推荐'
+  $('#postList').innerHTML=groups.slice(0,dirLimit).map(g=>{
+    const active=mode==='posts'&&current.id===g.id
+    return '<a class="post" href="'+postHash(g.id)+'" '+(active?'aria-current="page"':'')+'><span class="num">'+pad(g.number)+'</span><span><b>'+escapeText(g.title)+'</b><small>'+escapeText(g.author)+'　·　'+g.total+' 篇原文</small></span>'+icon(active?'check':'next')+'</a>'
+  }).join('')+(groups.length>dirLimit?'<button class="primary" id="dirMore">更多帖子</button>':'')||'<p class="empty">没有找到相关帖子。</p>'
+}
+$('#find').oninput=()=>{dirLimit=20;drawDirectory()}
+$('#directory').onclick=directory
+if(location.protocol!=='https:')$('#share').remove()
+else $('#share').onclick=e=>{
+  const base=location.origin+location.pathname
+  copy(base+postHash(current.id),e.currentTarget)
+}
+function original(a,cls='go'){
+  return '<a class="'+cls+'" target="_blank" rel="noopener noreferrer" href="'+escapeText(a.url)+'" aria-label="阅读原文 '+escapeText(a.title)+'">原文'+icon('go')+'</a>'
+}
+function bookmark(i){
+  const a=data[i], on=saved.has(a.url), name=on?'取消收藏':'收藏'
+  return '<button class="sq save" data-save="'+i+'" title="'+name+'" aria-label="'+name+' '+escapeText(a.cn)+'" aria-pressed="'+on+'">'+icon('save')+'</button>'
+}
+function categoryTag(a){
+  const color=['#41705d','#c36b32','#546b9a','#a27e31','#9c5861'][categories.indexOf(a.category)%5]
+  return '<span class="tag" style="--spot:'+color+'">'+escapeText(a.category)+'</span>'
+}
+function intro(i){
+  const a=data[i]
+  const src=a.sources.map(s=>'<div class="src"><span>推荐帖</span><a href="'+postHash(s.id)+'">'+escapeText(s.title)+'</a>'+(s.figure?' · 图 '+Number(s.figure):'')+
+    '<a target="_blank" rel="noopener noreferrer" href="https://www.xiaohongshu.com/explore/'+s.id+'">小红书 ↗</a></div>'+
+    (s.image?'<details><summary>查看本机配图</summary><img loading="lazy" alt="原帖配图" src="'+s.image+'"></details>':'')).join('')
+  return '<p class="credit" lang="en">'+escapeText(a.title)+'</p><p class="credit">'+escapeText(a.author)+' · '+escapeText(a.kind)+'</p><p class="desc">'+escapeText(a.desc)+'</p><div class="actions">'+original(a,'visit')+'<button data-copy="'+i+'">'+icon('link')+'复制原文链接</button></div>'+src
+}
+function item(i,n){
+  const a=data[i],open=expanded===i
+  const label=escapeText(a.cn),credit=escapeText(a.author)
+  const art='<span class="thumb">'+plate(i)+'</span>'
+  if(layout==='gallery')return '<article class="tile"><button data-preview="'+i+'" aria-label="查看 '+label+'">'+art+'</button><div class="topLine">'+categoryTag(a)+bookmark(i)+'</div><button class="headline" data-preview="'+i+'">'+label+'</button><p class="credit">'+credit+'</p><div class="bottom"><button data-preview="'+i+'">导读与出处</button>'+original(a)+'</div></article>'
+  const attr=' data-expand="'+i+'" aria-expanded="'+open+'" aria-controls="intro-'+i+'"'
+  return '<article'+(open?' class="open"':'')+'><div class="row"><button class="opener"'+attr+'><span class="num">'+pad(n+1)+'</span>'+art+'<span class="text"><span class="headline">'+label+'</span><span class="sub">'+credit+'　·　'+escapeText(a.kind)+'</span></span></button><div class="side">'+categoryTag(a)+bookmark(i)+original(a)+'<button class="sq expand"'+attr+' aria-label="'+(open?'收起':'展开')+'导读">'+icon('down')+'</button></div></div><div id="intro-'+i+'" class="extra" '+(open?'':'hidden')+'>'+(open?intro(i):'')+'</div></article>'
+}
+function preview(i){
+  const a=data[i]
+  $('#kind').textContent=a.category+' / '+a.kind
+  $('#preview').innerHTML=plate(i)+'<div class="topLine"><h2 id="dt2">'+escapeText(a.cn)+'</h2>'+bookmark(i)+'</div>'+intro(i)
+  openDialog(detail)
+}
 function render(){
- const query=$('#search').value.trim().toLowerCase().split(/\s+/),issue=$('#issue').value
- visible=data.map((a,i)=>i).filter(i=>{
-  const a=data[i],hay=[a.category,a.kind,a.cn,a.title,a.author,a.desc,a.url,...a.sources.map(s=>s.title)].join(' ').toLowerCase()
-  return (!only||saved.has(a.url))&&(tag==='全部'||a.category===tag)&&(!issue||a.sources.some(s=>s.id===issue))&&query.every(w=>hay.includes(w))
- })
- $('#tags').innerHTML=topics.map((t,i)=>'<button data-tag="'+i+'" aria-pressed="'+(tag===t)+'">'+esc(t)+'</button>').join('')
- $('#saveFilter').innerHTML=mark(only)+'收藏 '+saved.size
- $('#saveFilter').setAttribute('aria-pressed',only)
- $('#results').textContent=visible.length+' 篇'
- $('#random').disabled=$('#export').disabled=!visible.length
- $('#grid').innerHTML=visible.map(i=>{
-  const a=data[i],on=saved.has(a.url),id=String(i+1).padStart(2,'0')
-  return '<article><button class="cover" data-open="'+i+'" aria-label="查看 '+esc(a.cn)+'">'+plate(i)+'<span>№ '+id+'</span></button>'+
-  '<div class="meta"><span>'+esc(a.category)+'　/　'+esc(a.kind)+'</span><button data-save="'+i+'" aria-label="'+(on?'取消收藏':'收藏')+esc(a.cn)+'" aria-pressed="'+on+'">'+mark(on)+'</button></div>'+
-  '<h2><button data-open="'+i+'">'+esc(a.cn)+'</button></h2><p class="en" lang="en">'+esc(a.title)+'</p><p class="author">'+esc(a.author)+'</p><p class="desc">'+esc(a.desc)+'</p>'+
-  '<div class="byline"><button data-open="'+i+'">查看出处 ＋</button>'+link(a)+'</div></article>'
- }).join('')||'<div class="empty">'+(only&&!saved.size?'点卡片右上角的书签，收藏想读的文章。':'没有找到匹配的原文。')+'<button id="reset">显示全部</button></div>'
+  const inPost=mode==='posts',favorites=mode==='saved'
+  const opts={saved:favorites?saved:null,issueId:inPost?current.id:''}
+  const scope=inPost?current.indices:index.select(opts).indices
+  const filterCounts=new Map()
+  for(const i of scope)filterCounts.set(data[i].category,(filterCounts.get(data[i].category)||0)+1)
+  const query=search.value.trim()
+  visible=index.select({...opts,query,category}).indices
+  document.querySelectorAll('[data-page]').forEach(el=>{
+    if(el.dataset.page===mode)el.setAttribute('aria-current','page')
+    else el.removeAttribute('aria-current')
+  })
+  $('#count').textContent=saved.size||''
+  $('#mast').classList.toggle('short',!inPost)
+  $('#kicker').innerHTML=inPost?'POST '+pad(current.number)+' <span class="sep"></span> '+escapeText(current.author.replace('🗝','').trim())+' 推荐':favorites?'BOOKMARKS':'ARCHIVE'
+  $('#title').innerHTML=inPost?escapeText(current.title).replace(/([\u4e00-\u9fa5])(blog推荐)/ig,'$1 <span class="nowrap">blog 推荐</span>'):favorites?'我的收藏':'全部原文'
+  $('#meta').textContent=scope.length+' 篇原文　 /　'+filterCounts.size+' 个主题'+(inPost?'':favorites?'　/　仅本机保存':'　/　'+posts.length+' 帖')
+  search.placeholder=inPost?'搜索本帖':favorites?'搜索收藏':'搜索原文'
+  $('#subjects').innerHTML=['',...categories.filter(c=>filterCounts.has(c)||c===category)].map(c=>'<button data-category="'+escapeText(c)+'" aria-pressed="'+(category===c)+'">'+escapeText(c||'全部')+'<span>'+(c?filterCounts.get(c)||0:scope.length)+'</span></button>').join('')
+  document.querySelectorAll('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.layout===layout))
+  $('#feedback').innerHTML=(query||category)&&visible.length?'找到 '+visible.length+' 篇<button data-reset>清除筛选</button>':''
+  $('#random').disabled=$('#export').disabled=!visible.length
+  list.className=layout
+  shown=visible.slice(0,limit)
+  list.innerHTML=shown.map(item).join('')||'<div class="empty">'+(favorites&&!scope.length?'还没有收藏。点击文章旁的书签，留着以后读。<button data-page="all">去看原文</button>':'没有匹配的文章。<button data-reset>清除筛选</button>')+'</div>'
+  const more=visible.length-shown.length
+  $('#more').innerHTML=(more?'<button id="load">'+(more<=12?'展开余下 '+more+' 篇':'再看 12 篇 · 余 '+more)+' '+icon('down')+'</button>':'')+(limit>6&&visible.length>6?'<button id="less">收起至前 6 篇 '+icon('up')+'</button>':'')
 }
-const dlg=$('#detail')
-function show(i){
- const a=data[i]
- $('#body').innerHTML='<h2 id="modalTitle">'+esc(a.cn)+'</h2><p class="en">'+esc(a.title)+'</p><p class="author">'+esc(a.author)+'　·　'+esc(new URL(a.url).hostname)+'</p><p class="desc">'+esc(a.desc)+'</p><div class="actions">'+link(a)+'<button id="copy">复制原文链接</button></div>'+
- a.sources.map(s=>'<div class="src"><span class="small">推荐出处　</span>tabris 🗝 · <a target="_blank" rel="noopener noreferrer" href="https://www.xiaohongshu.com/explore/'+s.id+'">'+esc(s.title)+' ↗</a>'+(s.figure?'　图 '+s.figure:'')+(s.image?'<img alt="笔记配图" src="'+s.image+'">':'')+'</div>').join('')
- $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(a.url);$('#copy').textContent='链接已复制'}catch{window.prompt('复制原文链接',a.url)}}
- dlg.showModal();dlg.scrollTop=0
+function resetList(){
+  expanded=-1;limit=6;render()
 }
-$('.close').onclick=()=>dlg.close()
-dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
-$('#search').oninput=$('#issue').onchange=render
-$('#saveFilter').onclick=()=>{only=!only;render()}
-$('#tags').onclick=e=>{if(e.target.dataset.tag){tag=topics[e.target.dataset.tag];render()}}
-$('#grid').onclick=e=>{
- const el=e.target.closest('button');if(!el)return
- if(el.id==='reset'){only=false;tag='全部';$('#issue').value=$('#search').value='';render();return}
- if(el.dataset.open!==undefined)return show(+el.dataset.open)
- const v=data[el.dataset.save].url
- if(saved.has(v))saved.delete(v);else saved.add(v)
- try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{$('#summary').textContent='浏览器未开启本地存储，收藏仅在本次打开时有效。'}
- render();document.querySelector('[data-save="'+el.dataset.save+'"]')?.focus({preventScroll:true})
+function toggleSaved(i){
+  const u=data[i].url
+  if(saved.has(u))saved.delete(u);else saved.add(u)
+  try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}
+  catch{notify('无法写入本地存储，收藏仅本次有效')}
+  render()
+  if(detail.open)$('#preview .save').outerHTML=bookmark(i)
+  document.querySelector((detail.open?'#detail ':'#articles ')+'[data-save="'+i+'"]')?.focus({preventScroll:true})
 }
-$('#random').onclick=()=>show(visible[Math.floor(Math.random()*visible.length)])
+function toggleIntro(i,button){
+  const closing=expanded===i
+  const focus=button.classList.contains('expand')?'.expand':'.opener'
+  const prev=button.closest('article').getBoundingClientRect().top
+  expanded=closing?-1:i;render()
+  const next=$(focus+'[data-expand="'+i+'"]')
+  next.focus({preventScroll:true})
+  window.scrollBy(0,next.closest('article').getBoundingClientRect().top-Math.max(0,prev))
+}
+document.addEventListener('click',e=>{
+  const post=e.target.closest('a[href^="#post/"]')
+  if(post){
+    e.preventDefault();navigate(post.getAttribute('href'));return
+  }
+  const b=e.target.closest('button')
+  if(!b)return
+  const f=b.dataset
+  if(f.page){
+    if(f.page==='posts'&&mode==='posts')return directory()
+    navigate(f.page==='posts'?postHash(current.id):'#'+f.page)
+  }else if(f.category!==undefined){category=f.category;resetList()}
+  else if(f.layout){
+    layout=f.layout;expanded=-1
+    try{localStorage.setItem('glean.layout',layout)}catch{}
+    render()
+  }else if(f.expand!=null)toggleIntro(+f.expand,b)
+  else if(f.preview!=null)preview(+f.preview)
+  else if(f.save!=null)toggleSaved(+f.save)
+  else if(f.copy!=null)copy(data[+f.copy].url,b)
+  else if(f.close!=null)b.closest('dialog').close()
+  else if(f.reset!=null){search.value=category='';resetList()}
+  else if(b.id==='dirMore'){dirLimit+=20;drawDirectory()}
+  else if(b.id==='load'){
+    const n=shown.length;limit+=12;render()
+    list.children[n]?.querySelector('button')?.focus({preventScroll:true})
+  }else if(b.id==='less'){
+    resetList();$('.toolbar').scrollIntoView()
+  }
+})
+for(const d of [drawer,detail])d.onclick=e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!detail.open&&!e.target.matches('input')){
+    e.preventDefault();(drawer.open?$('#find'):search).focus()
+  }
+})
+search.oninput=resetList
+$('#random').onclick=()=>preview(visible[Math.floor(Math.random()*visible.length)])
+$('#up').onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
 $('#export').onclick=()=>{
- const rows=visible.map(i=>{const a=data[i];return '## ['+a.title+']('+a.url+')\n\n'+a.cn+' · '+a.author+'\n\n'+a.desc+'\n\n'+a.sources.map(s=>'推荐帖《'+s.title+'》'+(s.figure?' 图 '+s.figure:'')).join('、')})
- const b=document.createElement('a');b.href=URL.createObjectURL(new Blob(['# 原文画廊 · tabris 推荐\n\n'+rows.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));b.download='reading-room.md';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)
+  const rows=visible.map(i=>{
+    const a=data[i]
+    const sources=a.sources.filter(s=>mode!=='posts'||s.id===current.id).map(s=>'《'+s.title+'》'+(s.figure?' 图 '+s.figure:'')).join('、')
+    return '## ['+a.title+']('+a.url+')\n\n'+a.cn+' · '+a.author+'\n\n'+a.desc+'\n\n推荐帖 '+sources
+  })
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob(['# 拾页 · '+$('#title').textContent+'\n\n'+rows.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}))
+  link.download='gleanings.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
-render()
+routing()
+
 </script>
 </body>
 </html>
