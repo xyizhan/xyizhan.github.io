@@ -9,82 +9,171 @@
 <link id="icon" rel="icon" href="data:,">
 <title>拾页 · Gleanings</title>
 <style>*{box-sizing:border-box}
-:root{--paper:#faf8f2;--ink:#1c1b18;--muted:#6c685f;--rule:#dfdbd1;--red:#b74025;--dark:#245544;--serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+:root{--paper:#faf8f2;--surface:#fffdf8;--ink:#1c1b18;--muted:#6c685f;--rule:#dfdbd1;--red:#b74025;--dark:#245544;--serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
 button,a,input{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer;text-decoration:none}button{padding:0;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 button:hover,a:hover{color:var(--red)}button:disabled{opacity:.4;cursor:default}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 svg{display:block}.ic{width:19px;height:19px;display:block;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
-h1,h2,h3,p{margin:0}b,strong{font-weight:600}.frame{width:min(1140px,91%);margin-inline:auto}
-header,.brand,nav,.tools,.search,.toolbar,#subjects,.layouts,.buttons,footer,.dialogHead,.row,.side,.kicker,.heroMeta,.actions,.topLine,.src{display:flex;align-items:center}
-header{height:86px;gap:clamp(24px,6vw,94px)}.brand{gap:8px;white-space:nowrap}#logo svg{width:42px;height:42px}.brand b{font:900 29px/1 var(--serif);letter-spacing:-.04em}.brand i{font:italic 19px/1 Georgia,serif;margin-top:6px}
-nav{height:100%;gap:32px;font-weight:500;white-space:nowrap}nav button{height:100%;color:var(--muted);position:relative}nav button[aria-current]{color:var(--ink);font-weight:650}nav button[aria-current]:after{content:"";height:3px;border-radius:10px;background:#c84b31;position:absolute;bottom:19px;width:22px;left:calc(50% - 11px)}
-#count{font:12px var(--mono)}#count:empty{display:none}.tools{margin-left:auto;gap:7px}.search{gap:8px;height:37px;padding:0 10px 0 12px;border:1px solid #ddd8cb;border-radius:9px;color:var(--muted);background:#fffdf880}
-.search:focus-within{border-color:var(--dark);box-shadow:0 0 0 2px #24554422}.search .ic{width:16px}.search input{border:0;outline:0;background:transparent;font-size:14px;width:clamp(100px,11vw,160px);min-width:0;color:var(--ink);padding:0}kbd{font:12px var(--mono);border:1px solid var(--rule);padding:1px 5px;border-radius:4px}
+h1,h2,h3,p{margin:0}b,strong{font-weight:600}.frame{width:min(1280px,93%);margin-inline:auto}
+header,.brand,nav,.tools,.search,.toolbar,#subjects,.layouts,.buttons,footer,.dialogHead,.row,.side,.kicker,.heroMeta,.actions,.topLine,.src,.groupHead,.groupMeta,.groupActions,#postStrip{display:flex;align-items:center}
+header{height:78px;gap:clamp(20px,5vw,76px)}.brand{gap:8px;white-space:nowrap}#logo svg{width:38px;height:38px}.brand b{font:900 26px/1 var(--serif);letter-spacing:-.04em}.brand i{font:italic 17px/1 Georgia,serif;margin-top:5px}
+nav{height:100%;gap:28px;font-weight:500;white-space:nowrap}nav button{height:100%;color:var(--muted);position:relative}nav button[aria-current]{color:var(--ink);font-weight:650}nav button[aria-current]:after{content:"";height:3px;border-radius:10px;background:#c84b31;position:absolute;bottom:17px;width:22px;left:calc(50% - 11px)}
+#count{font:12px var(--mono)}#count:empty{display:none}.tools{margin-left:auto;gap:7px}.search{gap:8px;height:37px;padding:0 10px 0 12px;border:1px solid #ddd8cb;border-radius:9px;color:var(--muted);background:#fffdf8aa}
+.search:focus-within{border-color:var(--dark);box-shadow:0 0 0 2px #24554422}.search .ic{width:16px}.search input{border:0;outline:0;background:transparent;font-size:14px;width:clamp(100px,13vw,190px);min-width:0;color:var(--ink);padding:0}kbd{font:12px var(--mono);border:1px solid var(--rule);padding:1px 5px;border-radius:4px}
 .sq{width:35px;height:35px;border-radius:7px;flex:none}.sq:hover,.sq:focus-visible{background:#1c1b1809}
-#mast{position:relative;isolation:isolate;display:flex;align-items:center;min-height:247px;background:#f0ebdd;border-radius:15px;overflow:hidden;padding:32px 4%;box-shadow:inset 0 0 0 1px #5a472008}
-.artwork{position:absolute;right:1.5%;top:0;height:100%;width:44%;z-index:-1;display:grid;place-items:center}.artwork svg{height:100%;width:100%;position:absolute}
-.story{width:61%}.kicker{color:var(--red);font:600 13px var(--mono);gap:11px;letter-spacing:.05em}.kicker:before{content:"";width:26px;border-top:2px solid}.kicker .sep{height:12px;border-left:1px solid #bf9177}
-h1{font:800 clamp(28px,3.33vw,44px)/1.28 var(--serif);letter-spacing:-.035em;margin:14px 0 12px;text-wrap:balance;overflow-wrap:anywhere}.heroMeta{font-size:14px;color:#635d50;gap:10px;flex-wrap:wrap}.heroMeta b{font-weight:600;color:var(--ink)}.buttons{margin-top:23px;gap:22px}
-.buttons button,.primary,.actions button,.actions a{font-size:14px;font-weight:500}.buttons .ic,.actions .ic{width:16px;height:16px}
-.primary,.visit{border-radius:8px;background:var(--ink);color:#fff;padding:10px 17px;display:inline-flex;align-items:center;gap:8px}.primary:hover,.visit:hover{background:var(--dark);color:white}#share{color:#544f46}#share:hover{color:var(--red)}
-#mast.short{min-height:170px}#mast.short .artwork{width:32%;right:6%}#mast.short .buttons{display:none}
-.toolbar{justify-content:space-between;gap:15px;margin:21px 0 8px;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
-#subjects{flex-wrap:wrap;gap:5px}#subjects button{border-radius:22px;padding:7px 14px;font-size:14px;white-space:nowrap}#subjects button span{font:12px var(--mono);opacity:.74}#subjects [aria-pressed=true]{background:var(--dark);color:white}.layouts{padding:3px;border-radius:9px;background:#eeebe2}.layouts button{width:34px;height:29px;color:#7c796d}.layouts [aria-pressed=true]{background:#fffefa;color:var(--ink);box-shadow:0 1px 3px #1c1b1824;border-radius:6px}
-#feedback:empty{display:none}#feedback{padding:8px 0;color:var(--muted);font-size:13px}#feedback button,.empty button{color:var(--red);margin-left:14px}
-article{border-bottom:1px solid var(--rule)}.row{min-height:97px;gap:24px;padding:15px 6px}.opener{display:flex;align-items:center;text-align:left;gap:22px;flex:1;min-width:0;justify-content:start}
-.num{font:13px var(--mono);letter-spacing:.06em;color:#827d72;min-width:23px}.thumb{display:block;border-radius:6px;overflow:hidden;width:110px;flex:none}.plate{width:100%;height:100%;display:block}.thumb .plate{height:63px}
-.text{display:grid;gap:5px;min-width:0}.headline{font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.015em}.sub,.credit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:13.5px}
-.side{gap:10px}.tag{font-size:13px;color:#53695c;min-width:80px}.tag:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--spot);margin:0 8px 2px 0}.side .ic{width:18px}.save[aria-pressed=true]{color:var(--red)}.save[aria-pressed=true] svg{fill:currentColor}.side .go{color:var(--ink);display:inline-flex;align-items:center;gap:5px;font-size:14px;margin:0 12px;padding:8px 0}.go:hover{color:var(--red)}.go .ic{width:16px}.expand{color:var(--muted)}.expand[aria-expanded=true] svg{transform:rotate(180deg)}
+
+#mast{position:relative;isolation:isolate;display:flex;align-items:center;min-height:190px;background:#f0ebdd;border-radius:16px;overflow:hidden;padding:24px 3.5%;box-shadow:inset 0 0 0 1px #5a47200d}
+.artwork{position:absolute;right:1.5%;top:0;height:100%;width:40%;z-index:-1;display:grid;place-items:center}.artwork svg{height:100%;width:100%;position:absolute}
+.story{width:64%}.kicker{color:var(--red);font:600 12.5px var(--mono);gap:10px;letter-spacing:.05em}.kicker:before{content:"";width:22px;border-top:2px solid}.kicker .sep{height:11px;border-left:1px solid #bf9177}
+h1{font:800 clamp(26px,2.9vw,40px)/1.24 var(--serif);letter-spacing:-.035em;margin:10px 0 8px;text-wrap:balance;overflow-wrap:anywhere}.heroMeta{font-size:13.5px;color:#635d50;gap:10px;flex-wrap:wrap}.heroMeta b{font-weight:600;color:var(--ink)}.buttons{margin-top:16px;gap:16px;flex-wrap:wrap}
+.buttons button,.primary,.actions button,.actions a{font-size:13.5px;font-weight:500}.buttons .ic,.actions .ic{width:15px;height:15px}
+.primary,.visit{border-radius:8px;background:var(--ink);color:#fff;padding:8px 15px;display:inline-flex;align-items:center;gap:7px}.primary:hover,.visit:hover{background:var(--dark);color:white}
+#share,#backAll{color:#544f46}#share:hover,#backAll:hover{color:var(--red)}
+#mast.short{min-height:142px}#mast.short .artwork{width:30%;right:5%}#mast.short .buttons{display:none}
+#backAll[hidden],#share[hidden]{display:none}
+
+#postStrip{gap:10px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#postStrip::-webkit-scrollbar{display:none}#postStrip:empty{display:none}
+.jump{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:10px;background:var(--surface);border:1px solid var(--rule);font-size:13px;white-space:nowrap;color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+.jump:hover{border-color:var(--dark);color:var(--dark);transform:translateY(-1px)}
+.jump .num{font:600 12px var(--mono);color:var(--red);min-width:0}
+.jump b{font-weight:600}
+.jump span.cnt{font:11.5px var(--mono);color:var(--muted);background:#efebe0;padding:1px 6px;border-radius:999px}
+
+.toolbar{justify-content:space-between;gap:14px;margin:14px 0 18px;padding-bottom:13px;border-bottom:1.5px solid var(--ink)}
+#subjects{flex-wrap:wrap;gap:5px}#subjects button{border-radius:22px;padding:6px 13px;font-size:13.5px;white-space:nowrap}#subjects button span{font:12px var(--mono);opacity:.74;margin-left:1px}#subjects [aria-pressed=true]{background:var(--dark);color:white}
+.layouts{padding:3px;border-radius:9px;background:#eeebe2;flex:none}.layouts button{width:34px;height:28px;color:#7c796d}.layouts [aria-pressed=true]{background:#fffefa;color:var(--ink);box-shadow:0 1px 3px #1c1b1824;border-radius:6px}
+#feedback:empty{display:none}#feedback{padding:0 0 14px;color:var(--muted);font-size:13px}#feedback button,.empty button{color:var(--red);margin-left:12px}
+
+/* Post sections (multi-post homepage gallery) */
+.postSection{margin-bottom:38px;scroll-margin-top:18px}
+.postSection:last-child{margin-bottom:10px}
+.groupHead{justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.groupTitle{display:grid;gap:4px;min-width:0}
+.groupMeta{gap:8px;font:600 12px var(--mono);color:var(--red);letter-spacing:.04em}
+.groupMeta span.author{color:var(--muted);font-family:inherit;font-weight:500;letter-spacing:0}
+.groupMeta span.count{color:var(--muted);font-weight:500}
+.groupTitle h2{font:800 clamp(20px,2.2vw,26px)/1.28 var(--serif);letter-spacing:-.025em}
+.groupTitle h2 a:hover{color:var(--red)}
+.groupActions{gap:14px;flex-shrink:0}
+.groupLink{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--dark);padding:5px 11px;border-radius:999px;border:1px solid #24554433;background:#2455440a;white-space:nowrap}
+.groupLink:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.groupLink .ic{width:14px;height:14px}
+
+.groupNote,.heroNote{margin:0 0 15px;padding:10px 14px;border-radius:10px;background:#f3ede0;border-left:3px solid var(--red);font-size:13.5px;line-height:1.68;color:#433e35}
+.groupNote b,.heroNote b{display:inline-block;margin-right:8px;font-size:12px;color:var(--red);font-weight:700;letter-spacing:.02em}
+.heroNote{margin:10px 0 0;background:#faf5e9;max-width:660px}
+.groupMeta span.date{color:var(--muted);font-weight:500}
+.tile .coverBtn .thumb{position:relative}
+.pickBadge{position:absolute;left:10px;bottom:9px;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:650;line-height:1.5;color:#fff;background:#1c1b18cc;backdrop-filter:blur(4px);letter-spacing:.01em}
+.pickBadge.hot{background:#b74025ee}
+.listRows .headline .pickBadge{position:static;vertical-align:middle;margin-left:6px;padding:1px 7px;font-size:11px}
+.bloggerNote{display:flex;flex-direction:column;gap:2px;margin:0 0 8px;padding:7px 9px;border-radius:7px;background:#f6efe2;border-left:2.5px solid #c97349;font-size:12px;line-height:1.5;color:#4b4338}
+.bloggerNote b{color:var(--red);font-weight:700;font-size:10.5px;letter-spacing:.03em;line-height:1.2}
+.bloggerNote .bnText{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.hasPick{border-color:#dfd2be}
+.srcBlock{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule)}
+.srcBlock .src{margin-top:0}
+.srcQuote{margin:8px 0 0;padding:9px 12px;border-radius:8px;background:#f4eee1;border-left:3px solid var(--red);font-size:13.5px;line-height:1.68;color:#3f3a32}
+.srcQuote b{color:var(--red);font-weight:650}
+
+/* Gallery grid */
+.galleryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{display:flex;flex-direction:column;background:var(--surface);border:1px solid #e4dfd3;border-radius:12px;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.tile:hover{transform:translateY(-2px);border-color:#cfc8b8;box-shadow:0 8px 22px #2b241612}
+.tile .coverBtn{display:block;width:100%;padding:0;overflow:hidden;background:#ebe6d8}
+.tile .thumb{width:100%;border-radius:0;display:block}
+.tile .plate{width:100%;height:auto;aspect-ratio:360/154;display:block;transition:transform .28s ease}
+.tile:hover .plate{transform:scale(1.03)}
+.tileBody{display:flex;flex-direction:column;flex:1;padding:12px 14px 13px}
+.topLine{justify-content:space-between;margin:0 0 7px;gap:8px}
+.tile .headline{text-align:left;justify-content:start;font-size:15px;line-height:1.4;font-weight:650;letter-spacing:-.015em;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .excerpt{font-size:12.5px;line-height:1.58;color:#5d5950;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .credit{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
+.tile .bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:9px;border-top:1px solid #efeae0;font-size:12.5px}
+.tile .bottom button{color:#504c44;font-weight:500}.tile .bottom button:hover{color:var(--dark)}
+.bottom .go{display:inline-flex;gap:4px;align-items:center;color:var(--red);font-weight:550;white-space:nowrap}.bottom .ic{width:14px;height:14px}
+.tile .save{width:28px;height:28px}.tile .save .ic{width:16px;height:16px}
+
+/* Compact list mode */
+.listRows article{border-bottom:1px solid var(--rule)}
+.row{min-height:88px;gap:20px;padding:13px 6px}.opener{display:flex;align-items:center;text-align:left;gap:18px;flex:1;min-width:0;justify-content:start}
+.num{font:12.5px var(--mono);letter-spacing:.05em;color:#827d72;min-width:22px}.listRows .thumb{display:block;border-radius:6px;overflow:hidden;width:104px;flex:none}.plate{width:100%;height:100%;display:block}.listRows .thumb .plate{height:58px}
+.text{display:grid;gap:4px;min-width:0}.headline{font-size:17px;line-height:1.38;font-weight:600;letter-spacing:-.015em}.sub,.credit{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:13px}
+.side{gap:8px}.tag{font-size:12px;color:#4a5e52;white-space:nowrap}.tag:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--spot);margin:0 6px 1.5px 0}.side .tag{min-width:76px}.side .ic{width:18px}.save[aria-pressed=true]{color:var(--red)}.save[aria-pressed=true] svg{fill:currentColor}.side .go{color:var(--ink);display:inline-flex;align-items:center;gap:5px;font-size:13.5px;margin:0 10px;padding:7px 0;white-space:nowrap}.go:hover{color:var(--red)}.go .ic{width:15px}.expand{color:var(--muted)}.expand[aria-expanded=true] svg{transform:rotate(180deg)}
 article.open{background:#f1eee5;border-radius:8px}article.open .headline{color:var(--dark)}
-.extra{padding:0 8% 23px 184px;max-width:990px}
-.desc{color:#47453f;line-height:1.85;font-size:15px;margin:10px 0 15px}.credit{white-space:normal;font-size:14px;overflow-wrap:anywhere}.src{gap:6px;flex-wrap:wrap;font-size:13px;color:#696458;margin-top:15px}.src a{text-decoration:underline;text-decoration-color:#a8a297;text-underline-offset:4px}.actions{gap:18px}.actions .visit{padding:7px 14px}.actions button{color:var(--dark)}
-details{margin-top:12px}summary{cursor:pointer;color:var(--dark);font-size:14px}details img{max-width:100%;max-height:70vh;margin-top:12px}
-#articles.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px}
-.tile{display:flex;flex-direction:column;padding-bottom:12px}.tile .thumb{width:100%;border-radius:9px}.tile .plate{height:auto}.topLine{justify-content:space-between;margin:10px 0 4px}.tile .headline{text-align:left;justify-content:start;margin-bottom:6px}.tile .credit{font-size:13px}.tile .bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:17px;font-size:14px}.bottom .go{display:flex;gap:5px;align-items:center;color:var(--red)}.bottom .ic{width:16px}
-#more{display:flex;justify-content:center;gap:12px;margin-top:22px}#more button{border-radius:8px;padding:9px 18px;border:1px solid var(--rule);font-size:14px}#more .ic{width:16px}
-footer{justify-content:space-between;gap:12px;margin-top:42px;padding:19px 0 35px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule)}footer a{white-space:nowrap}
+.extra{padding:0 7% 20px 168px;max-width:980px}
+.desc{color:#47453f;line-height:1.8;font-size:14.5px;margin:10px 0 14px}.extra .credit,.dialog .credit{white-space:normal;font-size:13.5px;overflow-wrap:anywhere}.src{gap:6px;flex-wrap:wrap;font-size:13px;color:#696458;margin-top:14px}.src a{text-decoration:underline;text-decoration-color:#a8a297;text-underline-offset:4px}.actions{gap:16px}.actions .visit{padding:7px 14px}.actions button{color:var(--dark)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--dark);font-size:14px}details img{max-width:100%;max-height:70vh;margin-top:12px;border-radius:6px}
+
+#more{display:flex;justify-content:center;gap:12px;margin-top:24px}#more button{border-radius:8px;padding:9px 18px;border:1px solid var(--rule);background:var(--surface);font-size:14px}#more .ic{width:16px}
+footer{justify-content:space-between;gap:12px;margin-top:42px;padding:19px 0 34px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule)}footer a{white-space:nowrap}
 .empty{text-align:center;padding:55px 0;color:var(--muted);grid-column:1/-1}
-dialog{background:var(--paper);border:none;border-radius:16px;padding:26px;width:min(94vw,580px);color:inherit;max-height:86dvh;overscroll-behavior:contain}dialog::backdrop{background:#1d211f69;backdrop-filter:blur(3px)}
-body:has(dialog[open]){overflow:hidden}.dialogHead{justify-content:space-between;margin-bottom:20px}h2{font:800 26px/1.4 var(--serif)}#drawer .search input{width:100%}.listHead{font-size:13px;color:var(--muted);margin:17px 0 6px}
-.post{display:flex;align-items:center;gap:16px;padding:18px 10px;border-bottom:1px solid var(--rule);border-radius:6px;overflow-wrap:anywhere}.post[aria-current]{background:#eeeadf}.post .num{color:var(--red)}.post b{display:block;font-size:17px}.post small{display:block;color:var(--muted);margin-top:4px}.post .ic{margin-left:auto}
-#preview .plate{border-radius:9px;max-height:180px}#preview h2{margin:20px 0 9px}#notice{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;background:var(--ink);color:white;border-radius:9px;font-size:14px;white-space:nowrap;z-index:10}#notice.on{display:block}
-@media(max-width:1020px){header{gap:26px}.brand i{display:none}nav{gap:19px}.row,.opener{gap:15px}.side{gap:4px}.side .go{margin:0 5px}.thumb{width:88px}.thumb .plate{height:56px}.extra{padding-left:148px}.tag{min-width:69px}.toolbar{gap:8px}#subjects button{padding:7px 10px}#articles.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .plate{height:auto}}
-@media(max-width:800px){
- header{height:auto;flex-wrap:wrap;gap:7px;padding:14px 0 0}nav{width:100%;order:3;height:43px;gap:27px}nav button[aria-current]:after{bottom:0}#mast{margin-top:14px;min-height:210px;padding:23px 4%}
- #mast.short{min-height:150px}.story{width:67%}.artwork{width:37%;right:0}h1{font-size:26px}
- .side .tag{display:none}.toolbar{margin-top:12px;padding-bottom:9px}.row{padding:13px 0;min-height:82px}.headline{font-size:16px}.side .go{font-size:0;gap:0;justify-content:center;width:30px;margin:0}.side .go svg{width:19px}.side{gap:1px}.num{display:none}.extra{padding:0 15px 19px 102px}
- #subjects{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}#subjects::-webkit-scrollbar{display:none}.layouts{flex:none}.search input{width:145px}
-}
-@media(max-width:570px){
- .frame{width:92%}.brand{gap:5px}#logo svg{width:33px;height:33px}.brand b{font-size:24px}.tools{gap:2px}.tools .sq{width:30px}.tools .search{height:32px;gap:5px;padding:0 7px}.search input{font-size:16px;width:clamp(92px,28vw,138px)}input::placeholder{font-size:13px}kbd{display:none}
- nav{height:39px;font-size:14px}#mast{padding:19px;min-height:0;border-radius:10px}.story{width:100%}.kicker{font-size:11px;gap:7px}.kicker:before{width:17px}.artwork{height:125px;width:37%;right:-3%;top:auto;bottom:33px}.heroMeta{font-size:12px;gap:6px}h1{width:74%;font-size:clamp(23px,6.3vw,30px);line-height:1.27;margin:13px 0 10px;text-wrap:pretty}
- .buttons{gap:16px;margin-top:18px}.buttons button{font-size:13px;gap:5px}.primary{padding:8px 12px}.buttons .ic{width:15px}.short .artwork{bottom:0;height:100%}#mast.short{min-height:135px}
- #subjects{gap:3px;flex-wrap:wrap}#subjects button{font-size:12px;padding:5px 8px;gap:3px}#subjects button span{display:none}.toolbar{align-items:start;margin-bottom:0}.layouts{padding:2px}.layouts button{width:28px;height:25px}.layouts .ic{width:16px}
- .opener,.row{gap:10px}.row{padding:14px 0}.headline{font-size:15px;line-height:1.42}.sub{font-size:12px}.side .sq{width:27px;height:36px}.side .go{width:26px}.thumb{width:61px;border-radius:5px}.thumb .plate{height:48px}.side .expand{display:none}.side{gap:4px}.extra{padding:0 15px 16px}.desc{font-size:14px}.open .row{padding-inline:6px}.open .thumb{display:none}
- #articles.gallery{grid-template-columns:1fr;gap:23px}.tile .plate{height:auto}.tile .headline{font-size:19px}dialog{padding:19px}footer{font-size:11px}#more button{padding:8px 12px;font-size:13px}
-}
-@media(max-width:360px){.tools .search{width:107px}.tools .search input{width:72px}.artwork{bottom:47px}.buttons{gap:10px}.buttons button{font-size:12px}.tools .sq{width:28px}}
-.nowrap{white-space:nowrap}.thumb .plate{overflow:visible}.thumb .plate path,.thumb .plate ellipse{stroke-width:1.8px}
+dialog{background:var(--paper);border:none;border-radius:16px;padding:24px;width:min(94vw,600px);color:inherit;max-height:86dvh;overscroll-behavior:contain;box-shadow:0 24px 60px #1b18123d}dialog::backdrop{background:#1d211f69;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}.dialogHead{justify-content:space-between;margin-bottom:18px}h2{font:800 24px/1.35 var(--serif)}#drawer .search input{width:100%}.listHead{font-size:13px;color:var(--muted);margin:15px 0 6px}
+.post{display:flex;align-items:center;gap:15px;padding:15px 10px;border-bottom:1px solid var(--rule);border-radius:6px;overflow-wrap:anywhere}.post[aria-current]{background:#eeeadf}.post .num{color:var(--red)}.post b{display:block;font-size:16.5px}.post small{display:block;color:var(--muted);margin-top:3px}.post .ic{margin-left:auto}
+#preview .plate{border-radius:9px;max-height:200px;width:100%;height:auto}#preview h2{margin:16px 0 8px}#preview .credit:first-of-type{font:17px/1.38 Georgia,serif;color:var(--ink);margin-bottom:5px;white-space:normal}#preview .credit{white-space:normal}
+#notice{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;background:var(--ink);color:white;border-radius:9px;font-size:14px;white-space:nowrap;z-index:10}#notice.on{display:block}
+.nowrap{white-space:nowrap}
+.listRows .thumb .plate{overflow:visible}.listRows .thumb .plate path,.listRows .thumb .plate ellipse{stroke-width:1.8px}
 article.open .sub{display:none}
-article.open .row{padding-bottom:9px;min-height:0}
-.extra .credit:first-child,#preview .credit:first-of-type{font:18px/1.35 Georgia,serif;color:var(--ink);margin-bottom:5px}
+article.open .row{padding-bottom:8px;min-height:0}
+.extra .credit:first-child{font:17px/1.38 Georgia,serif;color:var(--ink);margin-bottom:5px}
 .extra .actions .visit{display:none}
 .extra .src{margin-top:10px}
 .post[aria-current] b{color:var(--dark)}
 #postList .primary{margin-top:14px}
-@media(max-width:570px){
- .layouts{position:absolute;right:4%;top:59px}#subjects{width:100%;justify-content:space-between;gap:0}#subjects button{padding:6px 5px;font-size:clamp(11px,3.4vw,14px)}#subjects button:first-child{padding-inline:10px}
- #mast .artwork{width:41%;right:-1%;bottom:44px;height:110px}#mast.short .artwork{height:100%;bottom:0;right:1%}
- h1{width:69%;font-size:clamp(23px,6.1vw,31px);text-wrap:balance}.short h1{width:auto}
- .headline{text-wrap:pretty}.toolbar{margin-top:10px}.thumb .plate{transform:scale(1.17)}
- .tile .thumb .plate{transform:none}.tile .thumb .plate path,.tile .thumb .plate ellipse{stroke-width:1px}
- .side .sq,.side .go{height:42px;width:30px}.side{gap:1px}
- article.open .row{padding:9px 10px 4px 15px}.extra .actions .visit{display:inline-flex}
- .opener[aria-expanded=true] .headline:after{content:"  −";white-space:pre;color:var(--muted)}
-}
-@media(max-width:365px){header nav{gap:13px}.story h1{width:74%}#mast .artwork{width:36%;bottom:49px}#mast.short .artwork{width:36%}#subjects button{padding-inline:3px}}
 
+@media(max-width:1100px){
+  .galleryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  header{gap:24px}.brand i{display:none}nav{gap:20px}
+  .row,.opener{gap:14px}.side{gap:4px}.side .go{margin:0 5px}.listRows .thumb{width:86px}.listRows .thumb .plate{height:52px}.extra{padding-left:140px}.side .tag{min-width:68px}
+}
+@media(max-width:780px){
+  .frame{width:94%}
+  header{height:auto;flex-wrap:wrap;gap:6px;padding:12px 0 0}
+  nav{width:100%;order:3;height:40px;gap:24px;font-size:14px}nav button[aria-current]:after{bottom:0}
+  #mast{margin-top:10px;min-height:152px;padding:18px 20px;border-radius:12px}
+  #mast.short{min-height:118px}
+  .story{width:68%}.artwork{width:36%;right:-1%}
+  h1{font-size:clamp(22px,5vw,28px);margin:8px 0 6px}
+  .buttons{margin-top:12px;gap:12px}
+  .toolbar{margin:12px 0 14px;padding-bottom:10px;gap:10px}
+  #subjects{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}#subjects::-webkit-scrollbar{display:none}
+  .galleryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tileBody{padding:10px 11px 11px}
+  .tile .headline{font-size:14.5px;line-height:1.38}
+  .tile .excerpt{font-size:12px;-webkit-line-clamp:2;margin-bottom:6px}
+  .tile .credit{font-size:11.5px;margin-bottom:8px}
+  .side .tag{display:none}.row{padding:12px 0;min-height:78px}.headline{font-size:15.5px}.side .go{font-size:0;gap:0;justify-content:center;width:28px;margin:0}.side .go svg{width:18px}.listRows .num{display:none}.extra{padding:0 12px 16px 96px}
+  .search input{width:clamp(100px,24vw,150px)}
+  .postSection{margin-bottom:28px}
+  .groupHead{margin-bottom:12px}
+}
+@media(max-width:520px){
+  .brand{gap:5px}#logo svg{width:31px;height:31px}.brand b{font-size:22px}.tools{gap:2px}.tools .sq{width:29px}.tools .search{height:32px;gap:5px;padding:0 7px}.search input{font-size:15px;width:clamp(84px,25vw,125px)}input::placeholder{font-size:12.5px}kbd{display:none}
+  .story{width:70%}.artwork{width:36%;right:-3%}
+  .kicker{font-size:11px;gap:7px}.kicker:before{width:15px}.heroMeta{font-size:12px;gap:6px}
+  .primary{padding:7px 11px}.buttons button{font-size:12.5px;gap:5px}.buttons .ic{width:14px;height:14px}
+  #postStrip{margin-top:10px;gap:8px}.jump{padding:6px 10px;font-size:12px}
+  #subjects button{font-size:12.5px;padding:5px 10px}#subjects button span{display:none}
+  .layouts{padding:2px}.layouts button{width:28px;height:25px}.layouts .ic{width:15px}
+  .groupTitle h2{font-size:19px}
+  .groupNote{font-size:12.5px;padding:8px 11px;margin-bottom:12px}
+  .tile .bottom{font-size:12px;padding-top:7px}
+  .tile .excerpt{display:none}
+  .bloggerNote{font-size:11.5px;padding:6px 8px}
+  .pickBadge{left:7px;bottom:7px;font-size:10.5px;padding:1px 6px}
+  .opener,.row{gap:10px}.listRows .thumb{width:62px;border-radius:5px}.listRows .thumb .plate{height:46px;transform:scale(1.15)}.side .expand{display:none}.extra{padding:0 10px 14px}.extra .actions .visit{display:inline-flex}.open .thumb{display:none}.opener[aria-expanded=true] .headline:after{content:"  −";white-space:pre;color:var(--muted)}
+  footer{font-size:11px}dialog{padding:18px}
+}
+@media(max-width:410px){
+  .galleryGrid{grid-template-columns:1fr;gap:14px}
+  .tile .excerpt{display:-webkit-box}
+  .tile .headline{font-size:16px}
+  .story{width:100%}.artwork{width:38%;right:-4%;height:110px;top:auto;bottom:14px;opacity:.92}
+  h1{width:76%;font-size:23px}
+}
 </style>
 </head>
 <body id="top">
@@ -114,7 +203,8 @@ article.open .row{padding-bottom:9px;min-height:0}
       <div class="heroMeta" id="meta"></div>
       <div class="buttons" id="controls">
         <button class="primary" id="directory"><span data-icon="contents"></span>帖子目录</button>
-        <button id="share"><span data-icon="link"></span>复制本帖链接</button>
+        <button id="backAll" hidden>← 全部帖子</button>
+        <button id="share"><span data-icon="link"></span>复制链接</button>
       </div>
     </div>
     <div class="artwork" aria-hidden="true"><svg viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -163,15 +253,16 @@ article.open .row{padding-bottom:9px;min-height:0}
 <circle fill="#1c1b18" cx="461" cy="121" r="6"/>
 </svg></div>
   </div>
+  <div id="postStrip" role="navigation" aria-label="快速跳转帖子"></div>
   <div class="toolbar">
     <div id="subjects" role="group" aria-label="按主题筛选"></div>
     <div class="layouts" role="group" aria-label="切换排版">
-      <button class="sq" aria-label="列表" title="列表" data-layout="list" data-icon="list"></button>
       <button class="sq" aria-label="画廊" title="画廊" data-layout="gallery" data-icon="grid"></button>
+      <button class="sq" aria-label="列表" title="列表" data-layout="list" data-icon="list"></button>
     </div>
   </div>
   <div id="feedback" aria-live="polite"></div>
-  <section id="articles" aria-label="原文列表"></section>
+  <section id="articles" aria-label="原文画廊"></section>
   <div id="more"></div>
 </main>
 <footer class="frame"><span>拾页　/　选自 tabris 的推荐帖　·　收藏保存在当前浏览器</span><a href="#top" id="up">回到顶部 ↑</a></footer>
@@ -186,7 +277,7 @@ article.open .row{padding-bottom:9px;min-height:0}
 </dialog>
 <output role="status" id="notice"></output>
 <script>
-const data=[{"category":"生成视频","kind":"研究","cn":"把 3D 重建和世界生成放进同一套模型","title":"Atlas: Autoregressive View Synthesis from Reconstruction to Generation","author":"World Labs · Keunhong Park、Justin Johnson、Ben Mildenhall、Li Fei-Fei 等","desc":"从多视角重建到文生 3D 世界，过去常被拆成两条路线。Atlas 把它们看作同一光谱的两端，用逐帧自回归扩散统一视角合成，并在深度后训练中超过专用重建模型。","url":"https://arxiv.org/abs/2612.12474","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":0,"figure":1}]},{"category":"机器学习","kind":"研究","cn":"分组专家网络：兼顾稀疏度与并行效率","title":"Grouped Mixture-of-Experts","author":"Meituan LongCat Team · Chao Wang、Tao Zhou、Jiaqi Zhang 等","desc":"把隐藏状态投到多个低维子空间，每组配独立路由和专家池，再拼回残差流。在 69B 参数、5T token 训练下，GMOE 全面超过同计算量细粒度 MoE，也减少了跨卡负载不均。","url":"https://arxiv.org/abs/2611.36205","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":1,"figure":2}]},{"category":"机器学习","kind":"研究","cn":"强化学习后训练的超参也能迁移吗？","title":"Hyperparameter Transfer for Reinforcement Learning Post-Training","author":"Yihe Dong、Gage DeZoort、Mufan Li","desc":"在大模型上反复扫 RL 学习率太贵。作者证明 GRPO 与 CompleteP 缩放处方兼容：先在小模型上调好学习率，再迁移到更宽的模型，同样能稳定跑出好结果。","url":"https://arxiv.org/abs/2612.02728","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":2,"figure":3}]},{"category":"机器学习","kind":"研究","cn":"LLM 策略优化的临界批大小怎么定？","title":"Critical Batch Size for LLM Policy Optimization","author":"Rachit Bansal、Clara Mohri、Natalie Abreu、David Alvarez-Melis、Sham Kakade","desc":"GRPO 放大 batch 有两种办法：加 prompt 数，或加每个 prompt 的采样数。论文把梯度噪声拆成组间与组内两部分，解释为什么扩大 prompt 数能把并行上限推得更远。","url":"https://arxiv.org/abs/2612.07110","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":3,"figure":4}]},{"category":"AI 进展","kind":"评测","cn":"用 80 道可执行科研题测“递归自我改进”","title":"RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research","author":"Xinyu Ye、Kaiwen Xiong、Haoqin Tu、Siwei Han、Haonian Ji 等","desc":"覆盖 AI 系统、生命科学、芯片布局、运筹优化、机器人与金融 6 大领域共 80 项任务（35 公开、45 私有），直接看智能体能否通过可执行实验持续改进方法。","url":"https://arxiv.org/abs/2612.12838","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":4,"figure":5}]},{"category":"智能体","kind":"研究","cn":"教大模型学会编排自己的探索方向","title":"Training Language Models to Orchestrate Their Own Exploration","author":"Ian Wu、Yuxiao Qu、Amrith Setlur、Shilun Li、Aviral Kumar 等","desc":"思维链越写越长，模型越容易在旧思路里打转。LoRe 用两阶段训练（先中期训练再多轮 RL）打造编排模型，把不同方向派给并行执行者，让测试时算力突破百万 token 仍能提分。","url":"https://arxiv.org/abs/2612.13552","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":5,"figure":6}]},{"category":"生成视频","kind":"研究","cn":"让智能体进环路，动态指导扩散模型 RL","title":"SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop","author":"NVIDIA · Junyi Wu、Yuchao Gu、Junyu Chen、Wenhang Ge、Song Han、Han Cai","desc":"固定提示词和评分标准会很快跟不上模型的变化。SAIL-RL 让智能体按 rollout 反馈共同演化 Prompt 与 Rubric 技能，在 FLUX.2 和 Z-Image 上持续优于固定监督。","url":"https://arxiv.org/abs/2612.11205","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":6,"figure":7}]},{"category":"机器学习","kind":"研究","cn":"批处理投机解码：直接估吞吐曲线选步长","title":"CurveK: Throughput-Curve Estimation for Batched Speculative Decoding","author":"Guanghui Wang、Ting Ma、Zhiyong Yang 等","desc":"混合请求共享同一个草稿长度 k 往往效率不佳。CurveK 直接利用验证器已返回的接收深度估计整批吞吐曲线，免训练、不改验证流程，在 8B 与 70B vLLM 推理上提升吞吐。","url":"https://arxiv.org/abs/2612.05252","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":7,"figure":8}]},{"category":"智能体","kind":"评测","cn":"把智能体放进模拟公司，上一整天 9 小时班","title":"ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments","author":"ORGWorld Team · SecondAct","desc":"56 个模拟公司环境，含 9 套业务系统、员工手册与 15 位同事。需要跨部门协作、权衡优先级并守住合规红线；18 个前沿模型里最高通过率 69.6%，13 个不足 20%。","url":"https://arxiv.org/abs/2612.04464","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":8,"figure":9}]},{"category":"机器学习","kind":"研究","cn":"归一化流也能当靠谱的世界模型","title":"Normalizing Flows are Capable World Models","author":"Zijia Li、Yong-Hyun Park、Shusheng Yang、Jiatao Gu","desc":"把可逆观测编码器和动作条件概率预测器结合起来，用精确似然联合训练表征与动力学，既能在潜空间里规划，也能解码出多条随机未来轨迹来检查。","url":"https://arxiv.org/abs/2611.33872","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":9,"figure":10}]},{"category":"机器学习","kind":"研究","cn":"给循环语言模型配上并行扩散草稿","title":"LoopD: Diffusion Drafting for Looped Language Models","author":"Wanqi Yang、Shiwei Liu","desc":"循环 Transformer 省参数却拖慢解码。LoopD 用轻量 LoRA 把浅层循环改造成并行扩散草稿器并嵌入 token 树调度，在 Ouro-1.4B 上做到最高 5.76× 无损加速。","url":"https://arxiv.org/abs/2612.03418","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":10,"figure":11}]},{"category":"AI 进展","kind":"研究","cn":"理解与生成打架？三层协调统一多模态","title":"Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation","author":"HKU × Meta · Yatai Ji、Shanlin Sun、Tian Xie、Ping Luo、Zhe Wang 等","desc":"梯度分析发现两者方向几乎正交，真正的冲突是争抢不同深度与 FFN 容量。Fuxi 在深度、宽度和统一 VAE 表征三层分流协作，用单个骨干兼顾理解、生成与编辑。","url":"https://arxiv.org/abs/2612.09674","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":11,"figure":12}]},{"category":"机器学习","kind":"研究","cn":"正交微调的模型合并，该走黎曼流形","title":"Fisher-Weighted Riemannian Model Merging for Orthogonal Finetuning","author":"Eduardo Terrés-Caballero、Alejandro García-Castellanos","desc":"正交微调的权重落在 SO(n) 流形上，直接逐元素平均会跑偏。作者推导出基于经验 Fisher 信息的对角黎曼合并公式，在多任务合并时比欧氏方法更稳。","url":"https://arxiv.org/abs/2612.09279","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":12,"figure":13}]},{"category":"智能体","kind":"评测","cn":"在沙盒小镇里长期观察生成式智能体的心理","title":"Concordia Island: A Sandbox World for Evaluating Psychology with Generative Agents","author":"Google DeepMind · Logan Cross、Stephanie C.Y. Chan、Joel Z. Leibo 等","desc":"数百名智能体在模拟小镇长期生活、工作并应对失业等冲击。用心理测量量表加定性审计，看它们是否真能保持连贯的情绪与人格，也揭示了长周期模拟的失真模式。","url":"https://arxiv.org/abs/2612.16981","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":13,"figure":14}]},{"category":"生成视频","kind":"研究","cn":"渐进式蒸馏：补齐 π-Flow 的画质短板","title":"π²-Flow: Analyzing and Improving π-Flow","author":"Yong-Hyun Park、Guande He、Jiatao Gu、Xun Huang","desc":"扩散教师只在自身轨迹附近可靠，长跳步查询容易失真。π²-Flow 用从短到长的步长课程先练好 4 步模型，再蒸馏到 1–2 步，兼顾画质与样本多样性。","url":"https://arxiv.org/abs/2612.15428","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":14,"figure":15}]},{"category":"产业与社会","kind":"研究","cn":"AI 蜂群如何冲击民主？专家怎么看威胁与对策","title":"AI swarms and democracy: Expert forecasts of threats, countermeasures, and opportunities","author":"Jonas R. Kunst、Daniel T. Schroeder、Anton Gollwitzer 等","desc":"通过德尔菲法调查多领域专家：比起直接左右大选，协调一致的 AI 蜂群更可能先用虚假政治叙事持续侵蚀信息生态；最有效的对策往往卡在政治与落地可行性上。","url":"https://arxiv.org/abs/2612.12012","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":15,"figure":16}]},{"category":"智能体","kind":"研究","cn":"智能体也需要管理学","title":"The New Science of Managing Agents","author":"Barrett Lattimer、Derek Chong 等","desc":"同一组智能体换个分工，结果为什么会变？从人的组织管理经验看任务拆分、监督和沟通。","url":"https://agent-sciences.org/blog/ams/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":0,"figure":1}]},{"category":"AI 进展","kind":"观点","cn":"难验证的任务，会挡住 AI 吗？","title":"“Unverifiable” tasks won’t stop AI progress","author":"Benjamin Todd","desc":"写作和研究品味没有标准答案。Todd 用不同领域的进展来说明，验证的难易程度如何影响学习速度。","url":"https://benjamintodd.org/p/verifiable-tasks","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":1,"figure":2}]},{"category":"机器学习","kind":"研究","cn":"每个神经元都该盯着同一个损失吗？","title":"Should Every Neuron Learn from the Same Global Loss?","author":"Yibo Jacky Zhang","desc":"只看公司股价，员工怎么知道自己的工作做得好不好？这个比喻引出了反向传播中的贡献分配问题。","url":"https://yiboz.me/blog/is-backpropagation-optimal.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":2,"figure":3}]},{"category":"生成视频","kind":"实验","cn":"写代码能替代视频扩散模型吗？","title":"Can LLMs Replace Video Diffusion Models?","author":"Qihang Cao、Haozhe Liu 等","desc":"把程序渲染和扩散生成的样片并排看，留意几何结构、人物运动和材质细节分别在哪一边更自然。","url":"https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":3,"figure":5}]},{"category":"机器学习","kind":"研究","cn":"用世界模型理解持续学习","title":"Continual learning is world modeling","author":"NeoCognition Team","desc":"做完任务后，应该记一条经验，还是更新一套可复用的环境规则？这篇比较了两种做法。","url":"https://neocognition.io/blog/continual-learning-is-world-modeling","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":4,"figure":7}]},{"category":"机器学习","kind":"教程","cn":"如何画出帕累托前沿","title":"How to Build a Pareto Front","author":"Yining Lu","desc":"让机器人跑得快又省电，最优解往往不止一个。沿着权重、方向和共享模型三条路线看多目标强化学习。","url":"https://yining610.github.io/blog/2026/how-to-build-a-pareto-front/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":5,"figure":9}]},{"category":"智能体","kind":"实践","cn":"人与智能体之间的协作层","title":"Lessons from designing the collaboration layer for human-agent teams","author":"Shannon Shen","desc":"任务会结束，项目上下文还要用。作者用长期会话的实践，解释怎样在人和智能体之间交接工作。","url":"https://www.agentsand.app/blog/collaboration-layer","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":6,"figure":11}]},{"category":"智能体","kind":"评测","cn":"怎样衡量个人助手的长期价值？","title":"PSIVal: Measuring Personal Superintelligence Over Long Horizons","author":"Meta AI","desc":"如果一项委托持续数周，目标还会变化，怎样判断助手究竟帮了多少忙？看 PSIVal 如何设计评测。","url":"https://research.meta.ai/blog/psival","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":7,"figure":12}]},{"category":"产业与社会","kind":"互动","cn":"走进 1,012 个行业","title":"The Next Industrial Revolution","author":"An Industrial Atlas","desc":"选一家工厂或一家报社，切换 AI 和机器人两种情景，看看哪些工作可以重新组织。","url":"https://industrial-atlas.netlify.app/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":8,"figure":13}]},{"category":"机器学习","kind":"互动","cn":"一本可以动手试的统计词典","title":"Gelman’s Handy Statistical Lexicon","author":"Nelson Amaya D · 据 Andrew Gelman 词典制作","desc":"从一个看不懂的统计概念开始，调节参数、运行模拟，观察样本里的规律怎样随之改变。","url":"https://gelman-lexicon-explorer.netlify.app/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":9,"figure":15}]},{"category":"AI 进展","kind":"访谈","cn":"AI 进步有速度上限吗？","title":"Does AI Progress Have a Speed Limit?","author":"Ajeya Cotra × Arvind Narayanan","desc":"从自动驾驶到旅行预订，两位研究者讨论现实测试需要的时间，会给模型进步带来多大限制。","url":"https://asteriskmag.com/issues/10/does-ai-progress-have-a-speed-limit","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":10,"figure":null}]},{"category":"智能体","kind":"研究","cn":"多个智能体如何共同遵守规则？","title":"The political economy of multi-agent governance","author":"Anthropic · Societal Impacts","desc":"每个成员都在完成自己的目标，团队仍然可能失败。从集体行动的困境看治理机制。","url":"https://www.anthropic.com/research/multi-agent-governance","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":11,"figure":null}]},{"category":"产业与社会","kind":"观点","cn":"从已经在工作的智能体谈对齐","title":"If misalignment is AI safety’s main problem, why are millions of superintelligent agents doing so little damage?","author":"Joshua Saxe","desc":"作者从已部署智能体的表现出发，追问我们对失控风险的直觉里，有哪些假设值得重新检验。","url":"https://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":12,"figure":null}]},{"category":"产业与社会","kind":"观点","cn":"隐私保护与 AI 监督能否兼得？","title":"Privacy and oversight are not mutually exclusive","author":"Pegah Maham、Allan Dafoe、Andrew Trask","desc":"如何在不暴露敏感信息的情况下审查高风险使用？DeepMind Institute 讨论了可用的技术和适用边界。","url":"https://institute.deepmind.com/essays/privacy-and-oversight-are-not-mutually-exclusive/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":13,"figure":null}]},{"category":"机器学习","kind":"教程","cn":"神经网络怎样学会特征？","title":"A tutorial on multi-index models: how neural networks learn features","author":"Eshaan Nichani","desc":"用多指标模型把高维问题化简，跟着图解观察神经元如何逐渐找到对预测有用的方向。","url":"https://eshaannichani.com/blog/multi-index-models/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":14,"figure":null}]}], issues=[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝"},{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝"}];
+const data=[{"category":"生成视频","kind":"研究","cn":"把 3D 重建和世界生成放进同一套模型","title":"Atlas: Autoregressive View Synthesis from Reconstruction to Generation","author":"World Labs · Keunhong Park、Justin Johnson、Ben Mildenhall、Li Fei-Fei 等","desc":"从多视角重建到文生 3D 世界，过去常被拆成两条路线。Atlas 把它们看作同一光谱的两端，用逐帧自回归扩散统一视角合成，并在深度后训练中超过专用重建模型。","url":"https://arxiv.org/abs/2612.12474","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":0,"figure":1,"date":"2026-12-17","pick":"最惊艳","note":"无奈图1更惊艳一点（当然也可能最近cv paper看得少，所以觉得惊艳）。"}]},{"category":"机器学习","kind":"研究","cn":"分组专家网络：兼顾稀疏度与并行效率","title":"Grouped Mixture-of-Experts","author":"Meituan LongCat Team · Chao Wang、Tao Zhou、Jiaqi Zhang 等","desc":"把隐藏状态投到多个低维子空间，每组配独立路由和专家池，再拼回残差流。在 69B 参数、5T token 训练下，GMOE 全面超过同计算量细粒度 MoE，也减少了跨卡负载不均。","url":"https://arxiv.org/abs/2611.36205","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":1,"figure":2,"date":"2026-12-17","pick":"推荐","note":"这期的图2图3图6也都很不错。"}]},{"category":"机器学习","kind":"研究","cn":"强化学习后训练的超参也能迁移吗？","title":"Hyperparameter Transfer for Reinforcement Learning Post-Training","author":"Yihe Dong、Gage DeZoort、Mufan Li","desc":"在大模型上反复扫 RL 学习率太贵。作者证明 GRPO 与 CompleteP 缩放处方兼容：先在小模型上调好学习率，再迁移到更宽的模型，同样能稳定跑出好结果。","url":"https://arxiv.org/abs/2612.02728","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":2,"figure":3,"date":"2026-12-17","pick":"推荐","note":"这期的图2图3图6也都很不错。"}]},{"category":"机器学习","kind":"研究","cn":"LLM 策略优化的临界批大小怎么定？","title":"Critical Batch Size for LLM Policy Optimization","author":"Rachit Bansal、Clara Mohri、Natalie Abreu、David Alvarez-Melis、Sham Kakade","desc":"GRPO 放大 batch 有两种办法：加 prompt 数，或加每个 prompt 的采样数。论文把梯度噪声拆成组间与组内两部分，解释为什么扩大 prompt 数能把并行上限推得更远。","url":"https://arxiv.org/abs/2612.07110","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":3,"figure":4,"date":"2026-12-17"}]},{"category":"AI 进展","kind":"评测","cn":"用 80 道可执行科研题测“递归自我改进”","title":"RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research","author":"Xinyu Ye、Kaiwen Xiong、Haoqin Tu、Siwei Han、Haonian Ji 等","desc":"覆盖 AI 系统、生命科学、芯片布局、运筹优化、机器人与金融 6 大领域共 80 项任务（35 公开、45 私有），直接看智能体能否通过可执行实验持续改进方法。","url":"https://arxiv.org/abs/2612.12838","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":4,"figure":5,"date":"2026-12-17"}]},{"category":"智能体","kind":"研究","cn":"教大模型学会编排自己的探索方向","title":"Training Language Models to Orchestrate Their Own Exploration","author":"Ian Wu、Yuxiao Qu、Amrith Setlur、Shilun Li、Aviral Kumar 等","desc":"思维链越写越长，模型越容易在旧思路里打转。LoRe 用两阶段训练（先中期训练再多轮 RL）打造编排模型，把不同方向派给并行执行者，让测试时算力突破百万 token 仍能提分。","url":"https://arxiv.org/abs/2612.13552","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":5,"figure":6,"date":"2026-12-17","pick":"博主最爱","note":"这期的图2图3图6也都很不错，从个人角度出发最喜欢的是图6。"}]},{"category":"生成视频","kind":"研究","cn":"让智能体进环路，动态指导扩散模型 RL","title":"SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop","author":"NVIDIA · Junyi Wu、Yuchao Gu、Junyu Chen、Wenhang Ge、Song Han、Han Cai","desc":"固定提示词和评分标准会很快跟不上模型的变化。SAIL-RL 让智能体按 rollout 反馈共同演化 Prompt 与 Rubric 技能，在 FLUX.2 和 Z-Image 上持续优于固定监督。","url":"https://arxiv.org/abs/2612.11205","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":6,"figure":7,"date":"2026-12-17"}]},{"category":"机器学习","kind":"研究","cn":"批处理投机解码：直接估吞吐曲线选步长","title":"CurveK: Throughput-Curve Estimation for Batched Speculative Decoding","author":"Guanghui Wang、Ting Ma、Zhiyong Yang 等","desc":"混合请求共享同一个草稿长度 k 往往效率不佳。CurveK 直接利用验证器已返回的接收深度估计整批吞吐曲线，免训练、不改验证流程，在 8B 与 70B vLLM 推理上提升吞吐。","url":"https://arxiv.org/abs/2612.05252","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":7,"figure":8,"date":"2026-12-17"}]},{"category":"智能体","kind":"评测","cn":"把智能体放进模拟公司，上一整天 9 小时班","title":"ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments","author":"ORGWorld Team · SecondAct","desc":"56 个模拟公司环境，含 9 套业务系统、员工手册与 15 位同事。需要跨部门协作、权衡优先级并守住合规红线；18 个前沿模型里最高通过率 69.6%，13 个不足 20%。","url":"https://arxiv.org/abs/2612.04464","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":8,"figure":9,"date":"2026-12-17","pick":"朋友推荐","note":"另外，朋友觉得图9做得也不错。"}]},{"category":"机器学习","kind":"研究","cn":"归一化流也能当靠谱的世界模型","title":"Normalizing Flows are Capable World Models","author":"Zijia Li、Yong-Hyun Park、Shusheng Yang、Jiatao Gu","desc":"把可逆观测编码器和动作条件概率预测器结合起来，用精确似然联合训练表征与动力学，既能在潜空间里规划，也能解码出多条随机未来轨迹来检查。","url":"https://arxiv.org/abs/2611.33872","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":9,"figure":10,"date":"2026-12-17"}]},{"category":"机器学习","kind":"研究","cn":"给循环语言模型配上并行扩散草稿","title":"LoopD: Diffusion Drafting for Looped Language Models","author":"Wanqi Yang、Shiwei Liu","desc":"循环 Transformer 省参数却拖慢解码。LoopD 用轻量 LoRA 把浅层循环改造成并行扩散草稿器并嵌入 token 树调度，在 Ouro-1.4B 上做到最高 5.76× 无损加速。","url":"https://arxiv.org/abs/2612.03418","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":10,"figure":11,"date":"2026-12-17"}]},{"category":"AI 进展","kind":"研究","cn":"理解与生成打架？三层协调统一多模态","title":"Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation","author":"HKU × Meta · Yatai Ji、Shanlin Sun、Tian Xie、Ping Luo、Zhe Wang 等","desc":"梯度分析发现两者方向几乎正交，真正的冲突是争抢不同深度与 FFN 容量。Fuxi 在深度、宽度和统一 VAE 表征三层分流协作，用单个骨干兼顾理解、生成与编辑。","url":"https://arxiv.org/abs/2612.09674","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":11,"figure":12,"date":"2026-12-17"}]},{"category":"机器学习","kind":"研究","cn":"正交微调的模型合并，该走黎曼流形","title":"Fisher-Weighted Riemannian Model Merging for Orthogonal Finetuning","author":"Eduardo Terrés-Caballero、Alejandro García-Castellanos","desc":"正交微调的权重落在 SO(n) 流形上，直接逐元素平均会跑偏。作者推导出基于经验 Fisher 信息的对角黎曼合并公式，在多任务合并时比欧氏方法更稳。","url":"https://arxiv.org/abs/2612.09279","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":12,"figure":13,"date":"2026-12-17"}]},{"category":"智能体","kind":"评测","cn":"在沙盒小镇里长期观察生成式智能体的心理","title":"Concordia Island: A Sandbox World for Evaluating Psychology with Generative Agents","author":"Google DeepMind · Logan Cross、Stephanie C.Y. Chan、Joel Z. Leibo 等","desc":"数百名智能体在模拟小镇长期生活、工作并应对失业等冲击。用心理测量量表加定性审计，看它们是否真能保持连贯的情绪与人格，也揭示了长周期模拟的失真模式。","url":"https://arxiv.org/abs/2612.16981","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":13,"figure":14,"date":"2026-12-17"}]},{"category":"生成视频","kind":"研究","cn":"渐进式蒸馏：补齐 π-Flow 的画质短板","title":"π²-Flow: Analyzing and Improving π-Flow","author":"Yong-Hyun Park、Guande He、Jiatao Gu、Xun Huang","desc":"扩散教师只在自身轨迹附近可靠，长跳步查询容易失真。π²-Flow 用从短到长的步长课程先练好 4 步模型，再蒸馏到 1–2 步，兼顾画质与样本多样性。","url":"https://arxiv.org/abs/2612.15428","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":14,"figure":15,"date":"2026-12-17"}]},{"category":"产业与社会","kind":"研究","cn":"AI 蜂群如何冲击民主？专家怎么看威胁与对策","title":"AI swarms and democracy: Expert forecasts of threats, countermeasures, and opportunities","author":"Jonas R. Kunst、Daniel T. Schroeder、Anton Gollwitzer 等","desc":"通过德尔菲法调查多领域专家：比起直接左右大选，协调一致的 AI 蜂群更可能先用虚假政治叙事持续侵蚀信息生态；最有效的对策往往卡在政治与落地可行性上。","url":"https://arxiv.org/abs/2612.12012","sources":[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","position":15,"figure":16,"date":"2026-12-17"}]},{"category":"智能体","kind":"研究","cn":"智能体也需要管理学","title":"The New Science of Managing Agents","author":"Barrett Lattimer、Derek Chong 等","desc":"同一组智能体换个分工，结果为什么会变？从人的组织管理经验看任务拆分、监督和沟通。","url":"https://agent-sciences.org/blog/ams/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":0,"figure":1,"pick":"博主评","note":"intro Agent Management Science，随着swarm（可能）成为趋势，AMS预计未来会很重要。"}]},{"category":"AI 进展","kind":"观点","cn":"难验证的任务，会挡住 AI 吗？","title":"“Unverifiable” tasks won’t stop AI progress","author":"Benjamin Todd","desc":"写作和研究品味没有标准答案。Todd 用不同领域的进展来说明，验证的难易程度如何影响学习速度。","url":"https://benjamintodd.org/p/verifiable-tasks","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":1,"figure":2,"pick":"论证扎实","note":"Todd的标题点明核心观点，难验证任务不会成为AI发展的阻碍，只是没有可验证任务发展得那么快，不过观点并不新鲜，好在论证扎实，感兴趣的依然可以找来读。"}]},{"category":"机器学习","kind":"研究","cn":"每个神经元都该盯着同一个损失吗？","title":"Should Every Neuron Learn from the Same Global Loss?","author":"Yibo Jacky Zhang","desc":"只看公司股价，员工怎么知道自己的工作做得好不好？这个比喻引出了反向传播中的贡献分配问题。","url":"https://yiboz.me/blog/is-backpropagation-optimal.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":2,"figure":3,"pick":"强烈推荐","note":"来自Yibo Jacky Zhang，内容极好，推荐有空时找来读。"}]},{"category":"生成视频","kind":"实验","cn":"写代码能替代视频扩散模型吗？","title":"Can LLMs Replace Video Diffusion Models?","author":"Qihang Cao、Haozhe Liu 等","desc":"把程序渲染和扩散生成的样片并排看，留意几何结构、人物运动和材质细节分别在哪一边更自然。","url":"https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":3,"figure":5,"pick":"博主推荐","note":"非常应景，结论是LLMs can take over some video generation tasks, but diffusion models remain essential for realistic visual synthesis and complex natural motion，感兴趣的话推荐找来看。"}]},{"category":"机器学习","kind":"研究","cn":"用世界模型理解持续学习","title":"Continual learning is world modeling","author":"NeoCognition Team","desc":"做完任务后，应该记一条经验，还是更新一套可复用的环境规则？这篇比较了两种做法。","url":"https://neocognition.io/blog/continual-learning-is-world-modeling","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":4,"figure":7,"pick":"有点意思","note":"从world modeling角度看continual learning，有点意思。"}]},{"category":"机器学习","kind":"教程","cn":"如何画出帕累托前沿","title":"How to Build a Pareto Front","author":"Yining Lu","desc":"让机器人跑得快又省电，最优解往往不止一个。沿着权重、方向和共享模型三条路线看多目标强化学习。","url":"https://yining610.github.io/blog/2026/how-to-build-a-pareto-front/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":5,"figure":9,"pick":"短小精悍","note":"短小精悍，作者提出的preferences as weights，preferences as directions和one model for all preference都值得琢磨。"}]},{"category":"智能体","kind":"实践","cn":"人与智能体之间的协作层","title":"Lessons from designing the collaboration layer for human-agent teams","author":"Shannon Shen","desc":"任务会结束，项目上下文还要用。作者用长期会话的实践，解释怎样在人和智能体之间交接工作。","url":"https://www.agentsand.app/blog/collaboration-layer","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":6,"figure":11,"pick":"博主评","note":"讲怎么设计collaboration layer。"}]},{"category":"智能体","kind":"评测","cn":"怎样衡量个人助手的长期价值？","title":"PSIVal: Measuring Personal Superintelligence Over Long Horizons","author":"Meta AI","desc":"如果一项委托持续数周，目标还会变化，怎样判断助手究竟帮了多少忙？看 PSIVal 如何设计评测。","url":"https://research.meta.ai/blog/psival","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":7,"figure":12,"pick":"博主评","note":"intro PSIVal。"}]},{"category":"产业与社会","kind":"互动","cn":"走进 1,012 个行业","title":"The Next Industrial Revolution","author":"An Industrial Atlas","desc":"选一家工厂或一家报社，切换 AI 和机器人两种情景，看看哪些工作可以重新组织。","url":"https://industrial-atlas.netlify.app/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":8,"figure":13,"pick":"博主评","note":"可以看看未来五年哪些职业受ai impact更大。"}]},{"category":"机器学习","kind":"互动","cn":"一本可以动手试的统计词典","title":"Gelman’s Handy Statistical Lexicon","author":"Nelson Amaya D · 据 Andrew Gelman 词典制作","desc":"从一个看不懂的统计概念开始，调节参数、运行模拟，观察样本里的规律怎样随之改变。","url":"https://gelman-lexicon-explorer.netlify.app/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":9,"figure":15,"pick":"适合学习","note":"比较适合辅助statistics studying。"}]},{"category":"AI 进展","kind":"访谈","cn":"AI 进步有速度上限吗？","title":"Does AI Progress Have a Speed Limit?","author":"Ajeya Cotra × Arvind Narayanan","desc":"从自动驾驶到旅行预订，两位研究者讨论现实测试需要的时间，会给模型进步带来多大限制。","url":"https://asteriskmag.com/issues/10/does-ai-progress-have-a-speed-limit","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":10,"figure":null}]},{"category":"智能体","kind":"研究","cn":"多个智能体如何共同遵守规则？","title":"The political economy of multi-agent governance","author":"Anthropic · Societal Impacts","desc":"每个成员都在完成自己的目标，团队仍然可能失败。从集体行动的困境看治理机制。","url":"https://www.anthropic.com/research/multi-agent-governance","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":11,"figure":null}]},{"category":"产业与社会","kind":"观点","cn":"从已经在工作的智能体谈对齐","title":"If misalignment is AI safety’s main problem, why are millions of superintelligent agents doing so little damage?","author":"Joshua Saxe","desc":"作者从已部署智能体的表现出发，追问我们对失控风险的直觉里，有哪些假设值得重新检验。","url":"https://joshuasaxe181906.substack.com/p/if-misalignment-is-ai-safetys-main","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":12,"figure":null}]},{"category":"产业与社会","kind":"观点","cn":"隐私保护与 AI 监督能否兼得？","title":"Privacy and oversight are not mutually exclusive","author":"Pegah Maham、Allan Dafoe、Andrew Trask","desc":"如何在不暴露敏感信息的情况下审查高风险使用？DeepMind Institute 讨论了可用的技术和适用边界。","url":"https://institute.deepmind.com/essays/privacy-and-oversight-are-not-mutually-exclusive/","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":13,"figure":null}]},{"category":"机器学习","kind":"教程","cn":"神经网络怎样学会特征？","title":"A tutorial on multi-index models: how neural networks learn features","author":"Eshaan Nichani","desc":"用多指标模型把高维问题化简，跟着图解观察神经元如何逐渐找到对预测有用的方向。","url":"https://eshaannichani.com/blog/multi-index-models/index.html","sources":[{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","position":14,"figure":null}]}], issues=[{"id":"6b2005160000000009015f4c","title":"孤篇盖全唐的一期","author":"tabris 🗝","date":"2026-12-17","note":"这期的图2图3图6也都很不错，从个人角度出发最喜欢的是图6，但无奈图1更惊艳一点（当然也可能最近cv paper看得少，所以觉得惊艳）.另外，朋友觉得图9做得也不错."},{"id":"6b1fd35c000000000f032e51","title":"比较有思想的一期blog推荐","author":"tabris 🗝","note":"图1 intro Agent Management Science，随着swarm（可能）成为趋势，AMS预计未来会很重要；图2 Todd的标题点明核心观点，难验证任务不会成为AI发展的阻碍，只是没有可验证任务发展得那么快，不过观点并不新鲜，好在论证扎实，感兴趣的依然可以找来读；图3来自Yibo Jacky Zhang，内容极好，推荐有空时找来读；图5非常应景，结论是LLMs can take over some video generation tasks, but diffusion models remain essential for realistic visual synthesis and complex natural motion，感兴趣的话推荐找来看. 图7 从world modeling角度看continual learning，有点意思；图9短小精悍，作者提出的preferences as weights，preferences as directions和one model for all preference都值得琢磨；图11讲怎么设计collaboration layer；图12 intro PSIVal；图13可以看看未来五年哪些职业受ai impact更大；图15比较适合辅助statistics studying."}];
 // Scalable post-grouped archive index for Reading Gallery.
 // Pure browser-compatible script exposing global createArchive(rows, issues).
 function createArchive(rows, issues) {
@@ -216,6 +307,8 @@ function createArchive(rows, issues) {
         id,
         title: it.title == null ? '' : String(it.title),
         author: it.author == null ? '' : String(it.author),
+        date: it.date == null ? '' : String(it.date),
+        note: it.note == null ? '' : String(it.note),
       })
       issueSourceTitles.push(new Set())
     }
@@ -264,6 +357,9 @@ function createArchive(rows, issues) {
     rowToIssues[i] = []
 
     // Article searchable haystack: never mix in other posts' titles.
+    const sourceNotes = (Array.isArray(a.sources) ? a.sources : [])
+      .flatMap((s) => (s ? [s.pick, s.note] : []))
+      .filter((v) => v != null && v !== '')
     rowText[i] = [
       cat,
       a.kind,
@@ -272,6 +368,7 @@ function createArchive(rows, issues) {
       a.author,
       a.desc,
       url,
+      ...sourceNotes,
     ]
       .filter((v) => v != null && v !== '')
       .join(' ')
@@ -319,7 +416,7 @@ function createArchive(rows, issues) {
 
   for (let g = 0; g < issueCount; g++) {
     const meta = issueMeta[g]
-    const parts = [meta.title, meta.author]
+    const parts = [meta.title, meta.author, meta.note]
     issueSourceTitles[g].forEach((t) => {
       if (t !== meta.title) parts.push(t)
     })
@@ -493,6 +590,8 @@ function createArchive(rows, issues) {
           id: meta.id,
           title: meta.title,
           author: meta.author,
+          date: meta.date || '',
+          note: meta.note || '',
           indices: matched,
           total,
         })
@@ -584,10 +683,10 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.datase
 $('#icon').href=URL.createObjectURL(new Blob([$('#logo').innerHTML],{type:'image/svg+xml'}))
 
 const storeKey='tabris.gallery.saved.v1'
-let saved=new Set(),layout='list'
+let saved=new Set(),layout='gallery'
 try {
   saved=new Set(JSON.parse(localStorage.getItem(storeKey)||'[]'))
-  if(localStorage.getItem('glean.layout')==='gallery')layout='gallery'
+  if(localStorage.getItem('glean.layout.v2')==='list')layout='list'
 }catch{}
 const index=createArchive(data,issues)
 const posts=index.select().groups
@@ -595,7 +694,10 @@ const categories=[...new Set(data.map(a=>a.category))]
 const postMap=new Map(posts.map((p,i)=>[p.id,{...p,number:posts.length-i}]))
 const pad=n=>String(n).padStart(2,'0')
 const list=$('#articles'), search=$('#query'), drawer=$('#drawer'), detail=$('#detail')
-let mode='posts', current=postMap.get(posts[0].id), category='', expanded=-1, limit=6, visible=[], shown=[], dirLimit=20, timer
+const shareBtn=$('#share'), backAll=$('#backAll'), postStrip=$('#postStrip')
+const isHttps=location.protocol==='https:'
+if(!isHttps)shareBtn.remove()
+let mode='home', current=null, category='', expanded='', limit=24, postLimit=10, visible=[], groups=[], dirLimit=20, timer
 function notify(msg){
   clearTimeout(timer)
   const box=$('#notice')
@@ -614,14 +716,26 @@ function postHash(id){return '#post/'+id}
 function openDialog(el){
   el.showModal();el.scrollTop=0
 }
+function formatTitle(title){
+  return escapeText(title).replace(/([\u4e00-\u9fa5])(blog推荐)/ig,'$1 <span class="nowrap">blog 推荐</span>')
+}
 function routing(){
   drawer.close();detail.close()
   const hash=location.hash.slice(1)
-  const next=postMap.get(hash.split('/')[1])
-  mode=['saved','all'].includes(hash)?hash:'posts'
-  if(mode==='posts')current=next||postMap.get(posts[0].id)
+  if(hash.startsWith('post/')){
+    const next=postMap.get(hash.split('/')[1])
+    if(next){
+      mode='post';current=next
+    }else{
+      mode='home';current=null
+      notify('未找到该帖，已回到全部帖子画廊')
+    }
+  }else if(hash==='saved'||hash==='all'){
+    mode=hash;current=null
+  }else{
+    mode='home';current=null
+  }
   category=search.value=''; resetList();window.scrollTo(0,0)
-  if(hash.startsWith('post/')&&!next)notify('未找到该帖，已打开最新一帖')
 }
 function navigate(hash){
   if(location.hash===hash)routing()
@@ -634,23 +748,23 @@ function directory(){
 }
 function drawDirectory(){
   const words=$('#find').value.trim().toLowerCase().split(/\s+/)
-  const groups=[...postMap.values()].filter(g=>{
+  const matched=[...postMap.values()].filter(g=>{
     const title=(g.author+' '+g.title).toLowerCase()
     return words.every(w=>title.includes(w)) || (words.length===1 && words[0]===pad(g.number))
   })
-  $('#nposts').textContent=groups.length+' 帖 · '+groups.reduce((n,g)=>n+g.total,0)+' 次推荐'
-  $('#postList').innerHTML=groups.slice(0,dirLimit).map(g=>{
-    const active=mode==='posts'&&current.id===g.id
+  $('#nposts').textContent=matched.length+' 帖 · '+matched.reduce((n,g)=>n+g.total,0)+' 次推荐'
+  $('#postList').innerHTML=matched.slice(0,dirLimit).map(g=>{
+    const active=mode==='post'&&current&&current.id===g.id
     return '<a class="post" href="'+postHash(g.id)+'" '+(active?'aria-current="page"':'')+'><span class="num">'+pad(g.number)+'</span><span><b>'+escapeText(g.title)+'</b><small>'+escapeText(g.author)+'　·　'+g.total+' 篇原文</small></span>'+icon(active?'check':'next')+'</a>'
-  }).join('')+(groups.length>dirLimit?'<button class="primary" id="dirMore">更多帖子</button>':'')||'<p class="empty">没有找到相关帖子。</p>'
+  }).join('')+(matched.length>dirLimit?'<button class="primary" id="dirMore">更多帖子</button>':'')||'<p class="empty">没有找到相关帖子。</p>'
 }
 $('#find').oninput=()=>{dirLimit=20;drawDirectory()}
 $('#directory').onclick=directory
-if(location.protocol!=='https:')$('#share').remove()
-else $('#share').onclick=e=>{
+if(isHttps)shareBtn.onclick=e=>{
   const base=location.origin+location.pathname
-  copy(base+postHash(current.id),e.currentTarget)
+  copy(mode==='post'&&current?base+postHash(current.id):base,e.currentTarget)
 }
+backAll.onclick=()=>navigate('#')
 function original(a,cls='go'){
   return '<a class="'+cls+'" target="_blank" rel="noopener noreferrer" href="'+escapeText(a.url)+'" aria-label="阅读原文 '+escapeText(a.title)+'">原文'+icon('go')+'</a>'
 }
@@ -662,20 +776,35 @@ function categoryTag(a){
   const color=['#41705d','#c36b32','#546b9a','#a27e31','#9c5861'][categories.indexOf(a.category)%5]
   return '<span class="tag" style="--spot:'+color+'">'+escapeText(a.category)+'</span>'
 }
+function sourceFor(a,scopeKey){
+  const sources=a.sources||[]
+  if(scopeKey&&scopeKey!=='all'&&scopeKey!=='saved'){
+    const hit=sources.find(s=>s.id===scopeKey)
+    if(hit)return hit
+  }
+  return sources.find(s=>s.note||s.pick)||sources[0]||null
+}
 function intro(i){
   const a=data[i]
-  const src=a.sources.map(s=>'<div class="src"><span>推荐帖</span><a href="'+postHash(s.id)+'">'+escapeText(s.title)+'</a>'+(s.figure?' · 图 '+Number(s.figure):'')+
+  const src=a.sources.map(s=>'<div class="srcBlock"><div class="src"><span>推荐帖</span><a href="'+postHash(s.id)+'">'+escapeText(s.title)+'</a>'+(s.figure?' · 图 '+Number(s.figure):'')+
+    (s.date?' · '+escapeText(s.date):'')+
     '<a target="_blank" rel="noopener noreferrer" href="https://www.xiaohongshu.com/explore/'+s.id+'">小红书 ↗</a></div>'+
-    (s.image?'<details><summary>查看本机配图</summary><img loading="lazy" alt="原帖配图" src="'+s.image+'"></details>':'')).join('')
+    (s.note?'<blockquote class="srcQuote"><b>'+escapeText(s.author.replace('🗝','').trim())+'：</b>'+escapeText(s.note)+'</blockquote>':'')+
+    (s.image?'<details><summary>查看本机配图</summary><img loading="lazy" alt="原帖配图" src="'+s.image+'"></details>':'')+'</div>').join('')
   return '<p class="credit" lang="en">'+escapeText(a.title)+'</p><p class="credit">'+escapeText(a.author)+' · '+escapeText(a.kind)+'</p><p class="desc">'+escapeText(a.desc)+'</p><div class="actions">'+original(a,'visit')+'<button data-copy="'+i+'">'+icon('link')+'复制原文链接</button></div>'+src
 }
-function item(i,n){
-  const a=data[i],open=expanded===i
-  const label=escapeText(a.cn),credit=escapeText(a.author)
-  const art='<span class="thumb">'+plate(i)+'</span>'
-  if(layout==='gallery')return '<article class="tile"><button data-preview="'+i+'" aria-label="查看 '+label+'">'+art+'</button><div class="topLine">'+categoryTag(a)+bookmark(i)+'</div><button class="headline" data-preview="'+i+'">'+label+'</button><p class="credit">'+credit+'</p><div class="bottom"><button data-preview="'+i+'">导读与出处</button>'+original(a)+'</div></article>'
-  const attr=' data-expand="'+i+'" aria-expanded="'+open+'" aria-controls="intro-'+i+'"'
-  return '<article'+(open?' class="open"':'')+'><div class="row"><button class="opener"'+attr+'><span class="num">'+pad(n+1)+'</span>'+art+'<span class="text"><span class="headline">'+label+'</span><span class="sub">'+credit+'　·　'+escapeText(a.kind)+'</span></span></button><div class="side">'+categoryTag(a)+bookmark(i)+original(a)+'<button class="sq expand"'+attr+' aria-label="'+(open?'收起':'展开')+'导读">'+icon('down')+'</button></div></div><div id="intro-'+i+'" class="extra" '+(open?'':'hidden')+'>'+(open?intro(i):'')+'</div></article>'
+function card(i,n,scopeKey){
+  const a=data[i], key=scopeKey+':'+i, open=expanded===key
+  const label=escapeText(a.cn), credit=escapeText(a.author)
+  const src=sourceFor(a,scopeKey)
+  const badge=src&&src.pick?'<span class="pickBadge'+(src.pick==='最惊艳'||src.pick==='博主最爱'||src.pick==='强烈推荐'?' hot':'')+'">'+(src.figure?'图 '+Number(src.figure)+' · ':'')+escapeText(src.pick)+'</span>':''
+  const noteHtml=src&&src.note?'<div class="bloggerNote"><b>博主评</b><span class="bnText">'+escapeText(src.note)+'</span></div>':''
+  const art='<span class="thumb">'+plate(i)+badge+'</span>'
+  if(layout==='gallery'){
+    return '<article class="tile'+(src&&src.pick?' hasPick':'')+'"><button class="coverBtn" data-preview="'+i+'" aria-label="查看 '+label+'">'+art+'</button><div class="tileBody"><div class="topLine">'+categoryTag(a)+bookmark(i)+'</div><button class="headline" data-preview="'+i+'">'+label+'</button><p class="excerpt">'+escapeText(a.desc)+'</p>'+noteHtml+'<p class="credit">'+credit+' · '+escapeText(a.kind)+'</p><div class="bottom"><button data-preview="'+i+'">导读与出处</button>'+original(a)+'</div></div></article>'
+  }
+  const attr=' data-expand="'+key+'" aria-expanded="'+open+'" aria-controls="intro-'+key.replace(':','-')+'"'
+  return '<article'+(open?' class="open"':'')+'><div class="row"><button class="opener"'+attr+'><span class="num">'+pad(n+1)+'</span><span class="thumb">'+plate(i)+'</span><span class="text"><span class="headline">'+label+(badge?' '+badge:'')+'</span><span class="sub">'+credit+'　·　'+escapeText(a.kind)+(src&&src.note?'　·　博主评：'+escapeText(src.note):'')+'</span></span></button><div class="side">'+categoryTag(a)+bookmark(i)+original(a)+'<button class="sq expand"'+attr+' aria-label="'+(open?'收起':'展开')+'导读">'+icon('down')+'</button></div></div><div id="intro-'+key.replace(':','-')+'" class="extra" '+(open?'':'hidden')+'>'+(open?intro(i):'')+'</div></article>'
 }
 function preview(i){
   const a=data[i]
@@ -683,36 +812,91 @@ function preview(i){
   $('#preview').innerHTML=plate(i)+'<div class="topLine"><h2 id="dt2">'+escapeText(a.cn)+'</h2>'+bookmark(i)+'</div>'+intro(i)
   openDialog(detail)
 }
+function renderStrip(){
+  if(mode!=='home'){
+    postStrip.innerHTML=''
+    return
+  }
+  postStrip.innerHTML=groups.slice(0,12).map(g=>{
+    const meta=postMap.get(g.id)
+    return '<a class="jump" href="#sec-'+g.id+'" data-jump="'+g.id+'"><span class="num">'+pad(meta.number)+'</span><b>'+escapeText(g.title)+'</b><span class="cnt">'+g.indices.length+'</span></a>'
+  }).join('')
+}
 function render(){
-  const inPost=mode==='posts',favorites=mode==='saved'
-  const opts={saved:favorites?saved:null,issueId:inPost?current.id:''}
-  const scope=inPost?current.indices:index.select(opts).indices
+  const inHome=mode==='home', inPost=mode==='post', favorites=mode==='saved'
+  const opts={saved:favorites?saved:null,issueId:inPost&&current?current.id:''}
+  const scope=inPost&&current?current.indices:index.select(opts).indices
   const filterCounts=new Map()
   for(const i of scope)filterCounts.set(data[i].category,(filterCounts.get(data[i].category)||0)+1)
   const query=search.value.trim()
-  visible=index.select({...opts,query,category}).indices
+  const result=index.select({...opts,query,category})
+  visible=result.indices
+  groups=result.groups
+
   document.querySelectorAll('[data-page]').forEach(el=>{
-    if(el.dataset.page===mode)el.setAttribute('aria-current','page')
+    const target=el.dataset.page
+    const active=(target==='posts'&&(inHome||inPost))||target===mode
+    if(active)el.setAttribute('aria-current','page')
     else el.removeAttribute('aria-current')
   })
   $('#count').textContent=saved.size||''
-  $('#mast').classList.toggle('short',!inPost)
-  $('#kicker').innerHTML=inPost?'POST '+pad(current.number)+' <span class="sep"></span> '+escapeText(current.author.replace('🗝','').trim())+' 推荐':favorites?'BOOKMARKS':'ARCHIVE'
-  $('#title').innerHTML=inPost?escapeText(current.title).replace(/([\u4e00-\u9fa5])(blog推荐)/ig,'$1 <span class="nowrap">blog 推荐</span>'):favorites?'我的收藏':'全部原文'
-  $('#meta').textContent=scope.length+' 篇原文　 /　'+filterCounts.size+' 个主题'+(inPost?'':favorites?'　/　仅本机保存':'　/　'+posts.length+' 帖')
-  search.placeholder=inPost?'搜索本帖':favorites?'搜索收藏':'搜索原文'
+  $('#mast').classList.toggle('short',!inHome&&!inPost)
+  backAll.hidden=!inPost
+  if(isHttps)shareBtn.hidden=!inPost
+
+  if(inHome){
+    const recommenders=[...new Set(posts.map(p=>p.author.replace('🗝','').trim()))].join('、')
+    $('#kicker').innerHTML='COLLECTION <span class="sep"></span> '+escapeText(recommenders)+' 推荐'
+    $('#title').textContent='全部推荐画廊'
+    $('#meta').textContent=posts.length+' 帖　/　'+scope.length+' 篇原文　/　'+filterCounts.size+' 个主题'
+    search.placeholder='搜索标题、作者或帖子'
+  }else if(inPost&&current){
+    $('#kicker').innerHTML='POST '+pad(current.number)+' <span class="sep"></span> '+escapeText(current.author.replace('🗝','').trim())+' 推荐'+(current.date?' <span class="sep"></span> '+escapeText(current.date):'')
+    $('#title').innerHTML=formatTitle(current.title)
+    $('#meta').innerHTML='<span>'+scope.length+' 篇原文　/　'+filterCounts.size+' 个主题</span>'+(current.note?'<p class="heroNote"><b>博主原话：</b>'+escapeText(current.note)+'</p>':'')
+    search.placeholder='搜索本帖'
+  }else if(favorites){
+    $('#kicker').textContent='BOOKMARKS'
+    $('#title').textContent='我的收藏'
+    $('#meta').textContent=scope.length+' 篇原文　/　'+filterCounts.size+' 个主题　/　仅本机保存'
+    search.placeholder='搜索收藏'
+  }else{
+    $('#kicker').textContent='ARCHIVE'
+    $('#title').textContent='全部原文'
+    $('#meta').textContent=scope.length+' 篇原文　/　'+filterCounts.size+' 个主题　/　'+posts.length+' 帖'
+    search.placeholder='搜索原文'
+  }
+
+  renderStrip()
   $('#subjects').innerHTML=['',...categories.filter(c=>filterCounts.has(c)||c===category)].map(c=>'<button data-category="'+escapeText(c)+'" aria-pressed="'+(category===c)+'">'+escapeText(c||'全部')+'<span>'+(c?filterCounts.get(c)||0:scope.length)+'</span></button>').join('')
   document.querySelectorAll('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.layout===layout))
-  $('#feedback').innerHTML=(query||category)&&visible.length?'找到 '+visible.length+' 篇<button data-reset>清除筛选</button>':''
+  $('#feedback').innerHTML=(query||category)&&visible.length?'找到 '+(inHome?groups.length+' 帖 · ':'')+visible.length+' 篇<button data-reset>清除筛选</button>':''
   $('#random').disabled=$('#export').disabled=!visible.length
-  list.className=layout
-  shown=visible.slice(0,limit)
-  list.innerHTML=shown.map(item).join('')||'<div class="empty">'+(favorites&&!scope.length?'还没有收藏。点击文章旁的书签，留着以后读。<button data-page="all">去看原文</button>':'没有匹配的文章。<button data-reset>清除筛选</button>')+'</div>'
-  const more=visible.length-shown.length
-  $('#more').innerHTML=(more?'<button id="load">'+(more<=12?'展开余下 '+more+' 篇':'再看 12 篇 · 余 '+more)+' '+icon('down')+'</button>':'')+(limit>6&&visible.length>6?'<button id="less">收起至前 6 篇 '+icon('up')+'</button>':'')
+
+  const wrapCls=layout==='gallery'?'galleryGrid':'listRows'
+  if(inHome){
+    const shownGroups=groups.slice(0,postLimit)
+    list.className='postFeed'
+    list.innerHTML=shownGroups.map(g=>{
+      const meta=postMap.get(g.id)
+      const countText=g.indices.length===g.total?g.total+' 篇原文':g.indices.length+' / '+g.total+' 篇'
+      const body=g.indices.map((i,n)=>card(i,n,g.id)).join('')
+      const noteBar=g.note?'<p class="groupNote"><b>博主原话</b>'+escapeText(g.note)+'</p>':''
+      const dateSpan=g.date?'<span>·</span><span class="date">'+escapeText(g.date)+'</span>':''
+      return '<div class="postSection" id="sec-'+g.id+'"><div class="groupHead"><div class="groupTitle"><div class="groupMeta"><span>POST '+pad(meta.number)+'</span><span>·</span><span class="author">'+escapeText(g.author.replace('🗝','').trim())+'</span>'+dateSpan+'<span>·</span><span class="count">'+countText+'</span></div><h2><a href="'+postHash(g.id)+'">'+formatTitle(g.title)+'</a></h2></div><div class="groupActions"><a class="groupLink" href="'+postHash(g.id)+'">单独看本帖'+icon('next')+'</a></div></div>'+noteBar+'<div class="'+wrapCls+'">'+body+'</div></div>'
+    }).join('')||'<div class="empty">没有匹配的帖子或文章。<button data-reset>清除筛选</button></div>'
+    const morePosts=groups.length-shownGroups.length
+    $('#more').innerHTML=(morePosts?'<button id="loadPosts">展开更多帖子 · 余 '+morePosts+' '+icon('down')+'</button>':'')
+  }else{
+    list.className=wrapCls
+    const shown=inPost?visible:visible.slice(0,limit)
+    list.innerHTML=shown.map((i,n)=>card(i,n,mode)).join('')||'<div class="empty">'+(favorites&&!scope.length?'还没有收藏。点击卡片上的书签，留着以后读。<button data-page="all">去看原文</button>':'没有匹配的文章。<button data-reset>清除筛选</button>')+'</div>'
+    const more=inPost?0:visible.length-shown.length
+    $('#more').innerHTML=(more?'<button id="load">'+(more<=24?'展开余下 '+more+' 篇':'再看 24 篇 · 余 '+more)+' '+icon('down')+'</button>':'')+(limit>24&&visible.length>24&&!inPost?'<button id="less">收起至前 24 篇 '+icon('up')+'</button>':'')
+  }
 }
 function resetList(){
-  expanded=-1;limit=6;render()
+  expanded='';limit=24;postLimit=10;render()
 }
 function toggleSaved(i){
   const u=data[i].url
@@ -723,16 +907,24 @@ function toggleSaved(i){
   if(detail.open)$('#preview .save').outerHTML=bookmark(i)
   document.querySelector((detail.open?'#detail ':'#articles ')+'[data-save="'+i+'"]')?.focus({preventScroll:true})
 }
-function toggleIntro(i,button){
-  const closing=expanded===i
+function toggleIntro(key,button){
+  const closing=expanded===key
   const focus=button.classList.contains('expand')?'.expand':'.opener'
   const prev=button.closest('article').getBoundingClientRect().top
-  expanded=closing?-1:i;render()
-  const next=$(focus+'[data-expand="'+i+'"]')
-  next.focus({preventScroll:true})
-  window.scrollBy(0,next.closest('article').getBoundingClientRect().top-Math.max(0,prev))
+  expanded=closing?'':key;render()
+  const next=$(focus+'[data-expand="'+key+'"]')
+  if(next){
+    next.focus({preventScroll:true})
+    window.scrollBy(0,next.closest('article').getBoundingClientRect().top-Math.max(0,prev))
+  }
 }
 document.addEventListener('click',e=>{
+  const jump=e.target.closest('a[data-jump]')
+  if(jump){
+    e.preventDefault()
+    document.getElementById('sec-'+jump.dataset.jump)?.scrollIntoView({behavior:'smooth'})
+    return
+  }
   const post=e.target.closest('a[href^="#post/"]')
   if(post){
     e.preventDefault();navigate(post.getAttribute('href'));return
@@ -741,26 +933,23 @@ document.addEventListener('click',e=>{
   if(!b)return
   const f=b.dataset
   if(f.page){
-    if(f.page==='posts'&&mode==='posts')return directory()
-    navigate(f.page==='posts'?postHash(current.id):'#'+f.page)
+    if(f.page==='posts')return navigate('#')
+    navigate('#'+f.page)
   }else if(f.category!==undefined){category=f.category;resetList()}
   else if(f.layout){
-    layout=f.layout;expanded=-1
-    try{localStorage.setItem('glean.layout',layout)}catch{}
+    layout=f.layout;expanded=''
+    try{localStorage.setItem('glean.layout.v2',layout)}catch{}
     render()
-  }else if(f.expand!=null)toggleIntro(+f.expand,b)
+  }else if(f.expand!=null)toggleIntro(f.expand,b)
   else if(f.preview!=null)preview(+f.preview)
   else if(f.save!=null)toggleSaved(+f.save)
   else if(f.copy!=null)copy(data[+f.copy].url,b)
   else if(f.close!=null)b.closest('dialog').close()
   else if(f.reset!=null){search.value=category='';resetList()}
   else if(b.id==='dirMore'){dirLimit+=20;drawDirectory()}
-  else if(b.id==='load'){
-    const n=shown.length;limit+=12;render()
-    list.children[n]?.querySelector('button')?.focus({preventScroll:true})
-  }else if(b.id==='less'){
-    resetList();$('.toolbar').scrollIntoView()
-  }
+  else if(b.id==='loadPosts'){postLimit+=10;render()}
+  else if(b.id==='load'){limit+=24;render()}
+  else if(b.id==='less'){resetList();$('.toolbar').scrollIntoView()}
 })
 for(const d of [drawer,detail])d.onclick=e=>{
   if(e.target!==d)return
@@ -778,8 +967,10 @@ $('#up').onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
 $('#export').onclick=()=>{
   const rows=visible.map(i=>{
     const a=data[i]
-    const sources=a.sources.filter(s=>mode!=='posts'||s.id===current.id).map(s=>'《'+s.title+'》'+(s.figure?' 图 '+s.figure:'')).join('、')
-    return '## ['+a.title+']('+a.url+')\n\n'+a.cn+' · '+a.author+'\n\n'+a.desc+'\n\n推荐帖 '+sources
+    const matched=a.sources.filter(s=>mode!=='post'||!current||s.id===current.id)
+    const sources=matched.map(s=>'《'+s.title+'》'+(s.figure?' 图 '+s.figure:'')).join('、')
+    const quotes=matched.filter(s=>s.note).map(s=>'> 博主评（'+s.title+(s.figure?' · 图 '+s.figure:'')+'）：'+s.note).join('\n')
+    return '## ['+a.title+']('+a.url+')\n\n'+a.cn+' · '+a.author+'\n\n'+a.desc+(quotes?'\n\n'+quotes:'')+'\n\n推荐帖 '+sources
   })
   const link=document.createElement('a')
   link.href=URL.createObjectURL(new Blob(['# 拾页 · '+$('#title').textContent+'\n\n'+rows.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}))
