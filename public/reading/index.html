@@ -416,7 +416,7 @@ function createArchive(rows, issues) {
 
   for (let g = 0; g < issueCount; g++) {
     const meta = issueMeta[g]
-    const parts = [meta.title, meta.author, meta.note]
+    const parts = [meta.title, meta.author]
     issueSourceTitles[g].forEach((t) => {
       if (t !== meta.title) parts.push(t)
     })
